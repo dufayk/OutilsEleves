@@ -1,5 +1,5 @@
 /* =====================================================================
-   Remédiation Physique Chimie – outils numériques partagés (sans DOM)
+   Outils élèves – outils numériques partagés (sans DOM)
    Utilisables par toutes les notions : nombres décimaux {digits, power},
    lecture de la réponse de l'élève, correction des questions.
    Types de questions : 'qcm' (options, correct), 'int' (answer), 'num' (exp, requireSci, unit)

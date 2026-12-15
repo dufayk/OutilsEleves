@@ -1,5 +1,5 @@
 /* =====================================================================
-   Remédiation Physique Chimie – page d'accueil
+   Outils élèves – page d'accueil
    Menu des notions par domaines (liste : notions/catalogue.js),
    « Le principe », « Qui es-tu ? », « Comment reprendre plus tard ? ».
    Rien n'est envoyé sur internet : la jauge se calcule à partir de la

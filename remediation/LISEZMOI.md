@@ -1,4 +1,4 @@
-# Remédiation Physique Chimie
+# Outils élèves
 
 Outil élève : choisir une notion → diagnostic → remédiation (fiche + exercices adaptatifs) → test final → rapport PDF.
 Tout reste sur l'appareil de l'élève (localStorage + fichier de sauvegarde .json).

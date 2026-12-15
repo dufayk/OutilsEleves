@@ -1,5 +1,5 @@
 /* =====================================================================
-   Remédiation Physique Chimie – moteur du parcours d'une notion
+   Outils élèves – moteur du parcours d'une notion
    Diagnostic → Remédiation (fiche + entraînement adaptatif) → Test final → Rapport PDF
    Fonctionne pour toute notion déclarée dans window.RPC_NOTIONS.
    ===================================================================== */
@@ -7,7 +7,7 @@
 'use strict';
 const R = window.RPC, NUM = window.NUM;
 const SERIES = 5, SEUIL = 4;
-const BRAND = 'Remédiation Physique Chimie';
+const BRAND = 'Outils élèves';
 
 let ID, NOT, T, KEYS, ALL, N, STORE, DEMO, app;
 let ui = { sel: null }, resetArmed = false;

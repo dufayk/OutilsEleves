@@ -1,5 +1,5 @@
 /* =====================================================================
-   Remédiation Physique Chimie – fonctions communes (index + notions)
+   Outils élèves – fonctions communes (index + notions)
    État enregistré : { v, student:{nom,prenom}, notions:{ [id]: état de la notion } }
    ===================================================================== */
 (function (root) {
