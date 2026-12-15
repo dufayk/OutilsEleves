@@ -1,0 +1,59 @@
+/* =====================================================================
+   Préparer un examen – styles propres au module
+   (chargé après ../assets/style.css, qui donne la base commune du site)
+   Couleurs des piliers : data/piliers.json (couleur, couleur_claire).
+   ===================================================================== */
+body.pe{background:#eef1f6}
+body.pe header.top{box-shadow:0 1px 0 var(--line)}
+body.pe .btn{border-radius:99px}
+body.pe .card{border-radius:16px;border-color:#e3e7ee;box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.07)}
+.top nav.menu-pe{display:flex;gap:14px;flex-wrap:wrap;font-size:.92rem}
+.top nav.menu-pe a{font-weight:600;text-decoration:none}
+.top nav.menu-pe a[aria-current="page"]{color:var(--ink);text-decoration:underline}
+
+/* focus clavier bien visible partout */
+body.pe :focus-visible{outline:3px solid #111827;outline-offset:2px;border-radius:6px}
+
+/* ---------- Page « Comment ça marche ? » ---------- */
+.cm-intro h1{font-size:1.55rem;margin-bottom:6px}
+.cm-intro p{margin:0 0 6px}
+.piliers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+@media (max-width:640px){.piliers{grid-template-columns:1fr}}
+.pilier{background:#fff;border-radius:16px;overflow:hidden;border:1px solid #e3e7ee;box-shadow:0 1px 2px rgba(16,24,40,.06),0 4px 14px rgba(16,24,40,.07);align-self:start}
+.pilier.ouvert{grid-column:1/-1}
+.p-tete{appearance:none;width:100%;border:0;cursor:pointer;text-align:left;font:inherit;color:#fff;background:var(--pc);padding:16px 18px;display:flex;gap:14px;align-items:center}
+.p-tete:hover{filter:brightness(1.1)}
+.p-ico{font-size:1.9rem;line-height:1;flex:none;width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center}
+.p-txt{flex:1;min-width:0}
+.p-num{display:block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.95}
+.p-nom{display:block;font-size:1.2rem;font-weight:800;line-height:1.25}
+.p-idee{display:block;font-size:.92rem;margin-top:2px}
+.p-fleche{flex:none;font-size:1.2rem;transition:transform .2s}
+.pilier.ouvert .p-fleche{transform:rotate(180deg)}
+.p-liste{padding:6px 18px 4px;font-size:.88rem;color:var(--muted)}
+.p-liste li{margin:2px 0}
+.p-corps{padding:4px 18px 18px}
+.principe{border-left:5px solid var(--pc);background:var(--pcl);border-radius:10px;padding:14px 16px;margin:14px 0 0}
+.principe h3{margin:0 0 8px;color:var(--ink);font-size:1.08rem}
+.principe h3 .n{display:inline-block;font-size:.8rem;font-weight:800;color:#fff;background:var(--pc);border-radius:99px;padding:1px 9px;margin-right:6px;vertical-align:2px}
+.bloc{margin:10px 0 0}
+.bloc b{display:block;font-size:.85rem;text-transform:uppercase;letter-spacing:.04em;color:var(--pc)}
+.bloc.eviter b{color:#9f1239}
+.bloc.eviter p::before{content:"✘ ";color:#9f1239;font-weight:700}
+.bloc p{margin:2px 0 0}
+.pilier,.principe{scroll-margin-top:130px}
+.principe:target{box-shadow:0 0 0 3px var(--pc)}
+.cm-source{font-size:.85rem;color:var(--muted)}
+.cm-actions{margin:18px 0 6px;display:flex;gap:10px;flex-wrap:wrap}
+
+/* ---------- Étiquette pilier · principe (réutilisée dans l'application) ---------- */
+.etq{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:.78rem;font-weight:700;line-height:1.3;padding:3px 10px;border-radius:99px;border:1.5px solid var(--pc);background:var(--pcl);color:var(--pc);cursor:pointer;text-align:left}
+.etq .i{font-size:.95rem}
+.bulle{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--pcl);border-left:4px solid var(--pc);font-size:.9rem}
+.bulle a{font-weight:700;color:var(--pc)}
+
+@media print{
+  header.top,footer,.cm-actions,.p-fleche{display:none}
+  .pilier{break-inside:avoid;box-shadow:none}
+  .p-tete{color:#000;background:#fff;border-bottom:2px solid var(--pc)}
+}

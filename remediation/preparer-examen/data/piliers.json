@@ -1,0 +1,172 @@
+{
+  "_a_lire": "Toutes les explications données à l'élève sur les 4 piliers. Tu peux réécrire chaque texte entre guillemets. Ne change pas les « id » : les activités (activites-pc.json) et le code s'en servent. Dans les textes des rubriques « contexte » et « raisons », les mots entre accolades {comme_ceci} sont remplacés par l'outil : garde-les tels quels.",
+
+  "source": "Le cadre des quatre piliers de l'apprentissage vient du livre de Stanislas Dehaene, « Apprendre ! Les talents du cerveau, le défi des machines » (Odile Jacob, 2018). Les principes détaillés présentés ici sont des résultats solides de la recherche en sciences cognitives.",
+
+  "intro": {
+    "titre": "Comment ça marche ?",
+    "texte": "Ton planning n'est pas rempli au hasard. Chaque activité s'appuie sur un des quatre piliers de l'apprentissage : ce qui aide vraiment ton cerveau à retenir. Comprends-les une fois, et tu pourras organiser tes révisions seul, pour n'importe quelle matière.",
+    "consigne": "Touche un pilier pour découvrir ses principes."
+  },
+
+  "piliers": [
+    {
+      "id": "attention",
+      "numero": "1",
+      "nom": "L'attention",
+      "icone": "🎯",
+      "couleur": "#a34700",
+      "couleur_claire": "#fff1e6",
+      "idee": "On n'apprend que ce sur quoi on se concentre.",
+      "principes": [
+        {
+          "id": "concentration-pauses",
+          "numero": "1.1",
+          "nom": "Concentration et pauses",
+          "bulle": "Ta concentration finit par baisser : des séances courtes et des pauses la relancent.",
+          "cerveau": "Rester concentré coûte un effort, et cet effort ne peut pas durer indéfiniment : au bout d'un moment, ton esprit décroche sans que tu t'en rendes compte. Une courte pause, loin des écrans, permet de repartir avec une attention neuve.",
+          "planning": "L'outil découpe ton temps en séances de 20 à 30 minutes séparées par 5 minutes de pause. Le minuteur de séance lance la pause pour toi.",
+          "eviter": "Enchaîner deux heures sans t'arrêter, ou passer ta pause sur ton téléphone : ton attention ne se repose pas."
+        },
+        {
+          "id": "une-seule-tache",
+          "numero": "1.2",
+          "nom": "Une seule tâche, sans distraction",
+          "bulle": "Ton cerveau ne fait pas deux choses à la fois : éloigne ton téléphone pendant la séance.",
+          "cerveau": "Quand tu crois faire deux choses à la fois, ton cerveau passe en réalité sans arrêt de l'une à l'autre. Chaque aller-retour fait perdre du temps et provoque des erreurs. Une notification suffit à casser ta concentration, même si tu ne réponds pas.",
+          "planning": "Au début de chaque séance, l'outil te rappelle d'éloigner ton téléphone et de lancer le minuteur. Les exercices chronométrés se font dans les conditions de l'épreuve : seul, sans cours, sans écran.",
+          "eviter": "Réviser avec la musique à paroles, les messages ouverts ou une série en fond."
+        }
+      ]
+    },
+    {
+      "id": "engagement",
+      "numero": "2",
+      "nom": "L'engagement actif",
+      "icone": "✍️",
+      "couleur": "#1d4ed8",
+      "couleur_claire": "#e8efff",
+      "idee": "Un cerveau passif n'apprend presque pas : il faut produire, chercher, se tester.",
+      "principes": [
+        {
+          "id": "rappel-actif",
+          "numero": "2.1",
+          "nom": "Rappel actif",
+          "bulle": "Te tester (sans regarder) mémorise mieux que relire.",
+          "cerveau": "Chaque fois que tu vas chercher une information dans ta mémoire, sans l'avoir sous les yeux, tu renforces le chemin qui y mène. C'est l'« effet test » : se tester fait apprendre, ce n'est pas seulement un contrôle.",
+          "planning": "Tes séances de cours commencent par « Écris de mémoire, puis compare », par des flashcards ou par des questions de restitution : tu réponds d'abord, tu vérifies ensuite.",
+          "eviter": "Relire ou surligner ton cours en pensant le réviser : tu as l'impression de savoir, mais tu ne t'entraînes pas à retrouver."
+        },
+        {
+          "id": "difficulte-desirable",
+          "numero": "2.2",
+          "nom": "Difficulté désirable",
+          "bulle": "Si c'est un peu dur, c'est que tu apprends.",
+          "cerveau": "Un effort qui coûte un peu (chercher, hésiter, se tromper) oblige ton cerveau à construire des connaissances solides. À l'inverse, se sentir à l'aise en relisant est souvent une illusion : reconnaître une page n'est pas savoir la refaire.",
+          "planning": "Les exercices se refont sans le corrigé, et l'outil te demande de chercher encore 3 minutes avant d'ouvrir ton cours.",
+          "eviter": "Regarder le corrigé dès que tu bloques, ou ne refaire que les exercices que tu réussis déjà."
+        },
+        {
+          "id": "entrelacement",
+          "numero": "2.3",
+          "nom": "Entrelacement",
+          "bulle": "Mélanger les chapitres t'oblige à choisir la bonne méthode, comme le jour de l'épreuve.",
+          "cerveau": "Quand tu travailles un seul chapitre à la fois, tu sais d'avance quelle méthode utiliser. En mélangeant les chapitres, tu dois reconnaître le type de problème avant de le résoudre : c'est exactement ce que demande l'épreuve.",
+          "planning": "Chaque jour, l'outil place 2 ou 3 chapitres différents plutôt qu'un seul bloc.",
+          "eviter": "Réviser un chapitre entier pendant une semaine, puis le suivant, sans y revenir."
+        }
+      ]
+    },
+    {
+      "id": "retour",
+      "numero": "3",
+      "nom": "Le retour d'information",
+      "icone": "🔍",
+      "couleur": "#047857",
+      "couleur_claire": "#e3f6ee",
+      "idee": "Apprendre, c'est corriger ses erreurs : il faut savoir vite si on a juste ou faux.",
+      "principes": [
+        {
+          "id": "erreur",
+          "numero": "3.1",
+          "nom": "L'erreur pour apprendre",
+          "bulle": "Se tromper puis comprendre pourquoi fait progresser : l'autocorrection fait partie du travail.",
+          "cerveau": "Ton cerveau apprend en comparant ce qu'il prévoyait avec ce qui est juste. Une erreur repérée et comprise est un signal précieux : elle montre précisément quoi corriger. L'erreur n'est ni une faute ni une sanction.",
+          "planning": "Après chaque exercice, tu te corriges en couleur et tu écris la cause de chaque erreur : cours pas su, méthode, calcul ou lecture de l'énoncé. Après un exercice chronométré, tu te corriges avec le corrigé de Labolycée.",
+          "eviter": "Jeter ta copie ratée, recopier le corrigé sans chercher pourquoi tu t'es trompé, ou te dire « je suis nul »."
+        },
+        {
+          "id": "auto-evaluation",
+          "numero": "3.2",
+          "nom": "Auto-évaluation",
+          "bulle": "Savoir ce que tu sais, et ce que tu ne sais pas encore, te permet d'ajuster.",
+          "cerveau": "On se trompe souvent sur ce qu'on sait vraiment. Faire le point honnêtement après chaque séance (c'est la métacognition : réfléchir à ton propre apprentissage) t'aide à mettre ton énergie là où elle sert.",
+          "planning": "Après chaque activité, l'outil te demande « réussi / partiel / difficile ». Un « difficile » fait revenir le chapitre plus tôt. Ta fiche « je sais / je sais faire » te fait marquer chaque capacité ✔, ~ ou ✘.",
+          "eviter": "Cocher « réussi » pour avancer plus vite : c'est ton planning qui en souffre."
+        }
+      ]
+    },
+    {
+      "id": "consolidation",
+      "numero": "4",
+      "nom": "La consolidation",
+      "icone": "🧱",
+      "couleur": "#6d28d9",
+      "couleur_claire": "#f1eaff",
+      "idee": "Rendre les apprentissages durables : revenir au bon moment, et dormir.",
+      "principes": [
+        {
+          "id": "repetition-espacee",
+          "numero": "4.1",
+          "nom": "Répétition espacée",
+          "bulle": "Chaque révision au bon moment ralentit l'oubli : les chapitres reviennent à intervalles croissants.",
+          "cerveau": "On oublie vite ce qu'on vient d'apprendre : c'est la courbe de l'oubli. Mais chaque fois que tu révises juste avant d'avoir oublié, le souvenir devient plus solide et s'efface moins vite. On peut alors attendre plus longtemps avant la révision suivante.",
+          "planning": "Un même chapitre revient après 1 jour, puis 3 jours, puis 1 semaine, puis 2 semaines, selon le temps qui reste avant l'examen.",
+          "eviter": "Réviser un chapitre une seule fois, même longtemps, et ne plus y toucher jusqu'à l'épreuve."
+        },
+        {
+          "id": "pratique-distribuee",
+          "numero": "4.2",
+          "nom": "Pratique distribuée",
+          "bulle": "Plusieurs séances courtes valent mieux qu'une longue séance la veille.",
+          "cerveau": "À temps de travail égal, tu retiens davantage en répartissant tes révisions sur plusieurs jours qu'en les tassant en une seule fois. Le « bachotage » de dernière minute donne l'impression de savoir le jour même, mais s'efface très vite.",
+          "planning": "L'outil répartit ton temps sur tous les jours disponibles jusqu'à l'examen, sans jamais dépasser le temps que tu as déclaré.",
+          "eviter": "Tout garder pour le dernier week-end."
+        },
+        {
+          "id": "sommeil",
+          "numero": "4.3",
+          "nom": "Sommeil",
+          "bulle": "Ta mémoire se consolide pendant la nuit : dormir fait partie des révisions.",
+          "cerveau": "Pendant le sommeil, ton cerveau rejoue et range ce que tu as appris dans la journée. Raccourcir ta nuit pour réviser te fait perdre plus que ce que tu gagnes, surtout la veille d'une épreuve.",
+          "planning": "La veille de l'examen, l'outil ne prévoit qu'un rappel léger, sans rien de nouveau, et te conseille de te coucher tôt.",
+          "eviter": "Réviser tard dans la nuit, ou faire une nuit blanche avant l'épreuve."
+        }
+      ]
+    }
+  ],
+
+  "contexte": {
+    "rappel_attention": "Avant de commencer : téléphone dans une autre pièce (ou en mode avion), notifications coupées. Lance le minuteur.",
+    "pause": "Pause de {minutes} minutes : lève-toi, bouge, bois de l'eau. Pas d'écran.",
+    "veille": "Demain, c'est l'épreuve. Aujourd'hui, un rappel léger seulement : rien de nouveau. Couche-toi tôt : ta mémoire travaille pendant la nuit.",
+    "difficile": "Tu as trouvé « {chapitre} » difficile : c'est une information utile, pas un échec. Le chapitre revient plus tôt dans ton planning ({date}), pour que tu le retravailles avant de l'oublier.",
+    "depot": "Dépose ton travail dans OneNote, section « {section} ». Nomme la page : {nom_page}.",
+    "titre_pourquoi": "Pourquoi ton planning ressemble à ça",
+    "titre_bilan": "Comment ton temps se répartit entre les piliers",
+    "aide_bilan": "Une activité peut servir plusieurs piliers : son temps est alors partagé entre eux.",
+    "voir_carte": "En savoir plus"
+  },
+
+  "raisons": {
+    "priorite": "{chapitre} est ton chapitre le plus fragile (niveau {niveau}) : il a plus de séances, et dès le début.",
+    "espacement": "{chapitre} apparaît {n} fois, à intervalles de plus en plus longs : chaque retour au bon moment ancre un peu plus ce que tu sais.",
+    "entrelacement": "La plupart de tes journées mélangent {n} chapitres : tu t'entraînes à reconnaître quelle méthode utiliser.",
+    "progression": "{chapitre} arrive surtout en fin de période en temps limité : tu es à l'aise, il te faut maintenant t'entraîner dans les conditions de l'épreuve.",
+    "rappel_actif": "Tes séances de cours commencent toujours par te tester (écrire de mémoire, flashcards) avant de vérifier : c'est plus efficace que relire.",
+    "erreur": "Chaque exercice se termine par une autocorrection : ce sont tes erreurs comprises qui te font progresser.",
+    "seances": "Tes séances durent de 20 à 30 minutes, avec une pause de 5 minutes : ta concentration reste bonne jusqu'au bout.",
+    "veille": "La veille de l'épreuve ne contient qu'un rappel léger : ta mémoire a besoin de sommeil pour consolider.",
+    "manque_temps": "Ton temps disponible ne suffit pas pour tout couvrir : l'outil a donné la priorité à tes chapitres les plus fragiles."
+  }
+}
