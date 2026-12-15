@@ -16,6 +16,8 @@
        2. ajouter une entrée ci-dessous avec le même id et le domaine voulu.
      Mettre  bientot: true  pour annoncer une notion pas encore disponible
      (pas besoin de fichier dans ce cas).
+     Mettre  lien: 'dossier/'  pour une tuile qui ouvre un outil à part
+     (ex. Préparer un examen) : bouton « Ouvrir », sans jauge de progression.
      Une notion sans domaine (ou avec un domaine inconnu) s'affiche dans
      « Autres notions », en fin de page.
    ===================================================================== */
@@ -42,8 +44,8 @@ window.RPC_CATALOGUE = [
     domaine: 'organiser',
     titre: 'Préparer un examen',
     resume: 'Planifier ses révisions, choisir ses priorités et s\'entraîner dans les conditions de l\'épreuve.',
-    niveau: 'Seconde à Terminale',
-    bientot: true
+    niveau: 'Terminale',
+    lien: 'preparer-examen/'
   },
   /* ---- Méthodes scientifiques ---- */
   {

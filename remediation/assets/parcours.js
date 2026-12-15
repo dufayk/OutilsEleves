@@ -404,6 +404,7 @@ function lancer(id, notion) {
 /* appelé par notion.html : lit ?n=<id>, charge le fichier de la notion puis lance le parcours */
 function ouvrirNotion() {
   const id = R.param('n'), entry = R.findNotion(id);
+  if (entry && entry.lien) { location.replace(entry.lien); return; } // outil à part (ex. Préparer un examen)
   if (!entry || entry.bientot) { message('<h1>Notion introuvable</h1><p>Cette notion n\'existe pas (ou pas encore).</p><a class="btn" href="index.html">Voir toutes les notions</a>'); return; }
   const go2 = () => window.RPC_NOTIONS && window.RPC_NOTIONS[id] ? lancer(id, window.RPC_NOTIONS[id]) : message('<h1>Erreur</h1><p>Le contenu de cette notion n\'a pas pu être chargé.</p><a class="btn" href="index.html">Retour à l\'accueil</a>');
   if (window.RPC_NOTIONS && window.RPC_NOTIONS[id]) { go2(); return; }
