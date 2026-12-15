@@ -52,7 +52,151 @@ body.pe :focus-visible{outline:3px solid #111827;outline-offset:2px;border-radiu
 .bulle{margin:8px 0 0;padding:10px 12px;border-radius:10px;background:var(--pcl);border-left:4px solid var(--pc);font-size:.9rem}
 .bulle a{font-weight:700;color:var(--pc)}
 
+/* =====================================================================
+   Application élève (index.html)
+   ===================================================================== */
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.petit{font-size:.86rem}
+.lien{appearance:none;background:none;border:0;padding:4px 0;font:inherit;font-weight:600;color:var(--accent);text-decoration:underline;cursor:pointer}
+.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:8px}
+.premier{border-left:5px solid var(--accent)}
+.card.note{background:var(--warn-soft);border-color:#f0dcb0}
+.card.veille{background:#f1eaff;border-color:#d9c8fb}
+
+/* onglets */
+.onglets{display:flex;gap:4px;margin:0 0 16px;background:#fff;border:1px solid #e3e7ee;border-radius:99px;padding:4px;overflow-x:auto}
+.onglets a{flex:1;text-align:center;white-space:nowrap;padding:8px 12px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.92rem;color:var(--muted)}
+.onglets a[aria-current="page"]{background:var(--accent);color:#fff}
+@media (max-width:520px){.onglets{display:grid;grid-template-columns:1fr 1fr;border-radius:16px}.onglets a{border-radius:12px}}
+
+/* compte à rebours */
+.rebours{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:6px}
+.card.cr{display:flex;gap:14px;align-items:center;padding:14px 16px;margin:0}
+.cr-j{font-size:1.5rem;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:12px;padding:6px 12px;white-space:nowrap}
+.titre-jour{font-size:1.35rem;margin:18px 0 2px}
+
+/* séance */
+.seance{padding:16px 18px;margin-bottom:0}
+.seance.fait{background:#f6fbf8;border-color:#cfe9da}
+.seance h3{color:var(--ink);font-size:1.1rem;margin:2px 0 8px}
+.seance .coche{color:var(--ok)}
+.s-tete{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:.82rem;font-weight:700}
+.s-type{padding:2px 9px;border-radius:99px;background:#eef1f6;color:#1c2430}
+.s-duree{color:var(--muted)}
+.s-exam{margin-left:auto;color:var(--muted)}
+.s-chap{margin:6px 0 0;font-size:.88rem;color:var(--muted);font-weight:600}
+.etqs{display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
+.etqs .bulle{flex-basis:100%;margin:0}
+.s-corps{border-top:1px solid #e3e7ee;margin-top:8px;padding-top:6px}
+.consigne{font-size:1rem}
+.ress{margin:10px 0 4px}
+.questions{padding-left:22px}
+.questions li{margin:4px 0}
+details.rep{background:#f7f8fb;border-radius:10px;padding:8px 12px;margin:10px 0}
+details.rep summary{font-weight:700;color:var(--accent);cursor:pointer}
+.pause-sep{text-align:center;color:var(--muted);font-size:.88rem;margin:8px 0;padding:6px;border:1px dashed var(--line);border-radius:10px}
+
+/* minuteur */
+.chrono{background:#fff7ef;border:1px solid #f3d9bf;border-radius:12px;padding:10px 12px;margin:12px 0}
+.attention-rappel{font-size:.85rem;color:#7a3500;margin:0 0 8px}
+.chrono-ligne{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.chrono-aff{font:800 1.7rem/1 ui-monospace,Consolas,monospace;min-width:5ch}
+.chrono-phase{font-size:.8rem;font-weight:700;text-transform:uppercase;color:#7a3500}
+
+/* flashcards */
+.deck{border:2px solid #c9d6ea;border-radius:14px;padding:14px;margin:8px 0;background:#fff}
+.recto{font-weight:700;font-size:1.05rem;margin:4px 0}
+.verso{background:var(--ok-soft);border-radius:10px;padding:8px 10px}
+
+/* dépôt OneNote */
+.depot{background:#f3effa;border-radius:12px;padding:10px 12px;margin:10px 0;font-size:.92rem}
+.depot p{margin:0 0 6px}
+
+/* suivi */
+.suivi{margin-top:10px;border-top:1px solid #e3e7ee;padding-top:8px}
+.case{display:inline-flex;gap:8px;align-items:center;font-weight:700;cursor:pointer;min-height:32px}
+.case input,.chk input,.nv input{width:20px;height:20px;accent-color:var(--accent);flex:none}
+fieldset.eval{border:0;padding:0;margin:8px 0 0}
+fieldset.eval legend{font-weight:600;font-size:.92rem;padding:0}
+.eval-choix{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.ev{display:inline-flex;gap:6px;align-items:center;border:1.5px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;font-weight:700}
+.ev input{position:absolute;opacity:0;width:1px;height:1px}
+.ev-reussi{color:var(--ok)} .ev-partiel{color:var(--warn)} .ev-difficile{color:var(--ko)}
+.ev:has(input:checked){color:#fff}
+.ev-reussi:has(input:checked){background:var(--ok);border-color:var(--ok)}
+.ev-partiel:has(input:checked){background:var(--warn);border-color:var(--warn)}
+.ev-difficile:has(input:checked){background:var(--ko);border-color:var(--ko)}
+.ev:has(input:focus-visible){outline:3px solid #111827;outline-offset:2px}
+
+/* calendrier */
+.barre{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.barre h1{margin:0}
+.semaine{font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:20px 0 6px}
+.jour{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:8px 12px;margin-bottom:6px}
+.jour.auj{border:2px solid var(--accent)}
+.jour.passe{opacity:.75}
+.jour.examen{background:var(--accent-soft)}
+.j-tete{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.j-date{appearance:none;background:none;border:0;font:inherit;font-weight:800;padding:4px 0;cursor:pointer;color:var(--ink);text-align:left}
+.j-date[aria-expanded="true"]::after{content:" ▴"} .j-date[aria-expanded="false"]:not(:disabled)::after{content:" ▾"}
+.j-date:disabled{cursor:default}
+.j-info{font-size:.86rem;color:var(--muted)}
+.j-edit{margin-left:auto;font-size:.82rem}
+.j-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:.9rem}
+.j-form label{flex-basis:100%}
+.j-form input{width:7em;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
+.j-exam,.j-veille{margin:4px 0;font-size:.9rem}
+.puces{list-style:none;padding:0;margin:4px 0 0;font-size:.9rem}
+.puces li{padding:2px 0}
+.puces li.fait{color:var(--ok)}
+.j-detail{display:grid;gap:8px;margin-top:8px}
+.prog h2{margin-top:0}
+.jauge{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:8px 0}
+.jauge label{font-weight:600;font-size:.9rem}
+.jauge progress{width:100%;height:12px;accent-color:var(--ok)}
+
+/* pourquoi + bilan */
+.pq h2{margin-top:0}
+.pq-pilier{border-left:5px solid var(--pc);background:var(--pcl);border-radius:10px;padding:10px 14px;margin:12px 0}
+.pq-pilier h3{margin:0 0 4px;color:var(--pc)}
+.pq-pilier ul{list-style:none;padding:0;margin:0}
+.pq-pilier li{margin:8px 0}
+.pq-pilier li p{margin:0 0 4px}
+.barre-piliers{display:flex;height:30px;border-radius:99px;overflow:hidden;margin:8px 0;border:1px solid #e3e7ee}
+.barre-piliers span{background:var(--pc);display:flex;align-items:center;justify-content:center;font-size:.9rem;min-width:0;overflow:hidden}
+.t-bilan{border-collapse:collapse;width:100%;font-size:.92rem}
+.t-bilan th{text-align:left;font-weight:700;color:var(--pc);padding:4px 6px;border-bottom:1px solid #eef0f4}
+.t-bilan td{text-align:right;padding:4px 6px;border-bottom:1px solid #eef0f4;white-space:nowrap}
+
+/* mes examens */
+.card.exam{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.semaine-grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin:8px 0}
+.semaine-grille label{display:flex;flex-direction:column;font-weight:600;font-size:.9rem}
+.semaine-grille .nj{text-transform:capitalize}
+.semaine-grille input{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px;width:100%}
+
+/* assistant */
+.assistant fieldset.card{border:1px solid #e3e7ee}
+.assistant legend{font-weight:800;font-size:1.05rem;padding:0 6px}
+.assistant label{display:block;font-weight:600;margin:10px 0 4px}
+.assistant select,.assistant input:not([type=checkbox]):not([type=radio]){width:100%;font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff}
+.theme-t{font-weight:800;margin:10px 0 4px;color:var(--muted);text-transform:uppercase;font-size:.85rem;letter-spacing:.04em}
+.liste-chap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:2px 12px}
+.assistant label.chk{display:flex;gap:8px;align-items:flex-start;font-weight:400;margin:3px 0;cursor:pointer}
+.ligne{display:flex;gap:8px}
+.ligne input{flex:1}
+.chap-detail{border:1px solid #e3e7ee;border-radius:12px;padding:12px;margin:10px 0;background:#fafbfd}
+.cd-tete{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.niv{margin:10px 0 0}
+.niv-t{display:block;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.assistant label.nv{display:inline-flex;gap:6px;align-items:center;margin:2px 10px 2px 0;font-weight:400;cursor:pointer}
+.besoins{margin-top:10px}
+
 @media print{
+  .onglets,.actions,.j-edit,#pe-statut,.premier,.chrono,.suivi,.s-ouvrir,.etqs,.depot,.prog{display:none!important}
+  body.pe{background:#fff}
+  .jour{break-inside:avoid;border-color:#999}
+  .jour.passe{opacity:1}
   header.top,footer,.cm-actions,.p-fleche{display:none}
   .pilier{break-inside:avoid;box-shadow:none}
   .p-tete{color:#000;background:#fff;border-bottom:2px solid var(--pc)}

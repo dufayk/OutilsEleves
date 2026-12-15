@@ -1,0 +1,57 @@
+{
+  "_a_lire": "Consignes de méthode du mode planning (disciplines autres que la physique-chimie, et chapitres libres de physique-chimie). L'outil ne propose aucune ressource : l'élève indique les siennes. Dans les textes, {chapitre}, {discipline}, {ressources} et {chrono} sont remplacés par l'outil. principes : identifiants de data/piliers.json. Ne change pas les « cle ».",
+
+  "ressources_vides": "ton cours et tes exercices de classe",
+
+  "activites": [
+    {
+      "cle": "memoire", "type": "cours", "niveau": 1, "duree": 20, "depot": false,
+      "titre": "Écris de mémoire, puis compare",
+      "consigne": "Ferme tes documents. Sur une feuille blanche, écris tout ce que tu sais sur « {chapitre} » : notions, définitions, dates ou formules, exemples, méthodes. Arrête-toi au bout de 12 minutes. Ouvre ensuite {ressources} et complète en couleur tout ce qui manquait.",
+      "auto": "Réussi : il ne manquait presque rien. Partiel : il manquait des points importants. Difficile : tu as retrouvé moins de la moitié.",
+      "principes": ["rappel-actif", "erreur"]
+    },
+    {
+      "cle": "fabrique", "type": "cours", "niveau": 1, "duree": 25, "depot": false,
+      "titre": "Fabrique tes flashcards",
+      "consigne": "Avec {ressources}, écris 10 à 15 cartes sur « {chapitre} » : une question au recto (définition, notion, date, formule, méthode), la réponse au verso. Teste-toi une première fois, sans regarder les réponses. Garde tes cartes : elles reviendront dans ton planning.",
+      "auto": "Réussi : tu as répondu à presque toutes tes cartes. Partiel : environ la moitié. Difficile : moins de la moitié.",
+      "principes": ["rappel-actif", "repetition-espacee"]
+    },
+    {
+      "cle": "flashcards", "type": "cours", "niveau": 1, "duree": 10, "depot": false, "repetable": true,
+      "titre": "Revois tes flashcards",
+      "consigne": "Reprends tes cartes sur « {chapitre} ». Réponds à voix haute AVANT de retourner chaque carte. Mets de côté les cartes ratées et repasse-les à la fin.",
+      "auto": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
+      "principes": ["rappel-actif", "repetition-espacee"]
+    },
+    {
+      "cle": "restitution", "type": "cours", "niveau": 2, "duree": 15, "depot": false, "repetable": true,
+      "titre": "Questions de restitution",
+      "consigne": "Écris 5 questions que ton professeur pourrait poser sur « {chapitre} ». Le lendemain ou à la fin de la séance, réponds-y par écrit sans tes documents. Vérifie ensuite avec {ressources}.",
+      "auto": "Réussi : 5 réponses justes et complètes. Partiel : 3 ou 4. Difficile : 2 ou moins.",
+      "principes": ["rappel-actif", "difficulte-desirable"]
+    },
+    {
+      "cle": "exercice", "type": "exercices", "niveau": 2, "duree": 25, "depot": false, "repetable": true,
+      "titre": "Refais un exercice sans le corrigé",
+      "consigne": "Choisis dans {ressources} un exercice sur « {chapitre} » que tu as déjà corrigé en classe. Refais-le sans regarder le corrigé. Bloqué ? Cherche encore 3 minutes avant d'ouvrir tes notes. Corrige-toi ensuite en couleur et écris en une phrase la cause de chaque erreur.",
+      "auto": "Réussi : juste sans aide. Partiel : juste avec tes notes, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
+      "principes": ["difficulte-desirable", "erreur"]
+    },
+    {
+      "cle": "temps_limite", "type": "temps_limite", "niveau": 3, "duree": 60, "chrono": 45, "depot": false, "repetable": true,
+      "titre": "Sujet en temps limité",
+      "consigne": "Prends un sujet type examen sur « {chapitre} » (annale, devoir donné par ton professeur, sujet de {ressources}). Lance un chrono de {chrono} minutes. Travaille sans tes documents, téléphone dans une autre pièce. Au signal, pose ton stylo, puis corrige-toi avec le corrigé et note tes points.",
+      "auto": "Réussi : la plupart des points. Partiel : environ la moitié des points. Difficile : moins de la moitié des points.",
+      "principes": ["une-seule-tache", "difficulte-desirable", "erreur"]
+    },
+    {
+      "cle": "rappel", "type": "cours", "niveau": 3, "duree": 10, "depot": false, "repetable": true,
+      "titre": "Rappel express",
+      "consigne": "Relis seulement les titres de tes documents sur « {chapitre} ». Pour chaque titre, dis à voix haute ce que tu en sais, puis vérifie d'un coup d'œil. Rien de nouveau : tu consolides.",
+      "auto": "Réussi : tu avais presque tout en tête. Partiel : quelques trous. Difficile : beaucoup de trous.",
+      "principes": ["repetition-espacee"]
+    }
+  ]
+}

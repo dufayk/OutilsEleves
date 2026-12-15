@@ -34,7 +34,7 @@
   },
   "_aide_onenote": "lien : adresse ouverte par le bouton « Déposer dans OneNote ». Remplace-la par le lien de ton bloc-notes OneNote Class Notebook (dans OneNote : clic droit sur le bloc-notes > Copier le lien). section_depot : nom de la section où l'élève dépose son travail ; il est rappelé à l'élève. nommage_page : modèle du nom de page rappelé à l'élève ; {date}, {chapitre} et {activite} sont remplacés automatiquement.",
 
-  "documents_pc": "Tes documents de physique-chimie (cours, sentrainer, BEX) sont ceux distribués en classe.",
+  "documents_pc": "Tes documents de physique-chimie (cours, sentrainer) sont ceux distribués en classe.",
   "_aide_documents_pc": "Phrase affichée à côté des activités de physique-chimie pour dire à l'élève où trouver les documents cités (nom du fichier). Précise l'endroit si tu le souhaites : Canvas, OneNote, classeur…",
 
   "corriges_pc": "Corrige-toi avec le corrigé distribué. Tu ne l'as pas ? Demande-le en classe et note tes questions.",

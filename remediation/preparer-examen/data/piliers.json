@@ -154,7 +154,7 @@
     "depot": "Dépose ton travail dans OneNote, section « {section} ». Nomme la page : {nom_page}.",
     "titre_pourquoi": "Pourquoi ton planning ressemble à ça",
     "titre_bilan": "Comment ton temps se répartit entre les piliers",
-    "aide_bilan": "Une activité peut servir plusieurs piliers : son temps est alors partagé entre eux.",
+    "aide_bilan": "Une activité peut servir plusieurs piliers : son temps est alors partagé entre eux. Les pauses entre deux séances comptent pour l'attention.",
     "voir_carte": "En savoir plus"
   },
 
@@ -162,7 +162,7 @@
     "priorite": "{chapitre} est ton chapitre le plus fragile (niveau {niveau}) : il a plus de séances, et dès le début.",
     "espacement": "{chapitre} apparaît {n} fois, à intervalles de plus en plus longs : chaque retour au bon moment ancre un peu plus ce que tu sais.",
     "entrelacement": "La plupart de tes journées mélangent {n} chapitres : tu t'entraînes à reconnaître quelle méthode utiliser.",
-    "progression": "{chapitre} arrive surtout en fin de période en temps limité : tu es à l'aise, il te faut maintenant t'entraîner dans les conditions de l'épreuve.",
+    "progression": "Les sujets en temps limité (par exemple sur {chapitre}) arrivent en fin de période seulement : d'abord le cours, puis les exercices, et enfin l'entraînement dans les conditions de l'épreuve.",
     "rappel_actif": "Tes séances de cours commencent toujours par te tester (écrire de mémoire, flashcards) avant de vérifier : c'est plus efficace que relire.",
     "erreur": "Chaque exercice se termine par une autocorrection : ce sont tes erreurs comprises qui te font progresser.",
     "seances": "Tes séances durent de 20 à 30 minutes, avec une pause de 5 minutes : ta concentration reste bonne jusqu'au bout.",
