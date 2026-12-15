@@ -9,7 +9,9 @@ Tout reste sur l'appareil de l'élève (localStorage + fichier de sauvegarde .js
 |---|---|
 | `index.html` | Accueil : menu des notions, principe, « Qui es-tu ? », comment reprendre plus tard |
 | `notion.html?n=<id>` | Parcours d'une notion (lien direct possible à donner aux élèves) |
-| `notions/catalogue.js` | **Liste des notions du menu** |
+| `notions/catalogue.js` | **Liste des domaines et des notions du menu** |
+| `assets/accueil.js` | Accueil : cartes par domaine, jauge de progression, identité, sauvegarde |
+| `assets/accueil.css` | Mise en forme propre à l'accueil |
 | `notions/chiffres-significatifs.js` | Contenu de la notion : points, fiches, rappels, générateurs d'exercices |
 | `notions/vecteurs.js` | Notion « Les vecteurs en physique-chimie » (7 points, figures SVG générées) |
 | `notions/vecteurs-mouvement.js` | Notion « Vecteurs position, vitesse et accélération » (Terminale, 7 points) |
@@ -22,7 +24,16 @@ Tout reste sur l'appareil de l'élève (localStorage + fichier de sauvegarde .js
 ## Ajouter une notion
 
 1. Copier `notions/chiffres-significatifs.js` en `notions/<id>.js` et remplacer les points, fiches et générateurs.
-2. Ajouter une entrée dans `notions/catalogue.js` (même `id`). `bientot: true` l'affiche en « Bientôt disponible ».
+2. Ajouter une entrée dans `notions/catalogue.js` (même `id`), avec `domaine:` égal à l'`id` d'un domaine de `RPC_DOMAINES`. `bientot: true` l'affiche en « Bientôt disponible » (pas de fichier nécessaire).
+
+## Ajouter un domaine
+
+Ajouter une ligne `{ id, nom, couleur: [début, fin] }` dans `RPC_DOMAINES` (`notions/catalogue.js`), à la place voulue : l'ordre de la liste est l'ordre d'affichage. Choisir deux couleurs assez foncées (contraste ≥ 4,5:1 avec le texte blanc).
+
+## Jauge de l'accueil
+
+Jauge = points acquis / nombre de points de la notion (les points présents dans le test diagnostique). Pour chaque point, c'est le dernier événement qui compte : diagnostic ou test final réussi en entier sur ce point, ou série d'entraînement réussie à au moins 4 / 5. C'est la même règle que le statut « Acquis / Consolidé » de la page de la notion ; si `SEUIL` change dans `assets/parcours.js`, le changer aussi dans `assets/accueil.js`.
+Pas de diagnostic terminé : jauge vide et grisée (« Pas commencé » ou « Diagnostic en cours »).
 
 Types de questions disponibles (`assets/num.js`) :
 - `qcm` : options + bonne réponse ;
