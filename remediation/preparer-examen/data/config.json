@@ -1,0 +1,42 @@
+{
+  "_a_lire": "Réglages du module « Préparer un examen ». Tu peux modifier les textes entre guillemets sans toucher au code. Garde les guillemets droits \", les virgules entre les éléments et les crochets. Les clés qui commencent par _ sont des explications : l'outil les ignore. Après une modification, vérifie le fichier sur https://jsonlint.com (copier-coller) avant de le publier.",
+
+  "examens": [
+    { "id": "bb1", "nom": "Bac blanc 1" },
+    { "id": "bb2", "nom": "Bac blanc 2" },
+    { "id": "specialite", "nom": "Épreuve de spécialité" },
+    { "id": "autre", "nom": "Autre" }
+  ],
+  "_aide_examens": "Liste proposée à l'élève, sans date : c'est l'élève qui saisit la date de son examen. Pour ajouter un examen, copie une ligne { \"id\": ..., \"nom\": ... } avec un id nouveau (minuscules, sans espace ni accent). Ne change pas l'id d'un examen déjà utilisé par des élèves : seul le nom peut changer.",
+
+  "disciplines": [
+    { "id": "pc", "nom": "Physique-chimie", "mode": "complet", "banque": "data/activites-pc.json" },
+    { "id": "svt", "nom": "Sciences de la vie et de la Terre", "mode": "planning" },
+    { "id": "maths", "nom": "Mathématiques", "mode": "planning" },
+    { "id": "ses", "nom": "Sciences économiques et sociales", "mode": "planning" },
+    { "id": "hggsp", "nom": "Histoire-géographie, géopolitique et sciences politiques", "mode": "planning" },
+    { "id": "hlp", "nom": "Humanités, littérature et philosophie", "mode": "planning" },
+    { "id": "llcer", "nom": "Langues, littératures et cultures étrangères et régionales", "mode": "planning" },
+    { "id": "llca", "nom": "Littératures, langues et cultures de l'Antiquité", "mode": "planning" },
+    { "id": "nsi", "nom": "Numérique et sciences informatiques", "mode": "planning" },
+    { "id": "si", "nom": "Sciences de l'ingénieur", "mode": "planning" },
+    { "id": "arts", "nom": "Arts", "mode": "planning" },
+    { "id": "eppcs", "nom": "Éducation physique, pratiques et culture sportives", "mode": "planning" },
+    { "id": "autre", "nom": "Autre discipline", "mode": "planning", "nom_libre": true }
+  ],
+  "_aide_disciplines": "mode « complet » : activités fournies par la banque indiquée (seule la physique-chimie en a une). mode « planning » : l'outil répartit des séances typées (cours / exercices / temps limité) avec des consignes de méthode, et l'élève indique ses propres ressources. nom_libre : l'élève écrit le nom de la discipline. Pour retirer une discipline, supprime sa ligne (attention à la virgule de la ligne précédente).",
+
+  "onenote": {
+    "lien": "https://www.onenote.com/notebooks",
+    "section_depot": "Préparer un examen",
+    "nommage_page": "{date} – {chapitre} – {activite}",
+    "format_date": "AAAA-MM-JJ"
+  },
+  "_aide_onenote": "lien : adresse ouverte par le bouton « Déposer dans OneNote ». Remplace-la par le lien de ton bloc-notes OneNote Class Notebook (dans OneNote : clic droit sur le bloc-notes > Copier le lien). section_depot : nom de la section où l'élève dépose son travail ; il est rappelé à l'élève. nommage_page : modèle du nom de page rappelé à l'élève ; {date}, {chapitre} et {activite} sont remplacés automatiquement.",
+
+  "documents_pc": "Tes documents de physique-chimie (cours, sentrainer, BEX) sont ceux distribués en classe.",
+  "_aide_documents_pc": "Phrase affichée à côté des activités de physique-chimie pour dire à l'élève où trouver les documents cités (nom du fichier). Précise l'endroit si tu le souhaites : Canvas, OneNote, classeur…",
+
+  "corriges_pc": "Corrige-toi avec le corrigé distribué. Tu ne l'as pas ? Demande-le en classe et note tes questions.",
+  "_aide_corriges_pc": "Phrase affichée sous les exercices de tes fichiers, pour dire à l'élève où trouver le corrigé."
+}
