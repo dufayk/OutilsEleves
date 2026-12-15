@@ -145,3 +145,117 @@ Les séances passées et celles faites aujourd'hui ne sont jamais modifiées. Le
 ## Aperçu local
 
 Les pages lisent des fichiers JSON : elles ne fonctionnent pas en double-cliquant sur le fichier (`file://`). Il faut les ouvrir depuis le site en ligne ou depuis un petit serveur local à la racine du dépôt.
+
+---
+
+## Version 2 – suivi enseignante (à l'étude, rien n'est implémenté)
+
+**Objectif** : que la professeure voie, pour sa classe, où en sont les élèves. Elle verrait :
+- les chapitres choisis et les niveaux ressentis ;
+- les séances faites et prévues ;
+- les auto-évaluations « difficile » ;
+- les chapitres non couverts faute de temps.
+
+**Contrainte** : le site reste sur GitHub Pages, sans serveur à nous. La version 1 ne collecte aucune donnée personnelle. Dès que des données d'élèves (mineurs pour la plupart) remontent vers l'enseignante, il s'agit d'un traitement de données personnelles :
+- **le DPO de l'établissement** doit valider le dispositif ;
+- le traitement doit être **inscrit au registre** ;
+- **les familles** doivent être informées ;
+- on applique le **principe de minimisation** : ne remonter que la synthèse, jamais le détail.
+
+### Trois architectures possibles
+
+**A. Dépôt du fichier d'export dans l'ENT, tableau de bord local** *(recommandée pour commencer)*
+- **Principe** : l'élève clique sur « Exporter » et dépose le fichier `.json` dans un devoir Canvas ou Teams, ou dans OneNote. La professeure télécharge les fichiers, puis les ouvre dans une page `suivi.html` du site. Cette page lit les fichiers **dans son navigateur** : rien n'est envoyé nulle part.
+- **Coût** : nul.
+- **Complexité** : faible. Il faut une page statique de plus. L'export existe déjà.
+- **RGPD** : la situation la plus simple. Les données restent dans les outils de l'établissement, déjà couverts par ses contrats. L'élève sait ce qu'il dépose et quand. L'identité de l'élève vient du dépôt (son compte ENT), pas du fichier.
+- **Expérience élève** : un geste volontaire à chaque point d'étape, par exemple une fois par semaine ou avant le bac blanc. Le risque est l'oubli : il faut le rappeler en classe.
+- **Expérience enseignante** : télécharger les dépôts, puis glisser les fichiers dans la page. Le suivi n'est pas en temps réel.
+
+**B. Microsoft 365 de l'établissement (Forms ou Power Automate, puis Excel)**
+- **Principe** : un bouton « Envoyer mon point d'étape » ouvre un formulaire Microsoft Forms de l'établissement, connecté avec le compte de l'élève. Une synthèse courte est copiée automatiquement et l'élève la colle dans le formulaire. Les réponses arrivent dans un classeur Excel, et un modèle de classeur ou Power BI sert de tableau de bord.
+- **Variante** : un flux Power Automate qui reçoit directement les données. À vérifier : un déclencheur HTTP relève en général des licences « premium ». Il faudrait aussi gérer l'authentification depuis une page publique.
+- **Coût** : nul avec Forms et Excel, déjà dans la licence de l'établissement. Pour la variante, il dépend des licences.
+- **Complexité** : moyenne. Il faut le formulaire, le format de la synthèse à coller et le classeur de suivi.
+- **RGPD** : données hébergées dans le Microsoft 365 de l'établissement, sous son contrat. L'identité vient du compte Microsoft de l'élève.
+- **Expérience élève** : un clic, coller, envoyer. C'est assez fluide.
+- **Expérience enseignante** : un tableau qui se remplit tout seul, filtrable par élève et par chapitre.
+
+**C. Petit service en ligne avec base de données (type Supabase ou Firebase)**
+- **Principe** : l'application envoie les données à une base hébergée chez un prestataire, avec un code classe donné par la professeure. Un tableau de bord en ligne affiche la classe en temps réel.
+- **Coût** : souvent gratuit à petite échelle, mais lié aux conditions du prestataire, qui peuvent changer.
+- **Complexité** : élevée. Il faut gérer les comptes ou les codes, les règles d'accès, la sécurité, la maintenance et les sauvegardes.
+- **RGPD** : la plus exigeante. Il faut :
+  - choisir un nouveau sous-traitant et signer un contrat avec lui ;
+  - un hébergement dans l'Union européenne, et vérifier les transferts de données hors UE ;
+  - une analyse de sécurité, et probablement une analyse d'impact (AIPD) puisque les données concernent des mineurs ;
+  - une information des familles et une durée de conservation définie.
+
+  La clé d'accès de la base serait visible dans une page publique : toute la sécurité repose sur les règles d'accès côté base.
+- **Expérience élève** : invisible, synchronisation automatique.
+- **Expérience enseignante** : la meilleure, en temps réel et sans manipulation. Mais il faut assumer l'hébergement et sa sécurité.
+
+| | A. Dépôt ENT + page locale | B. Microsoft 365 | C. Base en ligne |
+|---|---|---|---|
+| Coût | Nul | Nul (variante : selon licences) | Gratuit à petite échelle, non garanti |
+| Complexité | Faible | Moyenne | Élevée |
+| RGPD (mineurs) | Le plus simple : rien ne sort de l'ENT | Simple : contrat existant de l'établissement | Nouveau sous-traitant, AIPD probable |
+| Élève | Dépôt manuel | Clic + coller | Automatique |
+| Enseignante | Glisser des fichiers, pas de temps réel | Tableau qui se remplit seul | Temps réel |
+
+**Recommandation** : commencer par A. Il n'y a rien à héberger, l'export existe déjà, et le DPO aura peu de choses à examiner. Passer à B si le dépôt manuel s'avère trop peu suivi. Éviter C, sauf besoin fort de temps réel et accord préalable du DPO.
+
+### Format d'export JSON (déjà produit par la version 1)
+
+Bouton « Exporter (.json) » dans « Mes examens ». Le fichier s'appelle `preparer-examen-AAAA-MM-JJ.json`. Le **même fichier** sert à la sauvegarde de l'élève (`donnees`) et au futur suivi (`synthese`). Le tableau de bord de la v2 ne lirait que `synthese`.
+
+```json
+{
+  "format": "preparer-examen",
+  "version": 1,
+  "exporte_le": "2026-12-15T15:29:45.000Z",
+  "aujourdhui": "2026-12-15",
+  "synthese": [
+    {
+      "examen": "bb1",
+      "examen_nom": "Bac blanc 1",
+      "discipline": "pc",
+      "discipline_nom": "Physique-chimie",
+      "date_examen": "2027-01-20",
+      "minutes_prevues": 1250,
+      "minutes_faites": 20,
+      "chapitres": [
+        {
+          "id": "C04",
+          "titre": "Acides, bases et mesures de pH",
+          "libre": false,
+          "niveau_connaissances": 1,
+          "niveau_savoir_faire": 1,
+          "besoins": ["cours", "exercices", "temps_limite"],
+          "seances_prevues": 21,
+          "seances_faites": 1,
+          "evaluations": { "reussi": 0, "partiel": 0, "difficile": 1 }
+        }
+      ]
+    }
+  ],
+  "donnees": { "version": 1, "plannings": [], "dispo": {}, "seances": [], "suivi": {}, "difficiles": {}, "calcule": "2026-12-15" }
+}
+```
+
+| Champ | Contenu |
+|---|---|
+| `format`, `version` | Identifient le fichier. Toute évolution du format fera passer `version` à 2, et la page de suivi lira les deux versions. |
+| `exporte_le`, `aujourdhui` | Date de l'export (horodatage, et date du jour pour l'élève). |
+| `synthese[]` | Un objet par examen : identifiants de `config.json`, date de l'épreuve, minutes prévues et faites. |
+| `synthese[].chapitres[]` | Pour chaque chapitre : id (celui de la banque, ou `L1`, `L2`… pour un chapitre libre), titre, niveaux déclarés (1 à 3), besoins cochés, séances prévues et faites, nombre d'auto-évaluations par niveau. |
+| `donnees` | Sauvegarde complète de l'élève, utilisée par « Importer » : examens, temps disponible, séances, suivi. Elle n'a pas à être lue par l'enseignante. |
+
+**Pas de nom ni d'identifiant d'élève dans le fichier** : l'identité vient du dépôt (architectures A et B).
+
+Attention : les titres des chapitres libres (`titre` quand `libre` vaut `true`) et le champ « mes ressources » (dans `donnees`) sont du **texte libre saisi par l'élève**. Ils peuvent contenir n'importe quoi. Une page de suivi devrait les afficher comme du texte, sans jamais l'interpréter comme du HTML, et ne pas les conserver au-delà du besoin.
+
+**Ajouts envisagés pour `version: 2`** (non implémentés) :
+- `synthese[].chapitres[].journal` : liste `{ "date", "type", "evaluation" }` des séances faites, pour voir l'évolution d'un chapitre dans le temps ;
+- `synthese[].non_couverts` : chapitres et phases que le temps de l'élève ne permet pas de couvrir (déjà calculés par l'algorithme) ;
+- `synthese[].temps_declare` : minutes disponibles par jour de la semaine, pour repérer un élève qui a prévu trop peu de temps.
