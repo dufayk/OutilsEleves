@@ -48,3 +48,7 @@ Types de questions disponibles (`assets/num.js`) :
 ## Reprise de l'ancien outil
 
 Si l'élève a déjà utilisé `chiffres-significatifs.html` sur le même site, sa progression est reprise automatiquement ; les anciens fichiers de sauvegarde sont aussi acceptés.
+
+## Mise en ligne d'une modification de l'accueil
+
+Dans `index.html`, les fichiers sont chargés avec un numéro de version (`?v=20261215`). Après une modification de `catalogue.js`, `accueil.js`, `accueil.css`, `commun.js` ou `style.css`, changer ce numéro sur les 5 lignes (par exemple la date du jour) : les navigateurs des élèves chargeront tout de suite la nouvelle version au lieu de garder l'ancienne en mémoire jusqu'à 10 minutes.
