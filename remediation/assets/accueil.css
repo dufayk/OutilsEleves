@@ -60,3 +60,9 @@ body.accueil input.t{border-radius:10px}
 /* navigation au clavier */
 body.accueil .btn:focus-visible,body.accueil a:focus-visible,body.accueil input.t:focus-visible{outline:3px solid #f5b400;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.g-arc{transition:stroke-dasharray .6s ease}}
+/* lien vers le module « Préparer un examen » */
+.lien-examen{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);border-left:5px solid var(--accent)}
+.lien-examen:hover{background:var(--accent-soft)}
+.lien-examen b{color:var(--accent);font-size:1.05rem}
+.le-ico{font-size:1.8rem;flex:none}
+.le-fleche{margin-left:auto;font-size:1.4rem;color:var(--accent);flex:none}

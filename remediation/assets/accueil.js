@@ -85,6 +85,9 @@ function vMenu() {
   return '<div class="intro"><h1>Que veux-tu travailler ?</h1>' +
     '<p class="muted">Les notions sont rangées par domaine. La jauge montre la part des points que tu as acquis dans chaque notion.</p>' +
     (wanted && !S.student ? '<div class="banner">Pour travailler sur « ' + esc(R.findNotion(wanted).titre) + ' », indique d\'abord ton nom plus bas.</div>' : '') + '</div>' +
+    '<a class="card lien-examen" href="preparer-examen/"><span class="le-ico" aria-hidden="true">📅</span>' +
+    '<span><b>Préparer un examen</b><br><span class="muted">Construis ton planning de révision jusqu\'à ton épreuve, avec des méthodes qui marchent.</span></span>' +
+    '<span class="le-fleche" aria-hidden="true">→</span></a>' +
     domaines() +
     '<p class="muted note">D\'autres notions seront ajoutées au fil de l\'année.</p>';
 }
