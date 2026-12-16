@@ -3,6 +3,7 @@
 
    DOMAINES (window.RPC_DOMAINES)
      Les domaines s'affichent dans l'ordre ci-dessous, chacun avec sa couleur.
+     Un domaine sans aucune notion n'est pas affiché.
      couleur : [début, fin] du dégradé de l'en-tête des cartes. Choisir des
      couleurs assez foncées pour que le texte blanc reste lisible
      (contraste ≥ 4,5:1 avec le blanc, pour les DEUX couleurs).
@@ -29,15 +30,6 @@ window.RPC_DOMAINES = [
 ];
 
 window.RPC_CATALOGUE = [
-  /* ---- Apprendre à apprendre ---- */
-  {
-    id: 'apprendre-a-apprendre',
-    domaine: 'apprendre',
-    titre: 'Notion à venir',
-    resume: 'Une première notion sur la manière d\'apprendre arrive bientôt.',
-    niveau: 'Seconde à Terminale',
-    bientot: true
-  },
   /* ---- Apprendre à s'organiser ---- */
   {
     id: 'preparer-examen',
