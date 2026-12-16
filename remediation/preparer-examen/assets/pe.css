@@ -128,28 +128,56 @@ fieldset.eval legend{font-weight:600;font-size:.92rem;padding:0}
 .ev-difficile:has(input:checked){background:var(--ko);border-color:var(--ko)}
 .ev:has(input:focus-visible){outline:3px solid #111827;outline-offset:2px}
 
-/* calendrier */
+/* calendrier : un mois, une semaine par ligne */
 .barre{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .barre h1{margin:0}
-.semaine{font-size:.95rem;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin:20px 0 6px}
-.jour{background:#fff;border:1px solid #e3e7ee;border-radius:12px;padding:8px 12px;margin-bottom:6px}
-.jour.auj{border:2px solid var(--accent)}
-.jour.passe{opacity:.75}
-.jour.examen{background:var(--accent-soft)}
-.j-tete{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.j-date{appearance:none;background:none;border:0;font:inherit;font-weight:800;padding:4px 0;cursor:pointer;color:var(--ink);text-align:left}
-.j-date[aria-expanded="true"]::after{content:" ▴"} .j-date[aria-expanded="false"]:not(:disabled)::after{content:" ▾"}
-.j-date:disabled{cursor:default}
-.j-info{font-size:.86rem;color:var(--muted)}
-.j-edit{margin-left:auto;font-size:.82rem}
+.cal-mois{padding:14px;margin-top:10px}
+.m-nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.m-nav h2{margin:0;font-size:1.25rem}
+.m-nav [aria-disabled="true"]{opacity:.35;cursor:default}
+.m-noms,.m-sem{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.m-noms span{text-align:center;font-size:.8rem;font-weight:700;color:var(--muted)}
+.m-noms i{font-style:normal}
+.m-jour{appearance:none;font:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;align-items:stretch;gap:3px;min-width:0;min-height:92px;padding:5px;background:#fff;border:1px solid #d9dfe8;border-radius:10px}
+button.m-jour{cursor:pointer}
+button.m-jour:hover{border-color:var(--accent)}
+.m-jour.vide{background:#f6f7fa;border-color:transparent;color:var(--muted)}
+.m-jour.hors{background:#f6f7fa}
+.m-jour.hors .m-num{color:var(--muted);font-weight:400}
+.m-jour.passe .m-s{opacity:.75}
+.m-jour.examen{background:var(--accent-soft);border-color:var(--accent)}
+.m-jour[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent)}
+.m-haut{display:flex;align-items:center;gap:4px;min-height:24px}
+.m-num{font-weight:800;font-size:.9rem}
+.m-jour.auj .m-num{background:var(--accent);color:#fff;border-radius:99px;min-width:24px;height:24px;line-height:24px;text-align:center}
+.m-duree{margin-left:auto;font-size:.74rem;color:var(--muted);white-space:nowrap}
+.m-veille{font-size:.8rem}
+.m-s,.m-ex{display:block;min-width:0;font-size:.8rem;font-weight:700;line-height:1.35;padding:1px 6px;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-s.t-cours{background:#e3edfb;color:#174a86}
+.m-s.t-exercices{background:#fdefd3;color:#7a4300}
+.m-s.t-temps_limite{background:#f9e0e6;color:#8c1239}
+.m-s.fait{background:var(--ok-soft);color:var(--ok)}
+.m-ex{background:#fff;color:var(--accent);border:1.5px solid var(--accent);white-space:normal}
+.m-repos{font-size:.76rem;color:var(--muted)}
+.m-legende{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0 0}
+@media (max-width:640px){
+  .cal-mois{padding:10px 6px}
+  .m-noms,.m-sem{gap:2px;margin-bottom:2px}
+  .m-noms i,.m-grille .m-ico,.m-duree,.m-ex span{display:none}
+  .m-jour{min-height:74px;padding:3px 2px;border-radius:8px}
+  .m-grille .m-s,.m-ex{font-size:.72rem;padding:1px 2px;text-align:center;border-radius:4px}
+  .m-repos{font-size:.68rem;text-align:center}
+}
+
+/* calendrier : jour choisi */
+.j-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin:16px 0}
+.j-tete{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.j-tete h2{margin:0;font-size:1.2rem;scroll-margin:130px 0 170px}
+.j-edit{margin-left:auto;font-size:.86rem}
+.j-detail>p{margin:0}
 .j-form{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0;font-size:.9rem}
 .j-form label{flex-basis:100%}
 .j-form input{width:7em;font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8px}
-.j-exam,.j-veille{margin:4px 0;font-size:.9rem}
-.puces{list-style:none;padding:0;margin:4px 0 0;font-size:.9rem}
-.puces li{padding:2px 0}
-.puces li.fait{color:var(--ok)}
-.j-detail{display:grid;gap:8px;margin-top:8px}
 .prog h2{margin-top:0}
 .jauge{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;margin:8px 0}
 .jauge label{font-weight:600;font-size:.9rem}
@@ -195,9 +223,15 @@ fieldset.eval legend{font-weight:600;font-size:.92rem;padding:0}
 @media print{
   .onglets,.actions,.j-edit,#pe-statut,.premier,.chrono,.suivi,.s-ouvrir,.etqs,.depot,.prog{display:none!important}
   body.pe{background:#fff}
-  .jour{break-inside:avoid;border-color:#999}
-  .jour.passe{opacity:1}
+  .wrap{max-width:none}
+  .cal-mois{page:calendrier;break-after:page;padding:0}
+  .cal-mois:last-child{break-after:auto}
+  .m-sem{break-inside:avoid}
+  .cal-mois h2{margin:0 0 8px}
+  .m-jour{min-height:60px;gap:2px;padding:3px 4px;border:1px solid #999!important;box-shadow:none!important}
+  .m-jour .m-s{white-space:normal;font-size:7.5pt;line-height:1.2;font-weight:400;border:1px solid #bbb}
   header.top,footer,.cm-actions,.p-fleche{display:none}
   .pilier{break-inside:avoid;box-shadow:none}
   .p-tete{color:#000;background:#fff;border-bottom:2px solid var(--pc)}
 }
+@page calendrier{size:A4 landscape;margin:10mm}

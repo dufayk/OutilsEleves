@@ -23,7 +23,7 @@ Module du site Remédiation : l'élève de terminale construit un planning de r�
 
 Les fichiers JSON se modifient avec n'importe quel éditeur de texte. Garde les guillemets droits `"`, les virgules entre les éléments et les crochets. Vérifie ensuite le fichier sur https://jsonlint.com (copier-coller) avant de le publier.
 
-**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261216b` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
+**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261216c` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
 
 ## Ajouter un chapitre de physique-chimie
 

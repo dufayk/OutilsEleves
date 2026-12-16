@@ -48,8 +48,8 @@
   var E = {
     app: null, config: null, piliers: null, methodes: null, banques: {},
     etat: null, auj: null, vue: null, message: null, brouillon: null,
-    ouverts: {}, fermes: {}, joursOuverts: {}, editJour: null, decks: {}, chrono: null,
-    sidx: {}, cat: {}, toutOuvert: false
+    ouverts: {}, fermes: {}, jourVu: null, moisVu: null, editJour: null, decks: {}, chrono: null,
+    sidx: {}, cat: {}, impression: false
   };
 
   function etatVide() {
@@ -170,7 +170,7 @@
     var a = activite(s), p = planning(s.planning), ch = chapitre(p, s.chapitre);
     if (!a || !ch) return '';
     var n = idSeance(s), su = suivi(s), t = TYPES[a.type];
-    var ouvert = E.toutOuvert || (ouvertParDefaut ? !E.fermes[s.id] : !!E.ouverts[s.id]);
+    var ouvert = ouvertParDefaut ? !E.fermes[s.id] : !!E.ouverts[s.id];
     var h = '<article class="seance card' + (su.fait ? ' fait' : '') + '" data-sid="' + n + '">' +
       '<div class="s-tete"><span class="s-type t-' + a.type + '"><span aria-hidden="true">' + t.ico + '</span> ' + esc(t.nom) + '</span>' +
       '<span class="s-duree">' + fmtMin(s.duree) + '</span>' +
@@ -361,55 +361,114 @@
     return h;
   }
 
-  /* ---------------- Vue « Calendrier » ---------------- */
-  function vueCalendrier() {
-    var h = '<div class="barre"><h1>Mon calendrier</h1><div class="actions">' +
-      '<button type="button" class="btn ghost" data-act="imprimer">Imprimer</button>' +
-      '<button type="button" class="btn ghost" data-act="ics">Ajouter à mon agenda (.ics)</button></div></div>';
-    h += alertes() + progression();
-    var debut = E.etat.seances.length && E.etat.seances[0].date < E.auj ? E.etat.seances[0].date : E.auj;
+  /* ---------------- Vue « Calendrier » : un mois à la fois, une semaine par ligne ---------------- */
+  function lundiDe(d) { return PL.addJ(d, -((PL.jourSemaine(d) + 6) % 7)); }
+  function moisPlus(m, n) { // m = « 2026-12 »
+    var t = +m.slice(0, 4) * 12 + (+m.slice(5)) - 1 + n;
+    return Math.floor(t / 12) + '-' + String(t % 12 + 1).padStart(2, '0');
+  }
+  function nomMois(m) {
+    var t = new Date(m + '-01T12:00:00Z').toLocaleDateString('fr-FR', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  /** Premier et dernier jour du calendrier : de la première séance (ou aujourd'hui) au dernier examen. */
+  function bornesCalendrier() {
+    var debut = E.etat.seances.reduce(function (m, s) { return s.date < m ? s.date : m; }, E.auj);
     var fin = E.etat.plannings.reduce(function (m, p) { return p.date > m ? p.date : m; }, E.auj);
-    var parJour = {};
-    E.etat.seances.forEach(function (s) { (parJour[s.date] = parJour[s.date] || []).push(s); });
-    var examens = {}; E.etat.plannings.forEach(function (p) { (examens[p.date] = examens[p.date] || []).push(p); });
-    var semaine = null;
-    h += '<div class="cal">';
-    for (var d = debut; d <= fin; d = PL.addJ(d, 1)) {
-      var lundi = PL.addJ(d, -((PL.jourSemaine(d) + 6) % 7));
-      if (lundi !== semaine) { semaine = lundi; h += '<h2 class="semaine">Semaine du ' + esc(fmtDate(lundi)) + '</h2>'; }
-      h += htmlJour(d, parJour[d] || [], examens[d] || []);
+    return { debut: debut, fin: fin };
+  }
+  function seancesDu(d) { return E.etat.seances.filter(function (s) { return s.date === d; }); }
+  function totalMin(ss) { return ss.reduce(function (t, s) { return t + s.duree; }, 0); }
+
+  function vueCalendrier() {
+    var b = bornesCalendrier();
+    if (!E.jourVu || E.jourVu < b.debut || E.jourVu > b.fin) { E.jourVu = E.auj; E.moisVu = null; }
+    if (!E.moisVu) E.moisVu = E.jourVu.slice(0, 7);
+    var h = E.impression ? '' : '<div class="barre"><h1>Mon calendrier</h1><div class="actions">' +
+      '<button type="button" class="btn ghost" data-act="imprimer">Imprimer</button>' +
+      '<button type="button" class="btn ghost" data-act="ics">Ajouter à mon agenda (.ics)</button></div></div>' + alertes();
+    if (E.impression) { // sur papier : tous les mois, avec le titre des séances
+      for (var m = b.debut.slice(0, 7); m <= b.fin.slice(0, 7); m = moisPlus(m, 1)) {
+        h += '<section class="cal-mois"><h2>' + 'Mes révisions – ' + esc(nomMois(m)) + '</h2>' + grilleMois(m, b) + '</section>';
+      }
+      return h;
+    }
+    var prec = E.moisVu > b.debut.slice(0, 7), suiv = E.moisVu < b.fin.slice(0, 7);
+    h += '<section class="card cal-mois"><div class="m-nav">' +
+      '<button type="button" class="btn ghost" id="mois-prec" data-act="mois" data-n="-1" aria-label="Mois précédent"' + (prec ? '' : ' aria-disabled="true"') + '>◀</button>' +
+      '<h2 aria-live="polite">' + esc(nomMois(E.moisVu)) + '</h2>' +
+      '<button type="button" class="btn ghost" id="mois-suiv" data-act="mois" data-n="1" aria-label="Mois suivant"' + (suiv ? '' : ' aria-disabled="true"') + '>▶</button></div>' +
+      grilleMois(E.moisVu, b) +
+      '<p class="m-legende petit">' + Object.keys(TYPES).map(function (t) {
+        return '<span class="m-s t-' + t + '"><span aria-hidden="true">' + TYPES[t].ico + '</span> ' + esc(TYPES[t].nom) + '</span>';
+      }).join(' ') + ' <span class="muted">Clique sur un jour pour voir le détail.</span></p></section>';
+    return h + detailJour(E.jourVu) + progression();
+  }
+
+  /** Grille d'un mois, du lundi au dimanche. Les jours voisins complètent la première et la dernière semaine. */
+  function grilleMois(m, b) {
+    var h = '<div class="m-grille"><div class="m-noms" aria-hidden="true">' + ORDRE_SEMAINE.map(function (j) {
+      return '<span>' + JOURS[j].slice(0, 3) + '<i>' + JOURS[j].slice(3) + '</i></span>';
+    }).join('') + '</div>';
+    var dernier = PL.addJ(moisPlus(m, 1) + '-01', -1);
+    for (var l = lundiDe(m + '-01'); l <= dernier; l = PL.addJ(l, 7)) {
+      if (E.impression && (PL.addJ(l, 6) < b.debut || l > b.fin)) continue; // papier : pas de semaine vide
+      h += '<div class="m-sem">';
+      for (var i = 0; i < 7; i++) h += caseJour(PL.addJ(l, i), m, b);
+      h += '</div>';
     }
     return h + '</div>';
   }
 
-  function htmlJour(d, ss, exams) {
-    var budget = PL.budgetJour(E.etat.dispo, d), ouvert = E.toutOuvert || E.joursOuverts[d];
-    var veille = E.etat.plannings.filter(function (p) { return PL.addJ(p.date, -1) === d; });
-    var cls = 'jour' + (d === E.auj ? ' auj' : '') + (d < E.auj ? ' passe' : '') + (exams.length ? ' examen' : '');
-    var faites = ss.filter(function (s) { return suivi(s).fait; }).length;
-    var h = '<section class="' + cls + '"><div class="j-tete">' +
-      '<button type="button" class="j-date" data-act="jour" data-jour="' + d + '" aria-expanded="' + !!ouvert + '"' + (ss.length ? '' : ' disabled') + '>' +
-      esc(fmtDate(d, true)) + (d === E.auj ? ' · aujourd\'hui' : '') + '</button>' +
-      '<span class="j-info">' + (exams.length ? '🎓 Examen' : ss.length ? fmtMin(ss.reduce(function (t, s) { return t + s.duree; }, 0)) + (faites ? ' · ' + faites + '/' + ss.length + ' faites' : '') :
-        budget ? 'rien de prévu' : 'sans révision') + '</span>' +
-      (d >= E.auj && !exams.length ? '<button type="button" class="lien j-edit" data-act="edit-jour" data-jour="' + d + '">' + fmtMin(budget) + ' dispo · modifier</button>' : '') +
-      '</div>';
+  function caseJour(d, m, b) {
+    var num = '<span class="m-num">' + (+d.slice(8)) + '</span>', hors = d.slice(0, 7) !== m;
+    if (d < b.debut || d > b.fin || (hors && E.impression)) return '<div class="m-jour vide' + (hors ? ' hors' : '') + '">' + num + '</div>';
+    var ss = seancesDu(d), faites = ss.filter(function (s) { return suivi(s).fait; }).length;
+    var exams = E.etat.plannings.filter(function (p) { return p.date === d; });
+    var veille = E.etat.plannings.some(function (p) { return PL.addJ(p.date, -1) === d; });
+    var repos = !ss.length && !exams.length && d >= E.auj && !PL.budgetJour(E.etat.dispo, d);
+    var lu = fmtDate(d) + (d === E.auj ? ', aujourd\'hui' : '') + ' : ' + (exams.length ? 'examen, ' + exams.map(nomPlanning).join(', ') :
+      ss.length ? ss.length + ' séance' + (ss.length > 1 ? 's' : '') + ', ' + fmtMin(totalMin(ss)) + (faites ? ', ' + faites + ' faite' + (faites > 1 ? 's' : '') : '') :
+        repos ? 'sans révision' : 'rien de prévu') + (veille ? ', veille d\'examen' : '');
+    return '<button type="button" id="cal-' + d + '" class="m-jour' + (hors ? ' hors' : '') + (d === E.auj ? ' auj' : '') + (d < E.auj ? ' passe' : '') + (exams.length ? ' examen' : '') +
+      '" data-act="jour" data-jour="' + d + '" aria-pressed="' + (d === E.jourVu) + '" aria-label="' + esc(lu) + '">' +
+      '<span class="m-haut">' + num + (veille ? '<span class="m-veille">🌙</span>' : '') + (ss.length ? '<span class="m-duree">' + fmtMin(totalMin(ss)) + '</span>' : '') + '</span>' +
+      exams.map(function (p) { return '<span class="m-ex">🎓 <span>' + esc(p.examen_nom) + '</span></span>'; }).join('') +
+      ss.map(function (s) {
+        var a = activite(s), ch = chapitre(planning(s.planning), s.chapitre); if (!a || !ch) return '';
+        return '<span class="m-s t-' + a.type + (suivi(s).fait ? ' fait' : '') + '"><span class="m-ico">' + (suivi(s).fait ? '✓' : TYPES[a.type].ico) + '</span> ' +
+          esc(code(ch) || ch.titre) + (E.impression ? ' – ' + esc(a.titre) : '') + '</span>';
+      }).join('') + (repos ? '<span class="m-repos">repos</span>' : '') + '</button>';
+  }
+
+  /** Détail du jour choisi, sous la grille. */
+  function detailJour(d) {
+    var ss = seancesDu(d), budget = PL.budgetJour(E.etat.dispo, d);
+    var exams = E.etat.plannings.filter(function (p) { return p.date === d; });
+    var titre = fmtDate(d);
+    var h = '<section class="j-detail" aria-live="polite"><div class="j-tete"><h2 id="jour-vu">' + esc(titre.charAt(0).toUpperCase() + titre.slice(1)) + (d === E.auj ? ' <span class="muted">· aujourd\'hui</span>' : '') + '</h2>' +
+      (d >= E.auj && !exams.length ? '<button type="button" class="lien j-edit" data-act="edit-jour" data-jour="' + d + '">' + fmtMin(budget) + ' dispo · modifier</button>' : '') + '</div>';
     if (E.editJour === d) {
-      h += '<form class="j-form" data-form="jour" data-jour="' + d + '"><label for="min-' + d + '">Minutes disponibles le ' + esc(fmtDate(d)) + ' (0 = jour sans révision)</label>' +
+      h += '<form class="j-form card" data-form="jour" data-jour="' + d + '"><label for="min-' + d + '">Minutes disponibles le ' + esc(titre) + ' (0 = jour sans révision)</label>' +
         '<input id="min-' + d + '" type="number" min="0" max="600" step="5" value="' + budget + '"> <button class="btn" type="submit">Enregistrer</button> ' +
         '<button class="btn ghost" type="button" data-act="annuler-jour">Annuler</button></form>';
     }
     exams.forEach(function (p) { h += '<p class="j-exam">🎓 <b>' + esc(nomPlanning(p)) + '</b></p>'; });
-    veille.forEach(function (p) { h += '<p class="j-veille">🌙 Veille de « ' + esc(p.examen_nom) + ' » : rappel léger, coucher tôt.</p>'; });
-    if (ss.length) {
-      h += '<ul class="puces">' + ss.map(function (s) {
-        var a = activite(s), ch = chapitre(planning(s.planning), s.chapitre); if (!a || !ch) return '';
-        return '<li class="' + (suivi(s).fait ? 'fait' : '') + '"><span aria-hidden="true">' + TYPES[a.type].ico + '</span> ' +
-          (suivi(s).fait ? '<span class="sr">fait : </span>✓ ' : '') + esc(code(ch) || ch.titre) + ' – ' + esc(a.titre) + ' <span class="muted">(' + s.duree + ' min)</span></li>';
-      }).join('') + '</ul>';
-    }
-    if (ouvert && ss.length && !E.toutOuvert) h += '<div class="j-detail">' + ss.map(function (s) { return htmlSeance(s, false); }).join('') + '</div>';
-    return h + '</section>';
+    E.etat.plannings.forEach(function (p) {
+      if (PL.addJ(p.date, -1) === d) h += '<p class="j-veille">🌙 Veille de « ' + esc(p.examen_nom) + ' » : rappel léger, coucher tôt.</p>';
+    });
+    if (!ss.length && !exams.length) h += '<p class="muted">' + (d < E.auj || budget ? 'Rien de prévu ce jour-là.' : 'Jour sans révision.') + '</p>';
+    return h + ss.map(function (s) { return htmlSeance(s, false); }).join('') + '</section>';
+  }
+
+  /** Change de mois et choisit un jour utile : aujourd'hui, sinon le premier jour avec une séance. */
+  function changerMois(n) {
+    var b = bornesCalendrier(), m = moisPlus(E.moisVu, n);
+    if (m < b.debut.slice(0, 7) || m > b.fin.slice(0, 7)) return;
+    var js = E.etat.seances.map(function (s) { return s.date; }).filter(function (d) { return d.slice(0, 7) === m; }).sort();
+    E.moisVu = m; E.editJour = null;
+    E.jourVu = E.auj.slice(0, 7) === m ? E.auj : js[0] || (b.fin.slice(0, 7) === m ? b.fin : m + '-01');
+    render();
   }
 
   /** Jauges d'avancement par chapitre (séances faites / prévues, dernière auto-évaluation). */
@@ -707,8 +766,8 @@
   }
 
   function imprimer() {
-    E.vue = 'calendrier'; E.toutOuvert = true; render();
-    setTimeout(function () { window.print(); E.toutOuvert = false; render(); }, 50);
+    E.vue = 'calendrier'; E.impression = true; render();
+    setTimeout(function () { window.print(); E.impression = false; render(); }, 50);
   }
 
   /* =====================================================================
@@ -748,7 +807,10 @@
         if (navigator.clipboard) navigator.clipboard.writeText(el.dataset.texte).then(function () { annoncer('Nom de la page copié.'); render(); });
         break;
       case 'recalculer': recalculer(); annoncer('Les séances non faites sont replacées dans les jours qui viennent.'); render(); break;
-      case 'jour': E.joursOuverts[el.dataset.jour] = !E.joursOuverts[el.dataset.jour]; render(); break;
+      case 'jour':
+        E.jourVu = el.dataset.jour; E.editJour = null; render();
+        document.getElementById('jour-vu').scrollIntoView({ block: 'nearest' }); break;
+      case 'mois': changerMois(+el.dataset.n); break;
       case 'edit-jour': E.editJour = el.dataset.jour; render(); var inp = document.getElementById('min-' + el.dataset.jour); if (inp) inp.focus(); break;
       case 'annuler-jour': E.editJour = null; render(); break;
       case 'imprimer': imprimer(); break;
