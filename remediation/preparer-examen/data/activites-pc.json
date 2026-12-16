@@ -1,6 +1,6 @@
 {
-  "version": "2026-12-15",
-  "a_lire": "Banque d'activités de physique-chimie (mode complet). Pour ajouter ou modifier une activité ou un chapitre, voir le README, section « Modifier la banque d'activités ». duree = minutes ; niveau = niveau de l'élève visé (1 débutant, 2 intermédiaire, 3 à l'aise) ; piliers et principes renvoient aux identifiants de data/piliers.json. Le contenu des activités cours et exercices vient uniquement des fichiers « COURS » et « SENTRAINER » de la professeure (questions de restitution et réponses, points clés, flashcards, questions des exercices). Les exercices des chapitres sans fichier SENTRAINER sont les exercices types de leur cours.",
+  "version": "2026-12-16b",
+  "a_lire": "Banque d'activités de physique-chimie (mode complet). Pour ajouter ou modifier une activité ou un chapitre, voir le README, section « Modifier la banque d'activités ». duree = minutes ; niveau = niveau de l'élève visé (1 débutant, 2 intermédiaire, 3 à l'aise) ; piliers et principes renvoient aux identifiants de data/piliers.json. Flashcards (chapitres[].flashcards) : uniquement ce que l'élève doit savoir sans document le jour du bac ; pas de valeurs tabulées ni de lois fournies dans les sujets. Exercices de classe : uniquement ceux des fichiers « SENTRAINER » ; un chapitre sans fichier SENTRAINER n'a pas d'exercice et reçoit davantage de sujets de bac. Temps limité : sujets de bac Labolycée. Questions de restitution et points clés : fichiers « COURS » de la professeure.",
   "regle_duree_temps_limite": "duree_chrono = barème × 10,5 min (3 h 30 pour 20 points), arrondi à 5 min ; duree = duree_chrono + 15 min d'autocorrection.",
   "chapitres": [
     {
@@ -32,55 +32,63 @@
         "Un spectre IR représente T = f(σ) avec T = I/I₀ (en %) et σ = 1/λ (en cm⁻¹) ; la zone 1500–4000 cm⁻¹ caractérise les groupes caractéristiques, la zone 400–1500 cm⁻¹ est l'empreinte digitale."
       ],
       "flashcards": {
-        "source": "C1 Cours",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Suffixe des amines ? Exemple du cours.",
-            "r": "-amine ; éthanamine."
+            "q": "Que représente-t-on dans une formule topologique ?",
+            "r": "Le squelette carboné en ligne brisée. Les atomes C et les H qu'ils portent ne sont pas écrits ; on écrit les autres atomes et les H qu'ils portent."
           },
           {
-            "q": "Suffixe des amides ? Exemple du cours.",
-            "r": "-amide ; éthanamide."
+            "q": "Que sont deux isomères de constitution ?",
+            "r": "Des molécules de même formule brute mais de formules semi-développées (ou topologiques) différentes."
           },
           {
-            "q": "Comment se nomme un acide carboxylique ?",
-            "r": "acide racine-oïque."
+            "q": "Quel groupe caractéristique porte un alcool ? Quel est son suffixe ?",
+            "r": "Le groupe hydroxyle –OH ; suffixe -ol."
           },
           {
-            "q": "Où place-t-on les insaturations dans le nom ?",
-            "r": "Avec leur(s) indice(s), entre l'alcane parent et le suffixe."
+            "q": "Quel groupe caractéristique portent les aldéhydes et les cétones ? Comment les distinguer ?",
+            "r": "Le groupe carbonyle C=O. Aldéhyde (-al) : C=O en bout de chaîne, lié à un H. Cétone (-one) : C=O lié à deux atomes de carbone."
           },
           {
-            "q": "Butane et méthylpropane : quel type d'isomérie ?",
-            "r": "Isomérie de squelette (températures d'ébullition et de fusion différentes)."
+            "q": "Quel groupe caractéristique porte un acide carboxylique ? Comment se nomme-t-il ?",
+            "r": "Le groupe carboxyle –COOH ; « acide …oïque »."
           },
           {
-            "q": "Isomères de position : qu'est-ce qui change ?",
-            "r": "Seulement la position du groupe ; la chaîne et la fonction sont identiques."
+            "q": "Quel groupe caractéristique porte un ester ? Comment se nomme-t-il ?",
+            "r": "Le groupe –COO–C (C=O et O lié à un autre carbone) ; « …oate de …yle »."
           },
           {
-            "q": "Isomères de fonction : qu'est-ce qui change ?",
-            "r": "La fonction chimique ; la chaîne carbonée est identique."
+            "q": "Comment distinguer une amine d'un amide ?",
+            "r": "Amine : N lié à des atomes C ou H, sans C=O voisin (suffixe -amine). Amide : N directement lié à un C=O (suffixe -amide)."
           },
           {
-            "q": "Comment représente-t-on un polymère ?",
-            "r": "Le motif entre crochets, suivi du nombre n de répétitions."
+            "q": "Racines des noms de molécules pour 1, 2, 3, 4, 5 et 6 atomes de carbone ?",
+            "r": "Méth-, éth-, prop-, but-, pent-, hex-."
           },
           {
-            "q": "Qu'est-ce qui détermine notamment les propriétés physiques d'un polymère ?",
-            "r": "La valeur de son degré de polymérisation n."
+            "q": "Comment choisit-on la chaîne principale et sa numérotation ?",
+            "r": "C'est la chaîne carbonée la plus longue qui porte la fonction principale ; on la numérote pour donner à cette fonction l'indice le plus petit."
           },
           {
-            "q": "Pourquoi les molécules absorbent-elles les ondes IR ?",
-            "r": "L'énergie d'élongation et de déformation des liaisons covalentes correspond à l'énergie des ondes IR."
+            "q": "Comment nomme-t-on une ramification –CH₃ ? et –CH₂–CH₃ ?",
+            "r": "Méthyl et éthyl, placés avant le nom de la chaîne principale avec leur indice de position."
           },
           {
-            "q": "Que caractérise chaque bande d'absorption d'un spectre IR ?",
-            "r": "Un type de liaison."
+            "q": "Qu'est-ce qu'un squelette carboné insaturé ?",
+            "r": "Un squelette qui possède au moins une liaison multiple (C=C ou C≡C) entre deux atomes de carbone."
           },
           {
-            "q": "Comment caractériser un solide pur par une mesure physique ?",
-            "r": "Par sa température de fusion, mesurée sur banc Koffler."
+            "q": "Qu'est-ce qu'un polymère ? Qu'est-ce que son motif ?",
+            "r": "Une très longue molécule formée par la répétition d'un même groupe d'atomes, le motif."
+          },
+          {
+            "q": "Cite un polymère naturel et un polymère synthétique, avec un usage pour chacun.",
+            "r": "Par exemple : cellulose (papier, coton) ou caoutchouc naturel ; polyéthylène (sacs, bouteilles) ou PVC (tuyaux)."
+          },
+          {
+            "q": "À quoi sert un spectre infrarouge ?",
+            "r": "À identifier les liaisons présentes (O–H, C=O…), donc les groupes caractéristiques, en comparant les bandes à une table fournie."
           }
         ]
       }
@@ -112,55 +120,63 @@
         "Beer-Lambert et Kohlrausch valent pour des solutions diluées, pV = nRT pour une faible pression ; la valeur de l'inconnue doit être incluse dans la gamme étalon."
       ],
       "flashcards": {
-        "source": "C2 Cours",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "λ(H₃O⁺) à 25 °C ?",
-            "r": "35,0 mS·m²·mol⁻¹."
+            "q": "Loi de Beer-Lambert : expression et unités ?",
+            "r": "A = ε·ℓ·c, avec A sans unité, ℓ en cm, c en mol·L⁻¹ et ε en L·mol⁻¹·cm⁻¹."
           },
           {
-            "q": "λ(HO⁻) à 25 °C ?",
-            "r": "19,9 mS·m²·mol⁻¹."
+            "q": "À quelle condition la loi de Beer-Lambert est-elle valable ?",
+            "r": "La solution doit être suffisamment diluée (et la lumière monochromatique)."
           },
           {
-            "q": "λ(Na⁺) et λ(Cl⁻) à 25 °C ?",
-            "r": "5,0 et 7,6 mS·m²·mol⁻¹."
+            "q": "À quelle longueur d'onde règle-t-on en général le spectrophotomètre ? Pourquoi ?",
+            "r": "À la longueur d'onde du maximum d'absorption de l'espèce dosée : la mesure est alors la plus sensible."
           },
           {
-            "q": "Qu'est-ce qu'une gamme étalon ?",
-            "r": "Un ensemble de solutions de concentrations connues, préparées par dilution d'une solution de l'espèce à doser."
+            "q": "Comment prévoir la couleur d'une solution à partir de son spectre UV-visible ?",
+            "r": "Elle a la couleur complémentaire de celle qu'elle absorbe le plus (cercle chromatique)."
           },
           {
-            "q": "Qu'est-ce qu'une courbe d'étalonnage ?",
-            "r": "La grandeur mesurée (absorbance, conductance ou conductivité…) en fonction de la concentration en espèce dosée."
+            "q": "Loi de Kohlrausch pour une solution contenant des ions X₁, X₂… ?",
+            "r": "σ = λ₁·[X₁] + λ₂·[X₂] + … avec σ en S·m⁻¹, λ en S·m²·mol⁻¹ et les concentrations en mol·m⁻³."
           },
           {
-            "q": "Unité de la constante de cellule k ?",
-            "r": "m⁻¹."
+            "q": "À quelle condition la loi de Kohlrausch est-elle valable ?",
+            "r": "La solution ionique doit être diluée."
           },
           {
-            "q": "Unité de la conductance G ?",
-            "r": "Le siemens (S)."
+            "q": "Convertis 1 mol·L⁻¹ en mol·m⁻³.",
+            "r": "1 mol·L⁻¹ = 1 000 mol·m⁻³."
           },
           {
-            "q": "Unité SI de la conductivité molaire ionique λ ?",
-            "r": "S·m²·mol⁻¹."
+            "q": "Équation d'état du gaz parfait, avec les unités ?",
+            "r": "p·V = n·R·T, avec p en Pa, V en m³, n en mol, T en K."
           },
           {
-            "q": "Comment se comporte une cellule de conductimétrie plongée dans une solution ionique ?",
-            "r": "Comme un conducteur ohmique : U est proportionnelle à I (loi d'Ohm)."
+            "q": "Quelles sont les étapes d'un dosage par étalonnage ?",
+            "r": "Préparer une gamme de solutions de concentrations connues, mesurer la grandeur (A ou σ), tracer la courbe d'étalonnage, mesurer la solution inconnue, lire ou calculer sa concentration."
           },
           {
-            "q": "Unité de l'absorbance ?",
-            "r": "Aucune : grandeur sans dimension."
+            "q": "Quelle précaution prendre sur la concentration de la solution dosée par étalonnage ?",
+            "r": "Elle doit être comprise entre les concentrations extrêmes de la gamme. Si elle est trop concentrée, on la dilue."
           },
           {
-            "q": "Équation d'état du gaz parfait et sa condition de validité ?",
-            "r": "pV = nRT, valable à faible pression."
+            "q": "Relation de dilution et facteur de dilution ?",
+            "r": "C_mère·V_mère = C_fille·V_fille ; F = C_mère/C_fille = V_fille/V_mère."
           },
           {
-            "q": "Quelle loi sert au suivi conductimétrique des titrages ?",
-            "r": "La loi de Kohlrausch."
+            "q": "Quelle verrerie utilise-t-on pour une dilution précise ?",
+            "r": "Une pipette jaugée pour prélever la solution mère et une fiole jaugée pour préparer la solution fille."
+          },
+          {
+            "q": "Quel matériel utilise-t-on pour une dissolution précise ? Quelle masse faut-il peser ?",
+            "r": "Balance, coupelle, entonnoir, fiole jaugée ; m = C·V·M."
+          },
+          {
+            "q": "Relation entre concentration en masse cm et concentration en quantité de matière C ?",
+            "r": "cm = C·M (g·L⁻¹ = mol·L⁻¹ × g·mol⁻¹)."
           }
         ]
       }
@@ -192,51 +208,59 @@
         "Si l'état initial ne contient que les réactifs, Qr,i = 0 : évolution dans le sens direct ; s'il ne contient que les produits, Qr,i est infini : évolution dans le sens indirect."
       ],
       "flashcards": {
-        "source": "C3 COURS",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Valeur de la concentration standard c° ?",
-            "r": "c° = 1 mol·L⁻¹."
+            "q": "Quand dit-on qu'une transformation est non totale ?",
+            "r": "Quand, à l'état final, tous les réactifs et tous les produits sont présents : xf < xmax."
           },
           {
-            "q": "Unité de la constante d'équilibre K ?",
-            "r": "Aucune : grandeur sans dimension."
+            "q": "Définis le taux d'avancement final τ.",
+            "r": "τ = xf/xmax (sans unité, entre 0 et 1)."
           },
           {
-            "q": "Quel symbole utilise-t-on pour modéliser une réaction non totale ?",
-            "r": "Une double flèche ⇌ (deux réactions opposées)."
+            "q": "Que signifient τ = 1 et τ < 1 ?",
+            "r": "τ = 1 : transformation totale. τ < 1 : transformation non totale, le système atteint un équilibre."
           },
           {
-            "q": "« Pile morte » : que vaut Qr ?",
-            "r": "Le système est à l'équilibre : Qr a rejoint la constante d'équilibre K."
+            "q": "Qu'est-ce qu'un équilibre chimique dynamique ?",
+            "r": "Les quantités de matière ne varient plus, mais les réactions directe et inverse continuent à la même vitesse."
           },
           {
-            "q": "Équation de la synthèse de l'ammoniac (Haber-Bosch) ?",
-            "r": "N₂ + 3 H₂ ⇌ 2 NH₃ (un équilibre)."
+            "q": "Expression du quotient de réaction Qr pour A(aq) + 2 B(aq) ⇌ C(aq) + D(aq) ?",
+            "r": "Qr = ([C]/c°)·([D]/c°) / (([A]/c°)·([B]/c°)²), avec c° = 1 mol·L⁻¹. Les coefficients deviennent des puissances ; Qr est sans unité."
           },
           {
-            "q": "Comment l'industrie maximise-t-elle la production d'ammoniac ?",
-            "r": "En jouant sur la pression et en retirant le produit, pour déplacer l'équilibre."
+            "q": "Quelles espèces n'apparaissent pas dans Qr ?",
+            "r": "Le solvant (l'eau) et les solides : on les remplace par 1."
           },
           {
-            "q": "À l'équilibre, les concentrations évoluent-elles encore ?",
-            "r": "Non, mais les transformations continuent à l'échelle microscopique : ce n'est pas un arrêt."
+            "q": "Que vaut Qr à l'équilibre ?",
+            "r": "Qr,éq = K(T), la constante d'équilibre."
           },
           {
-            "q": "Qr,éq dépend-il de la composition initiale ?",
-            "r": "Non : à température fixée, il prend toujours la même valeur K."
+            "q": "De quoi dépend la constante d'équilibre K ?",
+            "r": "Seulement de la réaction et de la température, pas de la composition initiale."
           },
           {
-            "q": "Cite les perturbations envisagées par le principe de Le Chatelier.",
-            "r": "Ajout d'un réactif, retrait d'un produit, variation de température ou de pression."
+            "q": "Sens d'évolution spontanée si Qr,i < K ?",
+            "r": "Sens direct : des réactifs vers les produits. Qr augmente jusqu'à K."
           },
           {
-            "q": "Pourquoi l'estérification donne-t-elle un mélange réactifs + produits ?",
-            "r": "C'est une réaction limitée : elle atteint un équilibre où réactifs et produits coexistent."
+            "q": "Sens d'évolution spontanée si Qr,i > K ?",
+            "r": "Sens inverse : des produits vers les réactifs. Qr diminue jusqu'à K."
           },
           {
-            "q": "Pourquoi l'acidification des océans relève-t-elle des équilibres chimiques ?",
-            "r": "Le CO₂ dissous dans l'eau de mer établit un équilibre acide-base qui abaisse le pH, décrit par un quotient de réaction."
+            "q": "Que se passe-t-il si Qr,i = K ?",
+            "r": "Le système est déjà à l'équilibre : sa composition n'évolue plus."
+          },
+          {
+            "q": "Que vaut Qr,i si l'on introduit seulement les réactifs ? Conséquence ?",
+            "r": "Qr,i = 0, donc Qr,i < K : le système évolue dans le sens direct."
+          },
+          {
+            "q": "Comment trouver l'avancement maximal xmax ?",
+            "r": "Avec un tableau d'avancement : on annule la quantité finale de chaque réactif et on garde la plus petite valeur de x."
           }
         ]
       }
@@ -270,51 +294,63 @@
         "La dilution d'un acide concentré est fortement exothermique : on verse toujours l'acide dans l'eau, jamais l'inverse."
       ],
       "flashcards": {
-        "source": "C4 COURS",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qui a introduit la grandeur pH, et quand ?",
-            "r": "Le biochimiste danois Søren Sørensen, en 1909."
+            "q": "Définis un acide selon Brönsted.",
+            "r": "Une espèce chimique capable de céder un ion hydrogène H⁺."
           },
           {
-            "q": "Modèle de Lewis des acides et des bases ?",
-            "r": "Capacité à accepter ou à donner un doublet d'électrons."
+            "q": "Définis une base selon Brönsted.",
+            "r": "Une espèce chimique capable de capter un ion hydrogène H⁺."
           },
           {
-            "q": "Que signifie un hydrogène « labile » ?",
-            "r": "Un hydrogène mobile, facilement cédé sous forme de H⁺."
+            "q": "Qu'est-ce qu'un couple acide-base ? Écris sa demi-équation.",
+            "r": "Deux espèces qui se transforment l'une en l'autre par échange d'un H⁺ : AH = A⁻ + H⁺."
           },
           {
-            "q": "Quel acide sécrète l'estomac, et à quel pH ?",
-            "r": "De l'acide chlorhydrique, pH ≈ 1,5."
+            "q": "Que se passe-t-il lors d'une réaction acide-base ?",
+            "r": "L'acide d'un couple cède un H⁺ à la base d'un autre couple."
           },
           {
-            "q": "Comment agit un comprimé anti-acide ?",
-            "r": "Il contient une base (hydrogénocarbonate) qui capte les ions H⁺ en excès : réaction acide-base."
+            "q": "Comment écrit-on l'équation d'une réaction acide-base ?",
+            "r": "On écrit les deux demi-équations dans le sens où elles ont lieu, puis on les additionne : les H⁺ se simplifient."
           },
           {
-            "q": "Origine des pluies acides ?",
-            "r": "Les oxydes de soufre et d'azote des fumées industrielles forment des acides dans l'atmosphère."
+            "q": "Qu'est-ce qu'une espèce amphotère ? Exemple ?",
+            "r": "Une espèce qui est l'acide d'un couple et la base d'un autre ; par exemple l'eau H₂O ou l'ion hydrogénocarbonate HCO₃⁻."
           },
           {
-            "q": "pH du sang cité dans le cours ?",
-            "r": "Proche de 7,4, maintenu grâce à l'ion hydrogénocarbonate (amphotère)."
+            "q": "Quels sont les deux couples acide-base de l'eau ?",
+            "r": "H₃O⁺/H₂O et H₂O/HO⁻."
           },
           {
-            "q": "Comment qualifie-t-on l'eau, qui peut être acide ou base ?",
-            "r": "De solvant amphiprotique."
+            "q": "Couples de l'acide éthanoïque et de l'ion ammonium ?",
+            "r": "CH₃COOH/CH₃COO⁻ et NH₄⁺/NH₃."
           },
           {
-            "q": "Autre nom de la demi-équation acido-basique ?",
-            "r": "Demi-équation protonique."
+            "q": "Couples liés au dioxyde de carbone dissous ?",
+            "r": "(CO₂, H₂O)/HCO₃⁻ et HCO₃⁻/CO₃²⁻."
           },
           {
-            "q": "Dans l'eau, les amines sont-elles plutôt des acides ou des bases ?",
-            "r": "Essentiellement des bases."
+            "q": "Quelle est la base conjuguée d'un acide carboxylique R–COOH ?",
+            "r": "L'ion carboxylate R–COO⁻."
           },
           {
-            "q": "Quelle capacité mathématique est associée au pH ?",
-            "r": "Utiliser la fonction logarithme décimal et sa réciproque."
+            "q": "Quel est l'acide conjugué d'une amine R–NH₂ ? Pourquoi une amine est-elle une base ?",
+            "r": "L'ion ammonium R–NH₃⁺ ; l'atome d'azote a un doublet non liant qui peut capter un H⁺."
+          },
+          {
+            "q": "Expression du pH ?",
+            "r": "pH = −log([H₃O⁺]/c°), avec c° = 1 mol·L⁻¹."
+          },
+          {
+            "q": "Comment calculer [H₃O⁺] à partir du pH ?",
+            "r": "[H₃O⁺] = c°·10^(−pH), en mol·L⁻¹."
+          },
+          {
+            "q": "Comment varie le pH quand [H₃O⁺] est multipliée par 10 ?",
+            "r": "Il diminue de 1."
           }
         ]
       }
@@ -350,55 +386,67 @@
         "Une solution tampon, mélange d'un acide faible et de sa base conjuguée en proportions voisines, a un pH qui varie très peu par ajout modéré d'acide, de base ou par dilution ; pouvoir tampon maximal à pH = pKA."
       ],
       "flashcards": {
-        "source": "C5 COURS eleves",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Ke et pKe à 60 °C ?",
-            "r": "Ke = 1,00×10⁻¹³ ; pKe = 13,0."
+            "q": "Qu'est-ce qu'un acide fort ? un acide faible ?",
+            "r": "Fort : sa réaction avec l'eau est (quasi) totale. Faible : sa réaction avec l'eau n'est pas totale, c'est un équilibre."
           },
           {
-            "q": "[H₃O⁺] dans l'eau pure à 25 °C ?",
-            "r": "1,0×10⁻⁷ mol·L⁻¹ (pH = 7)."
+            "q": "Équation de la réaction d'un acide faible AH avec l'eau ?",
+            "r": "AH(aq) + H₂O(ℓ) ⇌ A⁻(aq) + H₃O⁺(aq)."
           },
           {
-            "q": "Espèces dissoutes dans l'acide chlorhydrique ? l'acide nitrique ?",
-            "r": "H₃O⁺(aq) et Cl⁻(aq) ; H₃O⁺(aq) et NO₃⁻(aq)."
+            "q": "Équation de la réaction d'une base faible A⁻ avec l'eau ?",
+            "r": "A⁻(aq) + H₂O(ℓ) ⇌ AH(aq) + HO⁻(aq)."
           },
           {
-            "q": "Espèces dissoutes dans la soude ?",
-            "r": "Na⁺(aq) et HO⁻(aq)."
+            "q": "pH d'une solution d'acide fort de concentration C ?",
+            "r": "pH = −log(C/c°), car [H₃O⁺] = C."
           },
           {
-            "q": "Espèce dissoute dans l'acide éthanoïque ? dans l'ammoniac ?",
-            "r": "CH₃COOH(aq) ; NH₃(aq)."
+            "q": "Expression de la constante d'acidité KA ?",
+            "r": "KA = [A⁻]éq·[H₃O⁺]éq / ([AH]éq·c°)."
           },
           {
-            "q": "KA et pKA du couple acide benzoïque/ion benzoate à 25 °C ?",
-            "r": "KA = 6,3×10⁻⁵ ; pKA = 4,2."
+            "q": "Exprime KA en fonction de C et de [H₃O⁺] pour un acide faible AH de concentration C.",
+            "r": "KA = [H₃O⁺]² / ((C − [H₃O⁺])·c°), car [A⁻] = [H₃O⁺] et [AH] = C − [H₃O⁺]."
           },
           {
-            "q": "Qu'est-ce que la teinte sensible d'un indicateur coloré ?",
-            "r": "La superposition des teintes de ses formes acide et basique, observée dans sa zone de virage."
+            "q": "Relations entre KA et pKA ?",
+            "r": "pKA = −log KA et KA = 10^(−pKA)."
           },
           {
-            "q": "Entre quelles valeurs le pH du sang doit-il rester ?",
-            "r": "Entre 7,35 et 7,45 (milieu tamponné) ; sinon acidose ou alcalose."
+            "q": "Que représente le produit ionique de l'eau Ke ? Valeur à 25 °C ?",
+            "r": "Ke = [H₃O⁺]·[HO⁻]/c°² = 1,0×10⁻¹⁴ à 25 °C (pKe = 14)."
           },
           {
-            "q": "Deux usages des solutions tampons ?",
-            "r": "Étalonner les pH-mètres ; stabiliser le pH de certains milieux réactionnels."
+            "q": "Comment comparer la force de deux acides faibles ?",
+            "r": "Le plus fort a le KA le plus grand, donc le pKA le plus petit. À même concentration, sa solution a le pH le plus petit."
           },
           {
-            "q": "Indicateur choisi pour titrer l'acide chlorhydrique par la soude ?",
-            "r": "Le bleu de bromothymol (pKA = 7,1), dont la zone de virage inclut le pH à l'équivalence (7,0)."
+            "q": "Décris le diagramme de prédominance du couple AH/A⁻.",
+            "r": "Sur un axe de pH : AH prédomine si pH < pKA, A⁻ prédomine si pH > pKA ; à pH = pKA, [AH] = [A⁻]."
           },
           {
-            "q": "Une base est d'autant plus forte que… ?",
-            "r": "…elle fixe facilement les protons (elle favorise la formation d'ions hydroxyde) : τ plus grand, pH plus élevé à concentration égale."
+            "q": "Comment lire le pKA sur un diagramme de distribution ?",
+            "r": "C'est le pH du point où les deux courbes se croisent (50 % de chaque espèce)."
           },
           {
-            "q": "Pourquoi l'acide sorbique ne protège-t-il les aliments qu'à pH bas ?",
-            "r": "Il n'est efficace que sous sa forme acide (non dissociée), qui prédomine à pH bas."
+            "q": "Qu'est-ce qu'une solution tampon ?",
+            "r": "Une solution dont le pH varie peu quand on ajoute une petite quantité d'acide ou de base, ou quand on la dilue."
+          },
+          {
+            "q": "Comment choisit-on un indicateur coloré pour un titrage ?",
+            "r": "Sa zone de virage doit contenir le pH à l'équivalence."
+          },
+          {
+            "q": "Formules des solutions d'acide chlorhydrique et d'acide nitrique ?",
+            "r": "(H₃O⁺(aq) + Cl⁻(aq)) et (H₃O⁺(aq) + NO₃⁻(aq)) : ce sont deux acides forts."
+          },
+          {
+            "q": "Formules des solutions d'hydroxyde de sodium (soude) et d'ammoniac ?",
+            "r": "(Na⁺(aq) + HO⁻(aq)), base forte, et NH₃(aq), base faible."
           }
         ]
       }
@@ -433,99 +481,63 @@
         "Titre massique : cm = m_soluté / V_solution (g·L⁻¹) ; pourcentage massique p = m_soluté / m_solution (sans unité ou en %) ; ρ = d × ρ_eau."
       ],
       "flashcards": {
-        "source": "C6 Cours ENRICHI et C7 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Principe d’un titrage ?",
-            "r": "Faire réagir totalement une espèce à doser avec une solution titrante de concentration connue, jusqu’à l’équivalence."
+            "q": "Quelles qualités doit avoir la réaction support d'un titrage ?",
+            "r": "Elle doit être totale, rapide et unique."
           },
           {
-            "q": "Qu’est-ce que l’équivalence d’un titrage ?",
-            "r": "L’instant où les réactifs (titré et titrant) ont été introduits dans les proportions stœchiométriques."
+            "q": "Définis l'équivalence d'un titrage.",
+            "r": "C'est l'état où les réactifs titrant et titré ont été introduits dans les proportions stœchiométriques : ils sont tous deux entièrement consommés."
           },
           {
-            "q": "Que suit-on dans un titrage conductimétrique ?",
-            "r": "La conductivité σ de la solution en fonction du volume de titrant versé."
+            "q": "Relation à l'équivalence pour A + 2 B → produits (A titré, B titrant) ?",
+            "r": "n(A) = n(B versé à l'équivalence)/2 : on divise chaque quantité par son coefficient."
           },
           {
-            "q": "Comment repère-t-on l’équivalence en conductimétrie ?",
-            "r": "Par un changement de pente (intersection de deux portions de droite)."
+            "q": "Pour une réaction 1 pour 1, comment calculer la concentration CA de l'espèce titrée ?",
+            "r": "CA = CB·VE/VA."
           },
           {
-            "q": "De quoi dépend la conductivité σ ?",
-            "r": "De la nature, de la concentration et de la température des ions en solution (loi de Kohlrausch)."
+            "q": "Quel est le réactif limitant avant l'équivalence ? et après ?",
+            "r": "Avant : le réactif titrant. Après : le réactif titré, qui est entièrement consommé."
           },
           {
-            "q": "Quels ions ont les plus grandes conductivités molaires ioniques ?",
-            "r": "Les ions H₃O⁺ et OH⁻."
+            "q": "Décris le montage d'un titrage.",
+            "r": "Burette graduée : solution titrante. Bécher, sur un agitateur magnétique : volume précis de solution titrée, avec la sonde (pH-mètre ou conductimètre) ou l'indicateur coloré."
           },
           {
-            "q": "Pourquoi préférer la conductimétrie à un indicateur coloré ?",
-            "r": "Elle fonctionne sur solutions colorées ou troubles et ne dépend pas de la couleur."
+            "q": "Comment repérer VE sur une courbe de titrage conductimétrique ?",
+            "r": "C'est l'abscisse du point d'intersection des deux droites."
           },
           {
-            "q": "Condition sur la réaction support de titrage ?",
-            "r": "Elle doit être totale (et unique)."
+            "q": "Comment repérer VE sur une courbe pH-métrique ? (deux méthodes)",
+            "r": "Méthode des tangentes parallèles, ou extremum de la courbe dérivée dpH/dV."
           },
           {
-            "q": "Un ion spectateur influence-t-il l’allure ?",
-            "r": "Sa concentration reste constante avant l’équivalence : il déplace la courbe mais ne change pas la pente."
+            "q": "Comment repère-t-on l'équivalence avec un indicateur coloré ?",
+            "r": "Par le changement de couleur du mélange."
           },
           {
-            "q": "Pourquoi garder le volume quasi constant ?",
-            "r": "Une dilution modifierait σ indépendamment de la réaction, faussant l’interprétation."
+            "q": "Comment justifier un changement de pente en conductimétrie ?",
+            "r": "On compare les ions consommés, apportés ou formés avant et après l'équivalence, et leurs conductivités molaires ioniques λ (fournies)."
           },
           {
-            "q": "Que faire du volume équivalent une fois lu ?",
-            "r": "L’utiliser dans la relation à l’équivalence pour calculer la concentration cherchée."
+            "q": "Pourquoi la conductivité augmente-t-elle après l'équivalence ?",
+            "r": "Les ions de la solution titrante ajoutée en excès s'accumulent : ils ne sont plus consommés."
           },
           {
-            "q": "Que suit-on dans un titrage pH-métrique ?",
-            "r": "Le pH de la solution en fonction du volume de titrant versé."
+            "q": "Définitions du titre massique w et de la densité d ?",
+            "r": "w = m(soluté)/m(solution) ; d = ρ(solution)/ρ(eau)."
           },
           {
-            "q": "Comment repère-t-on l’équivalence en pH-métrie ?",
-            "r": "Par un saut brutal de pH (point d’inflexion de la courbe)."
+            "q": "Concentration C d'une solution commerciale connue par w et d ?",
+            "r": "C = w·d·ρ(eau)/M, avec ρ(eau) = 1 000 g·L⁻¹."
           },
           {
-            "q": "Relation à l’équivalence (stœchiométrie 1:1) ?",
-            "r": "n(espèce titrée) = n(titrant versé) : c₁V₁ = c₂Véq."
-          },
-          {
-            "q": "Deux méthodes pour déterminer Véq ?",
-            "r": "Méthode des tangentes et méthode de la dérivée dpH/dV (maximum)."
-          },
-          {
-            "q": "Qu’est-ce que la demi-équivalence ?",
-            "r": "Le point où la moitié de l’espèce titrée a réagi ; pour un acide faible, pH = pKa."
-          },
-          {
-            "q": "Condition sur la réaction support ?",
-            "r": "Elle doit être totale et unique."
-          },
-          {
-            "q": "Qu’est-ce que le titre massique d’une solution ?",
-            "r": "La masse de soluté par litre de solution (g·L⁻¹), ou le pourcentage massique."
-          },
-          {
-            "q": "Comment passer de la densité à la masse volumique ?",
-            "r": "ρ = d × ρ_eau (avec ρ_eau = 1,00 g·mL⁻¹)."
-          },
-          {
-            "q": "pH à l’équivalence : acide fort/base forte ?",
-            "r": "pH = 7 (à 25 °C)."
-          },
-          {
-            "q": "pH à l’équivalence : acide faible/base forte ?",
-            "r": "pH > 7 (la base conjuguée formée est faiblement basique)."
-          },
-          {
-            "q": "Comment choisir un indicateur coloré ?",
-            "r": "Sa zone de virage doit encadrer le pH à l’équivalence."
-          },
-          {
-            "q": "Matériel du bécher pour un suivi pH-métrique ?",
-            "r": "Sonde pH étalonnée, agitateur magnétique ; burette (titrant) au-dessus."
+            "q": "Comment passer de la concentration trouvée à la masse d'espèce dans l'échantillon ?",
+            "r": "n = C·V, sans oublier une éventuelle dilution, puis m = n·M."
           }
         ]
       }
@@ -535,7 +547,7 @@
       "theme": "Chimie",
       "titre": "Cinétique chimique",
       "cours": ["C8 Cours ENRICHI"],
-      "entrainement": "C8 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Identifier des facteurs cinétiques ; citer les propriétés d'un catalyseur et l'identifier.",
         "Déterminer une vitesse volumique de disparition ou d'apparition à partir d'un graphique (automatisme E).",
@@ -559,63 +571,63 @@
         "Un catalyseur modifie le mécanisme réactionnel (chemin réactionnel fait d'étapes plus rapides) ; dans un mécanisme, un intermédiaire réactionnel est formé puis consommé, une flèche courbe va du site donneur au site accepteur."
       ],
       "flashcards": {
-        "source": "C8 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qu’est-ce qu’un facteur cinétique ?",
-            "r": "Un paramètre qui modifie la vitesse d’une réaction (concentration, température, surface de contact)."
+            "q": "Qu'est-ce qu'un facteur cinétique ? Cite les deux principaux.",
+            "r": "Une grandeur qui modifie la vitesse d'une transformation : la température et la concentration des réactifs."
           },
           {
-            "q": "Qu’est-ce qu’un catalyseur ?",
-            "r": "Une espèce qui accélère une réaction sans être consommée (régénérée) et sans apparaître dans l’équation."
+            "q": "Effet d'une augmentation de la température ou de la concentration des réactifs ?",
+            "r": "En général, la transformation est plus rapide."
           },
           {
-            "q": "Définition de la vitesse volumique de disparition d’un réactif ?",
-            "r": "L’opposé de la dérivée temporelle de sa concentration (en mol·L⁻¹·s⁻¹) ; toujours positive."
+            "q": "Qu'est-ce qu'un catalyseur ?",
+            "r": "Une espèce qui accélère une réaction sans modifier l'état final. Consommé puis régénéré, il n'apparaît pas dans l'équation de la réaction."
           },
           {
-            "q": "Comment estimer une vitesse sur un graphique ?",
-            "r": "Par le coefficient directeur de la tangente à la courbe à l’instant considéré."
+            "q": "Vitesse volumique de disparition d'un réactif A ?",
+            "r": "v = −d[A]/dt, par exemple en mol·L⁻¹·s⁻¹."
           },
           {
-            "q": "Qu’est-ce que le temps de demi-réaction t½ ?",
-            "r": "La durée au bout de laquelle la moitié de la variation totale est atteinte."
+            "q": "Vitesse volumique d'apparition d'un produit P ?",
+            "r": "v = d[P]/dt, par exemple en mol·L⁻¹·s⁻¹."
           },
           {
-            "q": "Trois signatures d’une loi d’ordre 1 ?",
-            "r": "v = k[A] ; ln[A] affine en t ; t½ constant (indépendant de [A]₀)."
+            "q": "Comment déterminer graphiquement une vitesse volumique à la date t ?",
+            "r": "On trace la tangente à la courbe de concentration à la date t et on calcule son coefficient directeur (on prend son opposé pour un réactif)."
           },
           {
-            "q": "Expression de t½ pour l’ordre 1 ?",
-            "r": "t½ = ln2/k (indépendant de la concentration initiale)."
+            "q": "Définis le temps de demi-réaction t½.",
+            "r": "Durée au bout de laquelle l'avancement atteint la moitié de sa valeur finale."
           },
           {
-            "q": "Solution de l’équation d’ordre 1 ?",
-            "r": "[A] = [A]₀·e^(–kt)."
+            "q": "Quand une réaction suit-elle une loi de vitesse d'ordre 1 par rapport à A ?",
+            "r": "Quand la vitesse de disparition de A est proportionnelle à sa concentration : v = k·[A], avec k en s⁻¹."
           },
           {
-            "q": "Qu’est-ce qu’un acte élémentaire ?",
-            "r": "Une étape du mécanisme se produisant en une seule rencontre d’entités (un seul choc)."
+            "q": "Équation différentielle et solution pour une loi d'ordre 1 ?",
+            "r": "d[A]/dt = −k·[A], de solution [A](t) = [A]₀·e^(−k·t)."
           },
           {
-            "q": "Qu’est-ce qu’un intermédiaire réactionnel ?",
-            "r": "Une espèce formée puis consommée au cours du mécanisme (absente de l’équation bilan)."
+            "q": "Expression de t½ pour une loi d'ordre 1 ? De quoi ne dépend-il pas ?",
+            "r": "t½ = ln2/k ; il ne dépend pas de la concentration initiale."
           },
           {
-            "q": "Que représente une flèche courbe ?",
-            "r": "Le mouvement d’un doublet d’électrons, du site donneur vers le site accepteur."
+            "q": "Cite trois façons de vérifier un ordre 1.",
+            "r": "v en fonction de [A] est une droite passant par l'origine ; ln[A] en fonction de t est une droite ; t½ ne dépend pas de [A]₀."
           },
           {
-            "q": "Effet d’une hausse de température (échelle microscopique) ?",
-            "r": "Chocs plus fréquents et plus efficaces → vitesse plus grande."
+            "q": "Dans un mécanisme, comment reconnaître un intermédiaire réactionnel ? un catalyseur ?",
+            "r": "Intermédiaire : formé dans une étape, puis consommé dans une suivante. Catalyseur : consommé dans une étape, puis régénéré."
           },
           {
-            "q": "Un catalyseur modifie-t-il l’état final ?",
-            "r": "Non : il ne change que la vitesse, pas le sens ni la composition finale."
+            "q": "Que représente une flèche courbe ? Dans quel sens ?",
+            "r": "Le déplacement d'un doublet d'électrons, d'un site donneur vers un site accepteur de doublet."
           },
           {
-            "q": "Analogie mathématique de l’ordre 1 ?",
-            "r": "La décroissance radioactive (même équation différentielle, même t½ = ln2/k)."
+            "q": "Pourquoi la vitesse augmente-t-elle avec la concentration et la température, à l'échelle microscopique ?",
+            "r": "Concentration : les chocs sont plus fréquents. Température : ils sont plus fréquents et plus énergétiques, donc plus souvent efficaces."
           }
         ]
       }
@@ -625,7 +637,7 @@
       "theme": "Chimie",
       "titre": "Stratégies en synthèse organique",
       "cours": ["C9 Cours ENRICHI"],
-      "entrainement": "C9 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Identifier les opérations d'un protocole qui optimisent la vitesse de formation d'un produit.",
         "Justifier l'augmentation du rendement (excès d'un réactif, élimination d'un produit).",
@@ -649,59 +661,63 @@
         "Une flèche courbe part d'un site donneur d'électrons (riche) et pointe vers un site accepteur (pauvre) ; elle matérialise la formation ou la rupture d'une liaison."
       ],
       "flashcards": {
-        "source": "C9 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Définition du rendement d’une synthèse ?",
-            "r": "η = nf / nmax : quantité obtenue sur quantité maximale théorique."
+            "q": "Définis le rendement d'une synthèse.",
+            "r": "η = n(produit obtenu)/n(produit maximal), où n max se calcule avec le réactif limitant. Sans unité, ou en %."
           },
           {
-            "q": "Comment déterminer nmax ?",
-            "r": "À partir du réactif limitant (celui qui s’épuise en premier)."
+            "q": "Comment augmenter la vitesse de formation d'un produit ?",
+            "r": "Chauffer, augmenter la concentration des réactifs, utiliser un catalyseur."
           },
           {
-            "q": "Deux façons d’augmenter le rendement d’une transformation limitée ?",
-            "r": "Introduire un excès d’un réactif ; éliminer un produit au fur et à mesure."
+            "q": "Comment augmenter le rendement d'une transformation non totale ?",
+            "r": "Introduire un réactif en excès, ou éliminer un produit au fur et à mesure de sa formation."
           },
           {
-            "q": "Deux façons d’augmenter la vitesse d’une étape ?",
-            "r": "Élever la température ou la concentration ; utiliser un catalyseur."
+            "q": "Un catalyseur améliore-t-il le rendement à l'équilibre ?",
+            "r": "Non : il permet seulement d'atteindre l'état final plus vite."
           },
           {
-            "q": "Pourquoi préférer un catalyseur au chauffage ?",
-            "r": "Le chauffage coûte de l’énergie et peut dégrader les molécules ; le catalyseur est régénéré et peut être sélectif."
+            "q": "Intérêt d'un chauffage à reflux ?",
+            "r": "Chauffer pour accélérer la réaction, sans perte de matière : les vapeurs se condensent et retombent dans le ballon."
           },
           {
-            "q": "Qu’est-ce qu’une étape de protection ?",
-            "r": "Bloquer temporairement une fonction par un groupe protecteur pour ne transformer qu’une autre fonction."
+            "q": "Quelles sont les grandes étapes d'un protocole de synthèse ?",
+            "r": "Transformation, séparation (isolement du produit), purification, identification."
           },
           {
-            "q": "Propriétés d’un bon groupe protecteur ?",
-            "r": "Se former sélectivement, être stable pendant la réaction, être facile à retirer (déprotection)."
+            "q": "Comment reconnaître une réaction de substitution ?",
+            "r": "Un atome ou un groupe d'atomes en remplace un autre sur la molécule."
           },
           {
-            "q": "Qu’est-ce qu’un réactif chimiosélectif ?",
-            "r": "Un réactif qui n’attaque qu’une fonction parmi plusieurs (ex. NaBH₄ réduit les cétones, pas les esters)."
+            "q": "Comment reconnaître une réaction d'addition ?",
+            "r": "Des atomes se fixent sur les deux atomes d'une liaison multiple, sans départ d'atome."
           },
           {
-            "q": "Principe d’une extraction liquide-liquide ?",
-            "r": "L’espèce passe dans le solvant (non miscible à l’eau) où elle est la plus soluble."
+            "q": "Comment reconnaître une réaction d'élimination ?",
+            "r": "Des atomes sont retirés de la molécule et une liaison multiple se forme."
           },
           {
-            "q": "Comment identifier la phase organique ?",
-            "r": "Par sa densité (au-dessus si le solvant est moins dense que l’eau)."
+            "q": "Comment reconnaître une réaction acide-base et une réaction d'oxydo-réduction ?",
+            "r": "Acide-base : échange d'un ion H⁺. Oxydo-réduction : échange d'électrons."
           },
           {
-            "q": "Les catégories de réactions en synthèse ?",
-            "r": "Oxydo-réduction, acide-base, substitution, addition, élimination."
+            "q": "Pourquoi protège-t-on une fonction pendant une synthèse ?",
+            "r": "Pour éviter qu'elle réagisse, quand le réactif utilisé pourrait transformer plusieurs fonctions de la molécule."
           },
           {
-            "q": "Un principe de chimie verte ?",
-            "r": "Économie d’atomes, catalyse, solvants verts, valorisation de la biomasse, réduction des déchets…"
+            "q": "Dans une séquence, comment repérer protection et déprotection ?",
+            "r": "Protection : la fonction à préserver est transformée avant l'étape clé. Déprotection : elle est retrouvée ensuite."
           },
           {
-            "q": "Techniques de purification d’une synthèse ?",
-            "r": "Recristallisation/filtration, distillation fractionnée, lavage, séchage, CCM pour contrôler."
+            "q": "Comment identifier un produit et contrôler sa pureté ?",
+            "r": "Chromatographie sur couche mince, température de fusion (solide), spectre infrarouge."
+          },
+          {
+            "q": "Cite trois façons de réduire l'impact environnemental d'une synthèse.",
+            "r": "Par exemple : utiliser un catalyseur, éviter les solvants toxiques, chauffer moins, limiter ou recycler les déchets, utiliser des matières premières renouvelables."
           }
         ]
       }
@@ -711,7 +727,7 @@
       "theme": "Chimie",
       "titre": "Pile électrochimique",
       "cours": ["C10 Cours ENRICHI"],
-      "entrainement": "C10 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Illustrer un transfert spontané d'électrons par contact et par circuit extérieur.",
         "Justifier la séparation en deux demi-piles et le rôle du pont salin.",
@@ -734,55 +750,71 @@
         "Les alcalins et alcalino-terreux du bloc s (deux premières colonnes) sont des réducteurs."
       ],
       "flashcards": {
-        "source": "C10 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qu’est-ce qu’une oxydation ?",
-            "r": "Une perte d’électrons (le réducteur cède des électrons)."
+            "q": "Définis un oxydant et un réducteur.",
+            "r": "Oxydant : espèce capable de capter un ou plusieurs électrons. Réducteur : espèce capable d'en céder."
           },
           {
-            "q": "Qu’est-ce qu’une réduction ?",
-            "r": "Un gain d’électrons (l’oxydant capte des électrons)."
+            "q": "Qu'est-ce qu'une oxydation ? une réduction ?",
+            "r": "Oxydation : perte d'électrons. Réduction : gain d'électrons."
           },
           {
-            "q": "Où se produit l’oxydation dans une pile ?",
-            "r": "À l’anode, qui est la borne négative (–)."
+            "q": "Quelles sont les étapes pour équilibrer une demi-équation en milieu acide ?",
+            "r": "L'élément principal, puis O avec H₂O, puis H avec H⁺, puis les charges avec des e⁻."
           },
           {
-            "q": "Où se produit la réduction ?",
-            "r": "À la cathode, qui est la borne positive (+)."
+            "q": "De quoi est formée une pile ?",
+            "r": "De deux demi-piles (chacune avec les deux espèces d'un couple oxydant/réducteur) reliées par un pont salin."
           },
           {
-            "q": "Rôle du pont salin ?",
-            "r": "Assurer la neutralité électrique des demi-piles en laissant migrer les ions, sans mélange."
+            "q": "Pourquoi sépare-t-on les deux demi-piles ?",
+            "r": "Pour que les électrons passent par le circuit extérieur, et non directement du réducteur à l'oxydant."
           },
           {
-            "q": "Sens du courant à l’extérieur de la pile ?",
-            "r": "De la borne + vers la borne – (les électrons vont en sens inverse)."
+            "q": "Quel est le rôle du pont salin ?",
+            "r": "Fermer le circuit et maintenir la neutralité électrique des solutions, grâce au déplacement d'ions."
           },
           {
-            "q": "Constante de Faraday ?",
-            "r": "F = 96 500 C·mol⁻¹ (charge d’une mole d’électrons)."
+            "q": "Quelle réaction a lieu à l'anode ? à la cathode ?",
+            "r": "Anode : oxydation. Cathode : réduction."
           },
           {
-            "q": "Charge maximale débitée par une pile ?",
-            "r": "Q = n(e⁻) × F, avec n(e⁻) = z × n(réactif limitant)."
+            "q": "Dans une pile, quelle est la polarité de l'anode et de la cathode ?",
+            "r": "Anode : borne −. Cathode : borne +."
           },
           {
-            "q": "Quand une pile est-elle « morte » ?",
-            "r": "Quand le réactif limitant est consommé (système à l’équilibre)."
+            "q": "Dans quels sens circulent les électrons et le courant à l'extérieur d'une pile ?",
+            "r": "Électrons : de la borne − vers la borne +. Courant : de la borne + vers la borne −."
           },
           {
-            "q": "Tension à vide d’une pile ?",
-            "r": "La tension mesurée quand la pile ne débite pas (force électromotrice)."
+            "q": "Comment obtenir l'équation de fonctionnement d'une pile ?",
+            "r": "On écrit l'oxydation à la borne − et la réduction à la borne +, puis on les combine pour que les électrons s'éliminent."
+          },
+          {
+            "q": "Comment sait-on qu'une pile est usée ?",
+            "r": "Le système a atteint l'équilibre (Qr = K) ou le réactif limitant est épuisé : elle ne débite plus de courant."
+          },
+          {
+            "q": "Relation entre charge Q, intensité I et durée Δt ?",
+            "r": "Q = I·Δt, avec Q en C, I en A et Δt en s."
+          },
+          {
+            "q": "Relation entre la charge Q et la quantité d'électrons échangée ?",
+            "r": "Q = n(e⁻)·F, où F est la charge d'une mole d'électrons (F = NA·e)."
+          },
+          {
+            "q": "Comment calculer la capacité d'une pile ?",
+            "r": "On cherche le réactif limitant, puis n(e⁻) avec sa demi-équation, puis Q = n(e⁻)·F."
+          },
+          {
+            "q": "Cite deux oxydants et deux réducteurs usuels.",
+            "r": "Oxydants : dioxygène O₂, dichlore Cl₂, ion hypochlorite ClO⁻ (eau de Javel). Réducteurs : métaux, dihydrogène H₂, acide ascorbique (vitamine C)."
           },
           {
             "q": "Pourquoi les métaux du bloc s sont-ils réducteurs ?",
-            "r": "Ils cèdent facilement leurs électrons de valence (faible électronégativité)."
-          },
-          {
-            "q": "Un exemple d’oxydant usuel ?",
-            "r": "Eau de Javel, dioxygène, dichlore, ion H₃O⁺…"
+            "r": "Ils ont 1 ou 2 électrons de valence, qu'ils cèdent facilement pour obtenir la configuration électronique d'un gaz noble."
           }
         ]
       }
@@ -792,7 +824,7 @@
       "theme": "Chimie",
       "titre": "Évolution forcée d'un système chimique : électrolyse",
       "cours": ["C11 Cours ENRICHI"],
-      "entrainement": "C11 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Modéliser et schématiser les transferts d'électrons aux électrodes par des réactions électrochimiques.",
         "Déterminer une quantité de matière à partir de la durée de l'électrolyse et de l'intensité (automatisme M).",
@@ -814,51 +846,59 @@
         "La photosynthèse, d'équation inverse de la respiration, consomme l'énergie solaire et stocke de l'énergie sous forme de glucose."
       ],
       "flashcards": {
-        "source": "C11 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qu’est-ce qu’une électrolyse ?",
-            "r": "Une transformation non spontanée forcée par un générateur qui apporte de l’énergie électrique."
+            "q": "Qu'est-ce qu'une électrolyse ?",
+            "r": "Une transformation forcée : un générateur impose une évolution dans le sens inverse du sens spontané."
           },
           {
-            "q": "Différence pile / électrolyse ?",
-            "r": "La pile fournit de l’énergie (spontané) ; l’électrolyse en reçoit (forcé)."
+            "q": "Comment évolue Qr pendant une électrolyse ?",
+            "r": "Il s'éloigne de la constante d'équilibre K."
           },
           {
-            "q": "À quelle borne du générateur est reliée l’anode ?",
-            "r": "À la borne + (siège de l’oxydation)."
+            "q": "Quelle réaction a lieu à l'anode ? à la cathode ?",
+            "r": "Anode : oxydation. Cathode : réduction (comme dans une pile)."
           },
           {
-            "q": "À quelle borne est reliée la cathode ?",
-            "r": "À la borne – (siège de la réduction)."
+            "q": "Dans un électrolyseur, à quelle borne du générateur est reliée chaque électrode ?",
+            "r": "Anode à la borne +. Cathode à la borne −."
           },
           {
-            "q": "Relation charge / intensité / durée ?",
-            "r": "Q = I × Δt (I en A, Δt en s, Q en C)."
+            "q": "Dans quel sens circulent les électrons dans les fils pendant une électrolyse ?",
+            "r": "De l'anode vers la borne + du générateur, et de la borne − du générateur vers la cathode."
           },
           {
-            "q": "Comment relier la charge à la quantité d’électrons ?",
-            "r": "n(e⁻) = Q / F, avec F = 96 500 C·mol⁻¹."
+            "q": "Quels sont les porteurs de charge dans la solution ?",
+            "r": "Les ions : les cations vont vers la cathode, les anions vers l'anode."
           },
           {
-            "q": "Comment obtenir la masse déposée ?",
-            "r": "n(produit) = n(e⁻)/z, puis m = n × M."
+            "q": "Comment identifier la réaction qui a lieu à une électrode ?",
+            "r": "On repère les espèces présentes et les observations (dépôt, gaz, couleur) : un réducteur est oxydé à l'anode, un oxydant est réduit à la cathode."
           },
           {
-            "q": "Qu’est-ce qu’un accumulateur ?",
-            "r": "Un dispositif réversible : décharge (pile) puis charge (électrolyse)."
+            "q": "Quelle relation relie I, Δt et la quantité d'électrons ?",
+            "r": "I·Δt = n(e⁻)·F."
           },
           {
-            "q": "Un produit de l’électrolyse de l’eau ?",
-            "r": "Le dihydrogène H₂ (à la cathode) et le dioxygène O₂ (à l’anode)."
+            "q": "Quelles étapes pour calculer une masse déposée à la cathode ?",
+            "r": "Q = I·Δt, puis n(e⁻) = Q/F, puis n(métal) avec la demi-équation, puis m = n·M."
           },
           {
-            "q": "Application industrielle de l’électrolyse ?",
-            "r": "Production d’aluminium, galvanoplastie (dorure, chromage), production de dihydrogène."
+            "q": "Pour M²⁺ + 2 e⁻ → M, quelle relation entre n(M) et n(e⁻) ?",
+            "r": "n(M) = n(e⁻)/2."
           },
           {
-            "q": "Qui impose la polarité en électrolyse ?",
-            "r": "Le générateur (contrairement à la pile où les couples l’imposent)."
+            "q": "Compare une pile et un électrolyseur du point de vue énergétique.",
+            "r": "Pile : énergie chimique convertie en énergie électrique, transformation spontanée. Électrolyseur : énergie électrique convertie en énergie chimique, transformation forcée."
+          },
+          {
+            "q": "Qu'est-ce qu'un accumulateur ?",
+            "r": "Un dispositif rechargeable : il fonctionne comme une pile à la décharge et comme un électrolyseur à la charge."
+          },
+          {
+            "q": "Cite des dispositifs ou organismes qui convertissent ou stockent de l'énergie chimique.",
+            "r": "Piles, accumulateurs, piles à combustible (dihydrogène) ; organismes chlorophylliens (photosynthèse)."
           }
         ]
       }
@@ -868,7 +908,7 @@
       "theme": "Chimie",
       "titre": "Radioactivité : évolution temporelle des transformations nucléaires",
       "cours": ["C12 Cours ENRICHI"],
-      "entrainement": "C12 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Déterminer, à partir d'un diagramme (N,Z), les isotopes radioactifs d'un élément.",
         "Écrire l'équation d'une réaction nucléaire et identifier le type de radioactivité (automatisme Z).",
@@ -892,59 +932,71 @@
         "Radioprotection : s'éloigner de la source, utiliser des écrans adaptés, minimiser la durée d'exposition ; en médecine : traceurs radioactifs (imagerie) et radiothérapie."
       ],
       "flashcards": {
-        "source": "C12 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Que conserve une équation de réaction nucléaire ?",
-            "r": "Le nombre de masse A et le numéro atomique Z (nombre de charge)."
+            "q": "Que représentent A et Z pour un noyau ?",
+            "r": "Z : nombre de protons (numéro atomique). A : nombre de nucléons, protons et neutrons (nombre de masse)."
           },
           {
-            "q": "Particule émise en radioactivité α ?",
-            "r": "Un noyau d’hélium ⁴₂He."
+            "q": "Que sont deux noyaux isotopes ?",
+            "r": "Des noyaux de même nombre de protons Z mais de nombres de neutrons différents."
           },
           {
-            "q": "Particule émise en radioactivité β⁻ ?",
-            "r": "Un électron ⁰₋₁e (un neutron devient proton)."
+            "q": "Qu'est-ce qu'un noyau radioactif ?",
+            "r": "Un noyau instable, qui se désintègre spontanément en un autre noyau en émettant une particule."
           },
           {
-            "q": "Particule émise en radioactivité β⁺ ?",
-            "r": "Un positon ⁰₊₁e (un proton devient neutron)."
+            "q": "Quelles lois de conservation utilise-t-on pour écrire une équation nucléaire ?",
+            "r": "Conservation du nombre de charge Z et conservation du nombre de masse A."
           },
           {
-            "q": "Équation différentielle de la décroissance ?",
-            "r": "dN/dt = –λN (λ : constante radioactive en s⁻¹)."
+            "q": "Particules émises par les radioactivités α, β⁻ et β⁺ ?",
+            "r": "α : noyau d'hélium ⁴₂He. β⁻ : électron ⁰₋₁e. β⁺ : positon ⁰₊₁e."
           },
           {
-            "q": "Solution de cette équation ?",
-            "r": "N(t) = N₀·e^(–λt)."
+            "q": "À quoi correspond l'émission γ ?",
+            "r": "Le noyau fils, formé dans un état excité, perd de l'énergie en émettant un rayonnement électromagnétique."
           },
           {
-            "q": "Définition du temps de demi-vie t½ ?",
-            "r": "La durée au bout de laquelle la moitié des noyaux se sont désintégrés."
+            "q": "Équation différentielle vérifiée par le nombre N de noyaux radioactifs ?",
+            "r": "dN/dt = −λ·N (ou dN/dt + λ·N = 0), avec λ en s⁻¹."
           },
           {
-            "q": "Relation entre t½ et λ ?",
-            "r": "t½ = ln2/λ (indépendant de N₀)."
+            "q": "Loi de décroissance radioactive ?",
+            "r": "N(t) = N₀·e^(−λ·t)."
           },
           {
-            "q": "Qu’est-ce que l’activité d’un échantillon ?",
-            "r": "A = λN, nombre de désintégrations par seconde (en becquerels, Bq)."
+            "q": "Définis l'activité A d'un échantillon, avec son unité.",
+            "r": "Nombre de désintégrations par seconde, en becquerel (Bq) : A = λ·N."
           },
           {
-            "q": "Que sont deux isotopes ?",
-            "r": "Deux noyaux de même Z (même élément) mais de A différents (nombre de neutrons différent)."
+            "q": "Définis la demi-vie t½.",
+            "r": "Durée au bout de laquelle la moitié des noyaux radioactifs présents se sont désintégrés."
+          },
+          {
+            "q": "Établis l'expression de t½.",
+            "r": "N₀/2 = N₀·e^(−λ·t½), donc e^(−λ·t½) = 1/2, d'où t½ = ln2/λ."
+          },
+          {
+            "q": "Quelle fraction des noyaux reste-t-il après 3 demi-vies ?",
+            "r": "1/2³ = 1/8."
           },
           {
             "q": "Principe de la datation au carbone 14 ?",
-            "r": "Mesurer le C-14 restant et utiliser N(t) = N₀·e^(–λt) pour remonter au temps écoulé."
+            "r": "À la mort de l'organisme, le carbone 14 n'est plus renouvelé et décroît. On compare son activité à celle d'un organisme vivant pour calculer la durée écoulée."
           },
           {
-            "q": "Trois moyens de radioprotection ?",
-            "r": "Augmenter la distance, interposer un écran, réduire le temps d’exposition."
+            "q": "Comment exprimer l'âge t d'un échantillon à partir de A et A₀ ?",
+            "r": "t = (1/λ)·ln(A₀/A) = (t½/ln2)·ln(A₀/A)."
           },
           {
-            "q": "Analogie mathématique de la décroissance ?",
-            "r": "La cinétique d’ordre 1 (même équation différentielle, même t½ = ln2/λ)."
+            "q": "Cite deux usages médicaux de la radioactivité.",
+            "r": "Imagerie (scintigraphie, TEP) avec un traceur radioactif ; radiothérapie pour détruire des cellules cancéreuses."
+          },
+          {
+            "q": "Comment se protéger des rayonnements ionisants ?",
+            "r": "S'éloigner de la source, réduire la durée d'exposition, placer un écran adapté (plomb, béton…)."
           }
         ]
       }
@@ -977,55 +1029,63 @@
         "Si les fentes ne sont pas assez fines, on observe diffraction et interférences en même temps ; en lumière blanche, les figures se superposent et donnent des irisations."
       ],
       "flashcards": {
-        "source": "P1 Cours",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Les couleurs d'un CD ou d'une bulle de savon : pigments ou phénomène ondulatoire ?",
-            "r": "Ce sont des interférences lumineuses (irisations), pas des pigments."
+            "q": "Relation entre longueur d'onde λ, célérité v et période T (ou fréquence f) ?",
+            "r": "λ = v·T = v/f."
           },
           {
-            "q": "Quel phénomène explique le halo autour de la Lune ?",
-            "r": "La diffraction : la lumière contourne de fines gouttelettes et s'étale."
+            "q": "Qu'est-ce que la diffraction ?",
+            "r": "L'étalement des directions de propagation d'une onde quand elle rencontre une ouverture ou un obstacle."
           },
           {
-            "q": "Que prouve l'expérience de Young (1801) ?",
-            "r": "Le caractère ondulatoire de la lumière (observation de franges en faisant interférer la lumière issue de deux fentes)."
+            "q": "La diffraction modifie-t-elle la fréquence et la longueur d'onde ?",
+            "r": "Non, seulement la direction de propagation."
           },
           {
-            "q": "Expression de l'interfrange pour deux fentes distantes de b ?",
-            "r": "i = λ·D/b."
+            "q": "Quand la diffraction est-elle bien visible ?",
+            "r": "Quand la taille a de l'ouverture ou de l'obstacle est du même ordre de grandeur que λ, ou plus petite. Pour la lumière, on l'observe encore jusqu'à environ 100·λ."
           },
           {
-            "q": "Quels rayonnements électromagnétiques transportent plus d'énergie que le visible ?",
-            "r": "Gamma, X et ultraviolet (UV)."
+            "q": "Relation donnant l'angle caractéristique de diffraction θ, avec les unités ?",
+            "r": "θ = λ/a, avec θ en rad, λ et a en m."
           },
           {
-            "q": "Quels rayonnements électromagnétiques transportent moins d'énergie que le visible ?",
-            "r": "Infrarouges (IR) et ondes radio."
+            "q": "Établis la largeur L de la tache centrale sur un écran à la distance D.",
+            "r": "tan θ = (L/2)/D ≈ θ et θ = λ/a, donc L = 2·λ·D/a."
           },
           {
-            "q": "Par quelles grandeurs physiques caractérise-t-on une onde ?",
-            "r": "Retard, célérité et, pour une onde périodique, fréquence (ou période) et longueur d'onde."
+            "q": "Comment varie la tache centrale si on diminue la largeur a de la fente ?",
+            "r": "Elle s'élargit (L est inversement proportionnelle à a)."
           },
           {
-            "q": "Pourquoi l'onde est-elle diffractée par un obstacle ?",
-            "r": "Chaque point de l'obstacle (plein ou creux) se comporte comme une source secondaire de l'onde."
+            "q": "À quelle condition deux sources donnent-elles des interférences stables ?",
+            "r": "Elles doivent être cohérentes : même fréquence et déphasage constant."
           },
           {
-            "q": "De quoi dépend la forme de la figure de diffraction ?",
-            "r": "De la géométrie de l'obstacle (et de celle de la source)."
+            "q": "Qu'est-ce que la différence de marche δ en un point M ?",
+            "r": "La différence des distances parcourues par les deux ondes : δ = S₂M − S₁M."
           },
           {
-            "q": "Que se passe-t-il avec un réseau (fentes multiples) ?",
-            "r": "Chaque trait diffracte la lumière et ces ondes interfèrent ; la distance entre les maxima renseigne sur l'écartement des fentes."
+            "q": "Condition d'interférences constructives (sources en phase) ?",
+            "r": "δ = k·λ, avec k entier : les ondes arrivent en phase, l'amplitude est maximale."
           },
           {
-            "q": "Qu'obtient-on en lumière blanche ?",
-            "r": "Les figures de diffraction et/ou d'interférences se superposent : on obtient des irisations (bulles de savon, ailes de papillon)."
+            "q": "Condition d'interférences destructives (sources en phase) ?",
+            "r": "δ = (k + ½)·λ, avec k entier : les ondes arrivent en opposition de phase, l'amplitude est minimale."
           },
           {
-            "q": "Quel lien entre diffraction et télescopes ?",
-            "r": "La diffraction fixe le pouvoir de résolution : deux étoiles trop proches deviennent indiscernables."
+            "q": "Définis l'interfrange i.",
+            "r": "Distance entre les milieux de deux franges brillantes (ou sombres) consécutives."
+          },
+          {
+            "q": "La différence de marche vaut δ = b·x/D. Établis l'expression de l'interfrange.",
+            "r": "Franges brillantes : b·x/D = k·λ, donc x = k·λ·D/b. Entre k et k + 1 : i = λ·D/b."
+          },
+          {
+            "q": "Comment mesurer précisément un interfrange ?",
+            "r": "On mesure la longueur de plusieurs interfranges et on divise par leur nombre."
           }
         ]
       }
@@ -1059,55 +1119,55 @@
         "Pour un corps condensé, la capacité thermique vaut C = m·c, où c (capacité thermique massique) s'exprime en J·kg⁻¹·K⁻¹."
       ],
       "flashcards": {
-        "source": "P2 Cours",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Loi de Charles ?",
-            "r": "À volume fixé, p/T = constante."
+            "q": "Quelle grandeur microscopique relie-t-on à la température ? à la pression ?",
+            "r": "Température : agitation des entités (énergie cinétique moyenne). Pression : chocs des entités sur les parois."
           },
           {
-            "q": "Loi de Gay-Lussac ?",
-            "r": "À pression fixée, V/T = constante."
+            "q": "Quelle grandeur macroscopique traduit le nombre d'entités par unité de volume ?",
+            "r": "La masse volumique."
           },
           {
-            "q": "Pourquoi la pression d'un pneu monte-t-elle sur l'autoroute ?",
-            "r": "Il chauffe : à volume constant, pression et température sont liées par pV = nRT."
+            "q": "Équation d'état du gaz parfait, avec les unités ?",
+            "r": "p·V = n·R·T, avec p en Pa, V en m³, n en mol, T en K."
           },
           {
-            "q": "Pourquoi un ballon-sonde gonfle-t-il en altitude ?",
-            "r": "La pression extérieure chute : à T donnée, volume et pression varient en sens inverse."
+            "q": "Comment convertir une température en kelvins ?",
+            "r": "T(K) = θ(°C) + 273."
           },
           {
-            "q": "Valeur de la constante des gaz parfaits ?",
-            "r": "R = 8,31 J·K⁻¹·mol⁻¹."
+            "q": "Quelles sont les hypothèses du modèle du gaz parfait ?",
+            "r": "Les entités sont ponctuelles (volume propre négligeable) et sans interaction entre elles, hors chocs."
           },
           {
-            "q": "Cite trois variables d'état.",
-            "r": "La pression, la température, la masse volumique."
+            "q": "Quand le modèle du gaz parfait n'est-il plus valable ?",
+            "r": "À pression élevée : les entités sont trop proches pour négliger leur volume et leurs interactions."
           },
           {
-            "q": "Qu'est-ce que l'énergie macroscopique d'un système ?",
-            "r": "Son énergie mécanique : énergie cinétique du mouvement d'ensemble + énergies potentielles d'interaction avec l'extérieur (pesanteur, électrostatique, élastique…)."
+            "q": "Qu'est-ce que l'énergie interne U d'un système ?",
+            "r": "La somme des énergies cinétiques et potentielles microscopiques de ses entités."
           },
           {
-            "q": "Quel mode de transfert thermique est possible dans le vide ?",
-            "r": "Le rayonnement."
+            "q": "Premier principe de la thermodynamique (système fermé, au repos) ?",
+            "r": "ΔU = W + Q."
           },
           {
-            "q": "Dans quel état de la matière se produit surtout la conduction ? la convection ?",
-            "r": "La conduction surtout dans les solides ; la convection dans les fluides (gaz et liquides)."
+            "q": "Que représentent W et Q ? Quel est leur signe ?",
+            "r": "W : travail, Q : transfert thermique. Positifs si le système reçoit l'énergie, négatifs s'il la cède."
           },
           {
-            "q": "Que mesure la puissance thermique ? Unités SI associées ?",
-            "r": "Le débit d'énergie thermique (vitesse du transfert) ; Q en J, Δt en s, P en W."
+            "q": "Variation d'énergie interne d'un solide ou d'un liquide (système incompressible) ?",
+            "r": "ΔU = m·c·ΔT = C·ΔT, avec m en kg et c en J·kg⁻¹·K⁻¹."
           },
           {
-            "q": "Dans ΔU d'un corps condensé, en quelle unité peut-on exprimer ΔT ?",
-            "r": "En kelvin (K) ou en degré Celsius (°C)."
+            "q": "Pourquoi peut-on garder ΔT en °C dans ΔU = m·c·ΔT ?",
+            "r": "Parce qu'un écart de température a la même valeur en °C et en K."
           },
           {
-            "q": "Que vaut 1 MPa en bar ?",
-            "r": "10 bar (limite d'application du modèle du gaz parfait)."
+            "q": "Convertis 1 bar en Pa et 1 L en m³.",
+            "r": "1 bar = 10⁵ Pa ; 1 L = 10⁻³ m³."
           }
         ]
       }
@@ -1140,51 +1200,63 @@
         "Un mouvement circulaire uniforme a une vitesse de norme constante mais une accélération non nulle, dirigée vers le centre."
       ],
       "flashcards": {
-        "source": "P3 COURS",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Comment un GPS obtient-il la vitesse ?",
-            "r": "Par variation de la position dans le temps : la vitesse est la dérivée de la position."
+            "q": "Définis le vecteur vitesse et donne ses coordonnées.",
+            "r": "v⃗ est la dérivée du vecteur position OM par rapport au temps ; vx = dx/dt et vy = dy/dt."
           },
           {
-            "q": "Accélération d'un manège tournant à vitesse constante ?",
-            "r": "Non nulle, dirigée vers le centre (accélération centripète)."
+            "q": "Définis le vecteur accélération et donne ses coordonnées.",
+            "r": "a⃗ = dv⃗/dt ; ax = dvx/dt et ay = dvy/dt."
           },
           {
-            "q": "Qu'est-ce qu'un logiciel de pointage fournit ?",
-            "r": "La position image par image ; on en déduit vitesse et accélération."
+            "q": "Comment calculer la norme de la vitesse à partir de ses coordonnées ?",
+            "r": "v = √(vx² + vy²), en m·s⁻¹."
           },
           {
-            "q": "Le vecteur unitaire tangent du repère de Frenet est-il forcément dans le sens du mouvement ?",
-            "r": "Non, il est orienté arbitrairement."
+            "q": "Unité de l'accélération ?",
+            "r": "m·s⁻²."
           },
           {
-            "q": "Le repère de Frenet est-il fixe ?",
-            "r": "Non : il se déplace avec le point M en mouvement."
+            "q": "Direction et sens du vecteur vitesse en un point de la trajectoire ?",
+            "r": "Tangent à la trajectoire, dans le sens du mouvement."
           },
           {
-            "q": "Vers où est orienté le vecteur normal de Frenet ?",
-            "r": "Vers l'intérieur de la courbe."
+            "q": "Que vaut l'accélération pour un mouvement rectiligne uniforme ?",
+            "r": "Le vecteur accélération est nul, car le vecteur vitesse est constant."
           },
           {
-            "q": "Un référentiel qui tourne par rapport à un référentiel galiléen est-il galiléen ?",
-            "r": "Non."
+            "q": "Que peut-on dire de l'accélération pour un mouvement rectiligne uniformément accéléré ?",
+            "r": "Le vecteur accélération est constant et de même direction que le vecteur vitesse (de même sens si la vitesse augmente)."
           },
           {
-            "q": "Unité de la valeur v de la vitesse instantanée ?",
-            "r": "m·s⁻¹."
+            "q": "Comment est orienté le vecteur accélération dans un mouvement circulaire uniforme ? Quelle est sa valeur ?",
+            "r": "Vers le centre du cercle (centripète) ; a = v²/R."
           },
           {
-            "q": "Quand assimile-t-on le centre de masse au centre de gravité ?",
-            "r": "Dans un champ de pesanteur uniforme."
+            "q": "Pourquoi l'accélération n'est-elle pas nulle dans un mouvement circulaire uniforme ?",
+            "r": "La valeur de la vitesse est constante, mais la direction du vecteur vitesse change."
           },
           {
-            "q": "Quelle capacité mathématique ce chapitre mobilise-t-il ?",
-            "r": "Dériver une fonction."
+            "q": "Coordonnées du vecteur vitesse dans le repère de Frenet ?",
+            "r": "Tangentielle : v. Normale : 0."
           },
           {
-            "q": "Valeurs de v et de a dans un mouvement circulaire uniforme ?",
-            "r": "Constantes."
+            "q": "Coordonnées du vecteur accélération dans le repère de Frenet (mouvement circulaire de rayon R) ?",
+            "r": "Tangentielle : dv/dt. Normale : v²/R, vers le centre."
+          },
+          {
+            "q": "Comment tracer approximativement le vecteur accélération en un point d'une chronophotographie ?",
+            "r": "On trace le vecteur variation de vitesse Δv⃗ autour de ce point ; a⃗ ≈ Δv⃗/Δt a même direction et même sens."
+          },
+          {
+            "q": "Dérive par rapport à t : x(t) = ½·a·t² + b·t + c.",
+            "r": "dx/dt = a·t + b."
+          },
+          {
+            "q": "Que faut-il préciser avant d'étudier un mouvement ?",
+            "r": "Le système étudié et le référentiel."
           }
         ]
       }
@@ -1217,51 +1289,63 @@
         "Effet Doppler-Fizeau : une étoile qui s'éloigne de la Terre a un spectre d'absorption décalé vers les basses fréquences, donc vers les grandes longueurs d'onde (redshift)."
       ],
       "flashcards": {
-        "source": "P4 COURS",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Unité de l'intensité sonore ?",
-            "r": "W·m⁻²."
+            "q": "Relation entre intensité sonore I, puissance P et surface S ?",
+            "r": "I = P/S, avec I en W·m⁻², P en W et S en m²."
           },
           {
-            "q": "Unité du niveau d'intensité sonore ?",
-            "r": "Le décibel (dB)."
+            "q": "Intensité à la distance d d'une source qui émet dans toutes les directions ?",
+            "r": "I = P/(4π·d²) : la puissance se répartit sur une sphère."
           },
           {
-            "q": "Quelle capacité mathématique est utilisée pour le niveau sonore ?",
-            "r": "Le logarithme décimal et sa fonction réciproque."
+            "q": "Expression du niveau d'intensité sonore L ?",
+            "r": "L = 10·log(I/I₀), en décibels (dB), où I₀ est l'intensité de référence (fournie)."
           },
           {
-            "q": "Comment un radar routier mesure-t-il la vitesse d'un véhicule ?",
-            "r": "Grâce au décalage Doppler d'une onde (électromagnétique) renvoyée par le véhicule."
+            "q": "Comment exprimer I en fonction de L ?",
+            "r": "I = I₀·10^(L/10)."
           },
           {
-            "q": "Que mesure l'échographie Doppler ?",
-            "r": "La vitesse du sang dans les artères, grâce au décalage Doppler des ultrasons."
+            "q": "De combien augmente L quand l'intensité sonore double ?",
+            "r": "D'environ 3 dB, car 10·log 2 ≈ 3."
           },
           {
-            "q": "Qu'est-ce que le redshift ?",
-            "r": "Le décalage du spectre d'une étoile qui s'éloigne vers les grandes longueurs d'onde (basses fréquences)."
+            "q": "Deux sources sonores fonctionnent ensemble : que peut-on additionner ?",
+            "r": "Les intensités I, jamais les niveaux L."
           },
           {
-            "q": "S'éloigner d'une source sonore : quel type d'atténuation ?",
-            "r": "Une atténuation géométrique."
+            "q": "Qu'est-ce que l'atténuation géométrique ?",
+            "r": "La baisse du niveau sonore quand on s'éloigne de la source, car la puissance se répartit sur une surface plus grande."
           },
           {
-            "q": "Le déluge d'eau au décollage d'Ariane 6 : quel type d'atténuation ?",
-            "r": "Une atténuation par absorption : le mur d'eau absorbe en partie l'onde acoustique."
+            "q": "Qu'est-ce que l'atténuation par absorption ?",
+            "r": "La baisse du niveau sonore due au milieu ou au matériau traversé (mur, casque, bouchons…)."
           },
           {
-            "q": "Dans l'étude Doppler, qui bouge : l'émetteur ou le récepteur ?",
-            "r": "L'émetteur est mobile, le récepteur est fixe (étude à une dimension)."
+            "q": "Comment calcule-t-on une atténuation en dB ?",
+            "r": "A = L(avant) − L(après)."
           },
           {
-            "q": "Condition sur la vitesse v de l'émetteur dans l'étude Doppler ?",
-            "r": "v très inférieure à la célérité c de l'onde."
+            "q": "Qu'est-ce que l'effet Doppler ?",
+            "r": "Le décalage entre la fréquence reçue et la fréquence émise, quand la distance entre l'émetteur et le récepteur varie."
           },
           {
-            "q": "À quelle fréquence est défini le seuil d'audibilité I0 ?",
-            "r": "À 1 kHz."
+            "q": "Comment est le son perçu si la source se rapproche ? si elle s'éloigne ?",
+            "r": "Elle se rapproche : plus aigu (fR > fE). Elle s'éloigne : plus grave (fR < fE)."
+          },
+          {
+            "q": "Comment établir le décalage Doppler pour un émetteur qui se rapproche à la vitesse v ?",
+            "r": "Pendant TE, l'émetteur avance de v·TE : le signal suivant a moins de distance à parcourir. Donc TR = TE − v·TE/c, puis fR = fE·c/(c − v) et Δf = fR − fE."
+          },
+          {
+            "q": "Cite deux applications de l'effet Doppler.",
+            "r": "Par exemple : radar routier, échographie Doppler (vitesse du sang), vitesse des étoiles."
+          },
+          {
+            "q": "Que valent log(a·b), log(a/b) et log(10^x) ?",
+            "r": "log a + log b ; log a − log b ; x."
           }
         ]
       }
@@ -1293,55 +1377,59 @@
         "Méthode : système, référentiel et repère, conditions initiales, bilan des forces, schéma, loi de Newton, projection sur les axes, résolution (primitives et conditions initiales)."
       ],
       "flashcards": {
-        "source": "P5 COURS – complété",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Autre nom de la première loi de Newton ?",
-            "r": "Le principe d'inertie."
+            "q": "Énonce la première loi de Newton (principe d'inertie).",
+            "r": "Dans un référentiel galiléen, si la somme des forces extérieures est nulle, le centre de masse du système est immobile ou en mouvement rectiligne uniforme. La réciproque est vraie."
           },
           {
-            "q": "Autre nom de la deuxième loi de Newton ?",
-            "r": "Le principe fondamental de la dynamique."
+            "q": "Énonce la deuxième loi de Newton.",
+            "r": "Dans un référentiel galiléen, la somme des forces extérieures appliquées à un système de masse m constante est ΣF⃗ = m·a⃗."
           },
           {
-            "q": "Autre nom de la troisième loi de Newton ?",
-            "r": "Le principe des actions réciproques."
+            "q": "Énonce la troisième loi de Newton.",
+            "r": "Si A exerce une force sur B, alors B exerce sur A une force opposée : même direction, même valeur, sens contraire."
           },
           {
-            "q": "Pourquoi la ceinture de sécurité est-elle nécessaire en cas de choc ?",
-            "r": "Par inertie, le corps continue sur sa lancée ; la ceinture fournit la force qui l'arrête."
+            "q": "Qu'est-ce qu'un référentiel galiléen ?",
+            "r": "Un référentiel dans lequel le principe d'inertie est vérifié. Le référentiel terrestre l'est en bonne approximation pour des expériences courtes."
           },
           {
-            "q": "Qu'est-ce que le poids d'un objet ?",
-            "r": "La force gravitationnelle qu'il subit de la part de la Terre."
+            "q": "Qu'est-ce que le centre de masse ?",
+            "r": "Le point du système dont le mouvement est le plus simple. C'est à lui qu'on applique les lois de Newton."
           },
           {
-            "q": "Que caractérise le vecteur champ de pesanteur g ?",
-            "r": "L'attraction de la Terre en chaque point à proximité de sa surface."
+            "q": "Caractéristiques du poids ?",
+            "r": "Vertical, vers le bas, de valeur P = m·g (en N)."
           },
           {
-            "q": "Autre nom de la réaction tangentielle Rt ?",
-            "r": "La force de frottement solide."
+            "q": "Force d'interaction gravitationnelle entre A et B : valeur et direction ?",
+            "r": "F = G·mA·mB/d² ; portée par la droite (AB), toujours attractive."
           },
           {
-            "q": "Caractéristiques de la tension d'un fil ?",
-            "r": "Origine : point d'attache sur le système ; direction : celle du fil ; sens : du système vers l'autre extrémité du fil ; norme T en N."
+            "q": "Force subie par une charge q dans un champ électrique ?",
+            "r": "F⃗ = q·E⃗ : même sens que le champ si q > 0, sens opposé si q < 0."
           },
           {
-            "q": "Quand peut-on négliger la poussée d'Archimède ?",
-            "r": "Souvent pour les objets lourds dans l'air."
+            "q": "Comment sont orientées la réaction normale et les frottements d'un support ?",
+            "r": "Réaction normale : perpendiculaire au support. Frottements : parallèles au support, opposés au mouvement."
           },
           {
-            "q": "Unité de la raideur k d'un ressort ?",
-            "r": "N·m⁻¹."
+            "q": "Direction et sens de la tension d'un fil ?",
+            "r": "Le long du fil, du système vers le fil."
           },
           {
-            "q": "Orientation du vecteur unitaire u dans les lois de gravitation et de Coulomb ?",
-            "r": "De A vers B (force exercée par A sur B)."
+            "q": "Comment fait-on un bilan des forces ?",
+            "r": "On choisit le système et le référentiel, on cherche les actions à distance (poids…), puis les actions de contact (support, fil, fluide)."
           },
           {
-            "q": "Que relie l'étude dynamique d'un mouvement ?",
-            "r": "Les effets (le mouvement) aux causes (les forces)."
+            "q": "On connaît les forces : comment trouver l'accélération ?",
+            "r": "a⃗ = ΣF⃗/m, puis on projette sur les axes."
+          },
+          {
+            "q": "Un système reste immobile : que peut-on dire des forces ?",
+            "r": "Leur somme vectorielle est nulle."
           }
         ]
       }
@@ -1374,55 +1462,55 @@
         "Bilan radiatif de la Terre : (1 − A)·ps·S = (1 − a)·σ·TT⁴·S ; plus l'albédo A est grand, plus TT est petite ; plus a (gaz à effet de serre) est grand, plus TT est élevée."
       ],
       "flashcards": {
-        "source": "P6 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Énoncé du premier principe (système incompressible) ?",
-            "r": "ΔU = Q + W ; pour un solide/liquide, ΔU = C·ΔT = m·c·ΔT."
+            "q": "Premier principe de la thermodynamique (système fermé, au repos) ?",
+            "r": "ΔU = W + Q."
           },
           {
-            "q": "Convention de signe pour Q ?",
-            "r": "Q > 0 si le système reçoit de l’énergie thermique."
+            "q": "Variation d'énergie interne d'un système incompressible ?",
+            "r": "ΔU = C·ΔT = m·c·ΔT."
           },
           {
-            "q": "Les trois modes de transfert thermique ?",
-            "r": "Conduction, convection, rayonnement."
+            "q": "Dans quel sens a lieu spontanément un transfert thermique ?",
+            "r": "Du corps le plus chaud vers le corps le plus froid."
           },
           {
-            "q": "Conduction : de quoi s’agit-il ?",
-            "r": "Transfert de proche en proche dans un solide, sans déplacement de matière."
+            "q": "Cite et décris les trois modes de transfert thermique.",
+            "r": "Conduction : de proche en proche, sans déplacement de matière. Convection : par déplacement d'un fluide. Rayonnement : par ondes électromagnétiques, même dans le vide."
           },
           {
-            "q": "Convection : de quoi s’agit-il ?",
-            "r": "Transfert par déplacement de matière dans un fluide."
+            "q": "Définis le flux thermique Φ, avec son unité.",
+            "r": "Φ = Q/Δt : énergie transférée par unité de temps, en watts (W)."
           },
           {
-            "q": "Rayonnement : de quoi s’agit-il ?",
-            "r": "Transfert par ondes électromagnétiques, sans support matériel."
+            "q": "Relation entre flux thermique, résistance thermique et écart de température ?",
+            "r": "Φ = ΔT/Rth, avec Rth en K·W⁻¹."
           },
           {
-            "q": "Sens spontané d’un transfert thermique ?",
-            "r": "Du corps chaud vers le corps froid."
+            "q": "Comment reconnaître la paroi la plus isolante ?",
+            "r": "C'est celle qui a la plus grande résistance thermique : pour le même écart de température, le flux est plus faible."
           },
           {
-            "q": "Relation flux–résistance–écart de température ?",
-            "r": "Φ = ΔT / R_th (flux en W, R_th en K·W⁻¹)."
+            "q": "Résistance thermique totale de plusieurs parois superposées ?",
+            "r": "La somme des résistances : Rth = Rth1 + Rth2 + …"
           },
           {
-            "q": "Équation différentielle (loi de Newton du refroidissement) ?",
-            "r": "dT/dt = −(T − T_ext)/τ."
+            "q": "Quelles étapes mènent à l'équation différentielle de T(t), la loi de Newton étant fournie ?",
+            "r": "Premier principe entre t et t + Δt avec W = 0 : m·c·ΔT = Q = Φ·Δt ; on remplace Φ par la loi de Newton, puis Δt tend vers 0."
           },
           {
-            "q": "Solution de cette équation ?",
-            "r": "T(t) = T_ext + (T₀ − T_ext)·e^(−t/τ)."
+            "q": "Forme générale des solutions de dT/dt = −T/τ + B ?",
+            "r": "T(t) = K·e^(−t/τ) + B·τ ; K se trouve avec la condition initiale."
           },
           {
-            "q": "Que représente τ ?",
-            "r": "Le temps caractéristique du système (τ = mc/hS)."
+            "q": "Vers quelle température évolue un corps laissé dans l'air ambiant ?",
+            "r": "Vers la température de l'air (le thermostat), de façon exponentielle."
           },
           {
-            "q": "Capacité thermique C ?",
-            "r": "L’énergie à fournir pour élever la température de 1 K (C = m·c)."
+            "q": "Quel est l'effet de l'albédo et de l'effet de serre sur la température de la Terre ?",
+            "r": "Albédo plus grand : plus de rayonnement solaire réfléchi, température plus basse. Effet de serre plus fort : température plus élevée."
           }
         ]
       }
@@ -1432,7 +1520,7 @@
       "theme": "Physique",
       "titre": "Mouvement dans un champ uniforme",
       "cours": ["P7 Cours"],
-      "entrainement": "P7 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Montrer que le mouvement dans un champ uniforme est plan.",
         "Établir et exploiter les équations horaires ; établir l'équation de la trajectoire.",
@@ -1454,55 +1542,67 @@
         "Em = Ec + Ep ; Em(B) − Em(A) = W_AB(F⃗NC) : Em se conserve si le système n'est soumis qu'à des forces conservatives."
       ],
       "flashcards": {
-        "source": "P7 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Accélération dans le champ de pesanteur ?",
-            "r": "a⃗ = g⃗ (chute libre, indépendante de la masse)."
+            "q": "Qu'est-ce qu'un champ uniforme ?",
+            "r": "Un champ dont le vecteur garde même direction, même sens et même valeur en tout point."
           },
           {
-            "q": "Accélération dans un champ électrique uniforme ?",
-            "r": "a⃗ = (q/m)·E⃗ (force F⃗ = qE⃗)."
+            "q": "Accélération d'un système en chute libre (poids seul) ?",
+            "r": "a⃗ = g⃗ : elle ne dépend pas de la masse."
           },
           {
-            "q": "Pourquoi le mouvement est-il plan ?",
-            "r": "L’accélération est constante : le mouvement reste dans le plan défini par v₀ et le champ."
+            "q": "Accélération d'une particule (charge q, masse m) dans un champ électrique uniforme ?",
+            "r": "a⃗ = (q/m)·E⃗, si le poids est négligeable."
           },
           {
-            "q": "Forme de la trajectoire dans un champ uniforme ?",
-            "r": "Une parabole (sauf lancer vertical)."
+            "q": "Champ électrique entre les armatures d'un condensateur plan : valeur, direction, sens ?",
+            "r": "E = U/d, en V·m⁻¹ ; perpendiculaire aux armatures, de l'armature + vers l'armature −."
           },
           {
-            "q": "Comment obtenir les équations horaires ?",
-            "r": "Intégrer deux fois l’accélération, avec les conditions initiales."
+            "q": "Coordonnées de la vitesse initiale v₀ pour un lancer d'angle α par rapport à l'horizontale ?",
+            "r": "v₀x = v₀·cos α et v₀y = v₀·sin α."
           },
           {
-            "q": "Comment passer aux équations à la trajectoire ?",
-            "r": "Éliminer le temps t entre x(t) et y(t)."
+            "q": "Comment passe-t-on de l'accélération aux équations horaires ?",
+            "r": "On cherche les primitives de l'accélération pour obtenir la vitesse, puis celles de la vitesse pour obtenir la position. Les constantes se trouvent avec les conditions initiales."
           },
           {
-            "q": "Champ électrique d’un condensateur plan ?",
-            "r": "E = U/d (uniforme entre les plaques)."
+            "q": "Équations horaires d'un projectile lancé de O avec un angle α (axe y vers le haut) ?",
+            "r": "x(t) = v₀·cos α·t et y(t) = −½·g·t² + v₀·sin α·t."
           },
           {
-            "q": "Énergie mécanique ?",
-            "r": "Em = Ec + Ep (cinétique + potentielle)."
+            "q": "Comment obtient-on l'équation de la trajectoire ?",
+            "r": "On exprime t en fonction de x, puis on remplace t dans y(t)."
           },
           {
-            "q": "Quand l’énergie mécanique se conserve-t-elle ?",
-            "r": "Quand les frottements sont négligeables."
+            "q": "Pourquoi dit-on que le mouvement est plan ?",
+            "r": "L'accélération et la vitesse initiale n'ont pas de composante hors du plan qui contient v₀ et le champ : le mouvement reste dans ce plan."
           },
           {
-            "q": "Énergie cinétique ?",
-            "r": "Ec = ½·m·v²."
+            "q": "Que vaut vy au sommet de la trajectoire d'un projectile ?",
+            "r": "vy = 0 ; la vitesse y est horizontale."
           },
           {
-            "q": "Énergie potentielle de pesanteur ?",
-            "r": "Ep = m·g·z (z : altitude)."
+            "q": "Expressions de Ec, Epp et Em ?",
+            "r": "Ec = ½·m·v² ; Epp = m·g·z (axe z vers le haut) ; Em = Ec + Epp."
           },
           {
-            "q": "Principe d’un accélérateur linéaire ?",
-            "r": "Un champ électrique accélère des particules chargées le long d’une ligne."
+            "q": "Quand l'énergie mécanique se conserve-t-elle ?",
+            "r": "Quand le système n'est soumis qu'à des forces conservatives, ou quand les autres forces ne travaillent pas (pas de frottements)."
+          },
+          {
+            "q": "Énonce le théorème de l'énergie cinétique.",
+            "r": "La variation d'énergie cinétique entre A et B est égale à la somme des travaux des forces entre A et B : Ec(B) − Ec(A) = ΣW."
+          },
+          {
+            "q": "Travail d'une force constante entre A et B ? travail du poids ?",
+            "r": "W = F·AB·cos α, où α est l'angle entre la force et le déplacement ; pour le poids : W = m·g·(zA − zB)."
+          },
+          {
+            "q": "À quoi sert un accélérateur linéaire de particules ? Quel est son principe ?",
+            "r": "À augmenter la vitesse de particules chargées : un champ électrique exerce sur elles une force dans le sens du mouvement."
           }
         ]
       }
@@ -1512,7 +1612,7 @@
       "theme": "Physique",
       "titre": "Systèmes électriques capacitifs",
       "cours": ["P8 Cours ENRICHI"],
-      "entrainement": "P8 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Identifier des situations d'accumulation de charges de signes opposés ; citer des ordres de grandeur de capacités.",
         "Identifier le comportement capacitif d'un dipôle ; relier la géométrie d'un condensateur plan à sa capacité.",
@@ -1534,55 +1634,67 @@
         "À t = τ, u_C atteint 63 % de sa valeur finale en charge (37 % de sa valeur initiale en décharge) ; la tangente à l'origine coupe l'asymptote à t = τ."
       ],
       "flashcards": {
-        "source": "P8 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qu’est-ce qu’un condensateur ?",
-            "r": "Deux surfaces conductrices en regard qui accumulent des charges opposées."
+            "q": "Relation entre intensité et charge électrique en régime variable ?",
+            "r": "i = dq/dt, avec i en A, q en C et t en s."
           },
           {
-            "q": "Relation charge-tension d’un condensateur ?",
-            "r": "q = C·u_C (C : capacité en farads)."
+            "q": "Qu'est-ce qu'un condensateur ?",
+            "r": "Deux armatures conductrices séparées par un isolant, qui portent des charges opposées +q et −q."
           },
           {
-            "q": "Relation courant-tension d’un condensateur ?",
-            "r": "i = C·du_C/dt."
+            "q": "Relation entre la charge q et la tension uC ?",
+            "r": "q = C·uC, avec C en farads (F)."
           },
           {
-            "q": "Équation différentielle de charge d’un circuit RC ?",
-            "r": "R·C·du_C/dt + u_C = E."
+            "q": "Relation entre i et uC pour un condensateur ?",
+            "r": "i = C·duC/dt."
           },
           {
-            "q": "Solution en charge ?",
-            "r": "u_C(t) = E·(1 − e^(−t/τ))."
+            "q": "Comment la capacité d'un condensateur plan dépend-elle de sa géométrie ?",
+            "r": "Elle augmente si la surface des armatures augmente ou si leur distance diminue."
           },
           {
-            "q": "Solution en décharge ?",
-            "r": "u_C(t) = E·e^(−t/τ)."
+            "q": "Loi d'Ohm et loi des mailles pour un circuit RC relié à un générateur de tension E ?",
+            "r": "uR = R·i et E = uR + uC."
           },
           {
-            "q": "Expression du temps caractéristique ?",
-            "r": "τ = R·C (en secondes)."
+            "q": "Établis l'équation différentielle de la charge du condensateur.",
+            "r": "E = R·i + uC et i = C·duC/dt, donc R·C·duC/dt + uC = E."
           },
           {
-            "q": "Que vaut u_C à t = τ en charge ?",
-            "r": "63 % de la valeur finale E."
+            "q": "Équation différentielle de la décharge dans une résistance ?",
+            "r": "R·C·duC/dt + uC = 0."
           },
           {
-            "q": "Que vaut u_C à t = τ en décharge ?",
-            "r": "37 % de la valeur initiale."
+            "q": "Expression de uC(t) pendant la charge (condensateur vide au départ) ?",
+            "r": "uC(t) = E·(1 − e^(−t/τ))."
           },
           {
-            "q": "Au bout de combien de τ le régime permanent est-il atteint ?",
+            "q": "Expression de uC(t) pendant la décharge (uC(0) = E) ?",
+            "r": "uC(t) = E·e^(−t/τ)."
+          },
+          {
+            "q": "Temps caractéristique du dipôle RC ?",
+            "r": "τ = R·C, avec τ en s, R en Ω et C en F."
+          },
+          {
+            "q": "Comment lire τ sur la courbe uC(t) ?",
+            "r": "À t = τ : 63 % de la valeur finale en charge, 37 % de la valeur initiale en décharge. Ou : intersection de la tangente à l'origine avec l'asymptote."
+          },
+          {
+            "q": "Au bout de combien de temps la charge est-elle considérée comme terminée ?",
             "r": "Environ 5τ."
           },
           {
-            "q": "Comment déterminer τ graphiquement ?",
-            "r": "Par les 63 % (charge) ou la tangente à l’origine (coupe l’asymptote à t = τ)."
+            "q": "Ordre de grandeur des capacités usuelles ?",
+            "r": "Du picofarad (10⁻¹² F) au millifarad (10⁻³ F) ; bien plus pour les supercondensateurs."
           },
           {
-            "q": "Principe d’un capteur capacitif ?",
-            "r": "Une variation de capacité (approche d’un doigt, d’un objet) est détectée électriquement."
+            "q": "Quel est le principe d'un capteur capacitif ?",
+            "r": "La grandeur à détecter (distance, épaisseur, présence d'un doigt…) modifie la capacité ; on mesure cette variation."
           }
         ]
       }
@@ -1592,7 +1704,7 @@
       "theme": "Physique",
       "titre": "Mouvement dans un champ de gravitation : mécanique céleste et satellites",
       "cours": ["P9 Cours ENRICHI"],
-      "entrainement": "P9 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Énoncer les trois lois de Kepler ; exploiter la deuxième (automatisme F).",
         "Déterminer les caractéristiques des vecteurs vitesse et accélération d'un satellite en mouvement circulaire (repère de Frenet).",
@@ -1614,51 +1726,59 @@
         "Un satellite géosynchrone a une période égale au jour sidéral (T = 86164 s) ; s'il est de plus dans le plan de l'équateur, il est géostationnaire (fixe dans le référentiel terrestre)."
       ],
       "flashcards": {
-        "source": "P9 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Quelle force gouverne le mouvement des satellites ?",
-            "r": "La force de gravitation (attraction newtonienne)."
+            "q": "Énonce la première loi de Kepler.",
+            "r": "Dans le référentiel héliocentrique, chaque planète décrit une ellipse dont le Soleil occupe un des foyers."
           },
           {
-            "q": "Direction de l’accélération d’un satellite en orbite circulaire ?",
-            "r": "Centripète (vers le centre de l’astre)."
+            "q": "Énonce la deuxième loi de Kepler.",
+            "r": "Le segment Soleil-planète balaie des aires égales pendant des durées égales."
           },
           {
-            "q": "Pourquoi le mouvement circulaire est-il uniforme ?",
-            "r": "L’accélération est purement centripète : pas de composante tangentielle, donc v constante."
+            "q": "Énonce la troisième loi de Kepler.",
+            "r": "T²/a³ est le même pour toutes les planètes du système solaire (T : période, a : demi-grand axe)."
           },
           {
-            "q": "Expression de la vitesse d’un satellite ?",
-            "r": "v = √(G·M/r) (indépendante de la masse du satellite)."
+            "q": "Où une planète va-t-elle le plus vite sur son orbite ?",
+            "r": "Au point le plus proche du Soleil, d'après la deuxième loi de Kepler."
           },
           {
-            "q": "1ʳᵉ loi de Kepler ?",
-            "r": "Les planètes décrivent des ellipses dont le Soleil est un foyer."
+            "q": "Force exercée par la Terre (masse M) sur un satellite (masse m) à la distance r : valeur, direction, sens ?",
+            "r": "F = G·M·m/r² ; portée par la droite Terre-satellite, dirigée vers le centre de la Terre."
           },
           {
-            "q": "2ᵉ loi de Kepler (loi des aires) ?",
-            "r": "Le rayon vecteur balaie des aires égales en des durées égales."
+            "q": "Dans quels référentiels étudie-t-on une planète ? un satellite de la Terre ?",
+            "r": "Planète : référentiel héliocentrique. Satellite de la Terre : référentiel géocentrique."
           },
           {
-            "q": "Conséquence de la loi des aires ?",
-            "r": "La planète va plus vite près du Soleil (périhélie) que loin (aphélie)."
+            "q": "Accélération d'un satellite en orbite circulaire, d'après la deuxième loi de Newton ?",
+            "r": "a = G·M/r², dirigée vers le centre de la Terre ; elle ne dépend pas de la masse du satellite."
           },
           {
-            "q": "3ᵉ loi de Kepler ?",
-            "r": "T²/r³ = 4π²/(G·M) : constante pour un même astre central."
+            "q": "Montre que le mouvement circulaire d'un satellite est uniforme.",
+            "r": "L'accélération est dirigée vers le centre, donc sa composante tangentielle dv/dt est nulle : v est constante."
           },
           {
-            "q": "Qu’est-ce qu’un satellite géostationnaire ?",
-            "r": "Un satellite de période 24 h, en orbite équatoriale, paraissant immobile dans le ciel."
+            "q": "Établis la vitesse d'un satellite en orbite circulaire.",
+            "r": "v²/r = G·M/r², donc v = √(G·M/r)."
           },
           {
-            "q": "Lien entre rayon d’orbite et altitude ?",
-            "r": "r = R_Terre + h."
+            "q": "Relation entre période, vitesse et rayon de l'orbite circulaire ?",
+            "r": "T = 2π·r/v."
           },
           {
-            "q": "La vitesse d’un satellite dépend-elle de sa masse ?",
-            "r": "Non : v = √(GM/r) ne dépend que de M et r."
+            "q": "Établis la troisième loi de Kepler pour une orbite circulaire.",
+            "r": "T = 2π·r/v et v² = G·M/r, donc T² = 4π²·r³/(G·M), soit T²/r³ = 4π²/(G·M)."
+          },
+          {
+            "q": "Rayon de l'orbite circulaire d'un satellite d'altitude h ?",
+            "r": "r = R_T + h (distance au centre de la Terre)."
+          },
+          {
+            "q": "Qu'est-ce qu'un satellite géostationnaire ?",
+            "r": "Un satellite fixe par rapport au sol : il tourne dans le plan de l'équateur, dans le sens de rotation de la Terre, avec la même période qu'elle."
           }
         ]
       }
@@ -1668,7 +1788,7 @@
       "theme": "Physique",
       "titre": "Formation d'image par une lunette astronomique",
       "cours": ["P10 Cours ENRICHI", "P10 Cours (rappels d'optique)"],
-      "entrainement": "P10 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Représenter le schéma d'une lunette afocale (deux lentilles convergentes) ; identifier objectif et oculaire.",
         "Tracer les rayons à travers la lunette astronomique (automatisme B).",
@@ -1690,55 +1810,59 @@
         "Ne pas confondre grossissement (rapport d'angles) et grandissement γ = A'B'/AB (rapport de tailles)."
       ],
       "flashcards": {
-        "source": "P10 Cours ENRICHI et P10 Cours (rappels d'optique)",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qu’est-ce qu’une lunette afocale ?",
-            "r": "Une lunette qui donne d’un objet à l’infini une image à l’infini."
+            "q": "De quoi est composée une lunette astronomique ?",
+            "r": "De deux lentilles convergentes : l'objectif (côté objet, grande distance focale) et l'oculaire (côté œil, petite distance focale)."
           },
           {
-            "q": "Rôle de l’objectif ?",
-            "r": "Former l’image intermédiaire de l’objet lointain (grande distance focale)."
+            "q": "Que signifie « lunette afocale » ?",
+            "r": "Un objet à l'infini a une image à l'infini : l'œil observe sans se fatiguer (sans accommoder)."
           },
           {
-            "q": "Rôle de l’oculaire ?",
-            "r": "Grossir l’image intermédiaire pour l’œil (courte distance focale)."
+            "q": "Comment sont placées les lentilles d'une lunette afocale ?",
+            "r": "Le foyer image F'₁ de l'objectif est confondu avec le foyer objet F₂ de l'oculaire : O₁O₂ = f'₁ + f'₂."
           },
           {
-            "q": "Où se forme l’image intermédiaire ?",
-            "r": "Dans le plan focal image de l’objectif, confondu avec le plan focal objet de l’oculaire."
+            "q": "Où se forme l'image intermédiaire d'un objet à l'infini ?",
+            "r": "Dans le plan focal image de l'objectif, qui est aussi le plan focal objet de l'oculaire."
           },
           {
-            "q": "Expression du grossissement ?",
-            "r": "G = f′objectif / f′oculaire."
+            "q": "Comment construire l'image intermédiaire A₁B₁ ?",
+            "r": "Le rayon venant de B à l'infini et passant par O₁ n'est pas dévié : B₁ est son intersection avec le plan focal image de l'objectif."
           },
           {
-            "q": "Comment obtenir un fort grossissement ?",
-            "r": "Grand f′objectif et petit f′oculaire."
+            "q": "Comment sortent de l'oculaire les rayons issus d'un même point à l'infini ?",
+            "r": "Parallèles entre eux, et parallèles à la droite (B₁O₂)."
           },
           {
-            "q": "Le faisceau émergent d’une lunette afocale ?",
-            "r": "Il ressort parallèle (image à l’infini)."
+            "q": "Que devient un rayon passant par le centre optique d'une lentille ?",
+            "r": "Il n'est pas dévié."
           },
           {
-            "q": "L’image intermédiaire est-elle droite ou renversée ?",
-            "r": "Renversée (et réelle)."
+            "q": "Que devient un rayon parallèle à l'axe optique d'une lentille convergente ?",
+            "r": "Il ressort en passant par le foyer image F'."
           },
           {
-            "q": "Qu’est-ce que le pouvoir séparateur de l’œil ?",
-            "r": "L’angle minimal sous lequel l’œil distingue deux points."
+            "q": "Que devient un rayon passant par le foyer objet F d'une lentille convergente ?",
+            "r": "Il ressort parallèle à l'axe optique."
           },
           {
-            "q": "Comment la lunette améliore-t-elle la résolution ?",
-            "r": "Elle multiplie l’angle apparent par G, dépassant le pouvoir séparateur."
+            "q": "Définis le grossissement d'une lunette.",
+            "r": "G = α'/α : α est l'angle sous lequel on voit l'objet à l'œil nu, α' celui sous lequel on voit l'image dans la lunette."
           },
           {
-            "q": "Différence grossissement / grandissement ?",
-            "r": "Le grossissement compare des angles ; le grandissement des tailles."
+            "q": "Établis l'expression du grossissement en fonction des distances focales.",
+            "r": "Petits angles : α ≈ A₁B₁/f'₁ et α' ≈ A₁B₁/f'₂, donc G = f'₁/f'₂."
           },
           {
-            "q": "Objectif et oculaire sont-ils convergents ?",
-            "r": "Oui, ce sont deux lentilles minces convergentes."
+            "q": "Comment savoir si l'on distingue deux points à l'œil nu ou avec la lunette ?",
+            "r": "On compare l'angle (α à l'œil nu, α' = G·α avec la lunette) au pouvoir séparateur de l'œil : il doit être plus grand."
+          },
+          {
+            "q": "Relation entre vergence et distance focale ?",
+            "r": "C = 1/f', avec C en dioptries (δ) et f' en m."
           }
         ]
       }
@@ -1748,7 +1872,7 @@
       "theme": "Physique",
       "titre": "Interaction lumière-matière",
       "cours": ["P11 Cours ENRICHI"],
-      "entrainement": "P11 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Décrire l'effet photoélectrique, ses caractéristiques et son importance historique ; l'interpréter avec le modèle particulaire de la lumière (automatisme I).",
         "Établir, par un bilan d'énergie, la relation entre l'énergie cinétique des électrons et la fréquence.",
@@ -1770,55 +1894,63 @@
         "Une DEL réalise le phénomène inverse : un électron passe de la bande de conduction à la bande de valence en émettant un photon."
       ],
       "flashcards": {
-        "source": "P11 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Énergie d’un photon ?",
-            "r": "E = h·ν = h·c/λ (h = 6,63×10⁻³⁴ J·s)."
+            "q": "Énergie d'un photon en fonction de la fréquence, puis de la longueur d'onde ?",
+            "r": "E = h·ν = h·c/λ, avec E en J, ν en Hz et λ en m."
           },
           {
-            "q": "Qu’est-ce que l’effet photoélectrique ?",
-            "r": "L’émission d’électrons par un métal éclairé, si la fréquence dépasse un seuil."
+            "q": "Comment varie l'énergie d'un photon quand la longueur d'onde augmente ?",
+            "r": "Elle diminue."
           },
           {
-            "q": "Qu’est-ce que le travail (énergie) d’extraction W ?",
-            "r": "L’énergie minimale pour arracher un électron au métal."
+            "q": "Comment convertir des électronvolts en joules ?",
+            "r": "On multiplie par 1,6×10⁻¹⁹ : 1 eV = 1,6×10⁻¹⁹ J."
           },
           {
-            "q": "Bilan d’énergie de l’effet photoélectrique ?",
-            "r": "h·ν = W + E_c (énergie du photon = extraction + énergie cinétique)."
+            "q": "Qu'est-ce que l'effet photoélectrique ?",
+            "r": "L'émission d'électrons par un métal éclairé par un rayonnement de fréquence suffisante."
           },
           {
-            "q": "Condition pour arracher un électron ?",
-            "r": "h·ν ≥ W, soit ν ≥ ν_seuil (λ ≤ λ_seuil)."
+            "q": "Qu'est-ce que le travail d'extraction ?",
+            "r": "L'énergie minimale à fournir pour arracher un électron au métal."
+          },
+          {
+            "q": "À quelle condition un photon peut-il extraire un électron ?",
+            "r": "Son énergie doit être au moins égale au travail d'extraction : h·ν ≥ Wext."
+          },
+          {
+            "q": "Établis l'énergie cinétique maximale de l'électron émis.",
+            "r": "Conservation de l'énergie : h·ν = Wext + Ec, donc Ec = h·ν − Wext."
           },
           {
             "q": "Expression de la fréquence seuil ?",
-            "r": "ν_seuil = W/h."
+            "r": "ν₀ = Wext/h."
           },
           {
-            "q": "Expression de la longueur d’onde seuil ?",
-            "r": "λ_seuil = h·c/W."
+            "q": "Que change une augmentation de l'intensité lumineuse, si la fréquence dépasse le seuil ?",
+            "r": "Plus d'électrons sont émis, mais leur énergie cinétique maximale ne change pas."
           },
           {
-            "q": "Augmenter l’intensité sous le seuil arrache-t-il des électrons ?",
-            "r": "Non : seule la fréquence détermine le seuil (argument d’Einstein)."
+            "q": "Pourquoi l'effet photoélectrique a-t-il été important dans l'histoire ?",
+            "r": "Le modèle ondulatoire ne l'explique pas : il a conduit au modèle particulaire de la lumière, le photon (Einstein)."
           },
           {
-            "q": "Qui a expliqué l’effet photoélectrique ?",
-            "r": "Einstein (1905), en postulant le photon."
+            "q": "Comment fonctionne une cellule photoélectrique ?",
+            "r": "La lumière arrache des électrons à la cathode ; ils sont recueillis par l'anode, ce qui crée un courant."
           },
           {
-            "q": "Conversion électronvolt → joule ?",
-            "r": "1 eV = 1,6×10⁻¹⁹ J."
+            "q": "Définis le rendement d'une cellule photovoltaïque.",
+            "r": "η = P électrique fournie/P lumineuse reçue (sans unité, ou en %)."
           },
           {
-            "q": "Différence absorption / émission ?",
-            "r": "Absorption : un photon excite un électron ; émission : un électron cède de l’énergie sous forme de photon."
+            "q": "Comment calculer la puissance lumineuse reçue par un panneau ? et sa puissance électrique ?",
+            "r": "P lumineuse = éclairement (W·m⁻²) × surface (m²) ; P électrique = U·I."
           },
           {
-            "q": "Rendement d’une cellule photovoltaïque ?",
-            "r": "Puissance électrique fournie / puissance lumineuse reçue."
+            "q": "Cite deux applications de l'interaction photon-matière.",
+            "r": "Par exemple : cellules photovoltaïques, capteurs de lumière, diodes électroluminescentes (DEL), spectroscopies UV-visible et infrarouge."
           }
         ]
       }
@@ -1828,7 +1960,7 @@
       "theme": "Physique",
       "titre": "Mouvement d'un fluide",
       "cours": ["P12 Cours ENRICHI"],
-      "entrainement": "P12 Cours ENRICHI",
+      "entrainement": null,
       "savoirs": [
         "Expliquer qualitativement l'origine de la poussée d'Archimède ; utiliser son expression vectorielle.",
         "Exploiter la conservation du débit volumique pour déterminer la vitesse d'un fluide incompressible.",
@@ -1850,47 +1982,59 @@
         "Effet Venturi : dans un écoulement horizontal, quand la section diminue, la vitesse augmente et la pression diminue."
       ],
       "flashcards": {
-        "source": "P12 Cours ENRICHI",
+        "source": "connaissances à savoir pour le bac",
         "cartes": [
           {
-            "q": "Qu’est-ce que la poussée d’Archimède ?",
-            "r": "La force verticale vers le haut exercée par un fluide sur un corps immergé."
+            "q": "D'où vient la poussée d'Archimède ?",
+            "r": "La pression d'un fluide augmente avec la profondeur : la force pressante vers le haut, sous l'objet, est plus grande que celle vers le bas, au-dessus."
           },
           {
-            "q": "Origine de la poussée d’Archimède ?",
-            "r": "La pression augmente avec la profondeur : la face inférieure subit plus de pression que la face supérieure."
+            "q": "Expression vectorielle de la poussée d'Archimède ?",
+            "r": "Π⃗ = −ρ(fluide)·V(immergé)·g⃗."
           },
           {
-            "q": "Expression de la poussée d’Archimède ?",
-            "r": "Π = ρ_fluide · V_immergé · g (poids du fluide déplacé)."
+            "q": "Direction, sens et valeur de la poussée d'Archimède ?",
+            "r": "Verticale, vers le haut, Π = ρ(fluide)·V(immergé)·g : c'est la valeur du poids du fluide déplacé."
           },
           {
-            "q": "Condition de flottaison ?",
-            "r": "La masse volumique du corps est inférieure à celle du fluide."
+            "q": "Un objet totalement immergé est lâché sans vitesse : quand remonte-t-il ?",
+            "r": "Quand la poussée d'Archimède est plus grande que son poids, donc quand ρ(objet) < ρ(fluide)."
           },
           {
-            "q": "Qu’est-ce que le débit volumique ?",
-            "r": "Le volume de fluide traversant une section par unité de temps : Q_v = S·v (m³·s⁻¹)."
+            "q": "Relation entre pression et force pressante ?",
+            "r": "F = p·S, avec F en N, p en Pa et S en m²."
           },
           {
-            "q": "Conservation du débit (fluide incompressible) ?",
-            "r": "Q_v = S·v est constant : si S diminue, v augmente."
+            "q": "Deux expressions du débit volumique ?",
+            "r": "Dv = V/Δt et Dv = v·S, en m³·s⁻¹."
           },
           {
-            "q": "Que dit la relation de Bernoulli ?",
-            "r": "Pour un fluide parfait en écoulement permanent, là où la vitesse augmente, la pression diminue."
+            "q": "Qu'est-ce qu'un écoulement permanent ?",
+            "r": "Un écoulement où la vitesse et la pression, en chaque point, ne changent pas au cours du temps."
           },
           {
-            "q": "Qu’est-ce que l’effet Venturi ?",
-            "r": "Dans un rétrécissement, le fluide accélère et la pression y diminue."
+            "q": "Que dit la conservation du débit volumique ? À quelles conditions ?",
+            "r": "v₁·S₁ = v₂·S₂, pour un fluide incompressible en écoulement permanent."
           },
           {
-            "q": "Comment s’explique la portance d’une aile ?",
-            "r": "L’air va plus vite au-dessus : pression plus faible dessus, force résultante vers le haut."
+            "q": "Comment varie la vitesse d'un fluide quand la section diminue ?",
+            "r": "Elle augmente."
           },
           {
-            "q": "Qu’est-ce qu’un écoulement permanent ?",
-            "r": "Un écoulement dont les caractéristiques ne varient pas au cours du temps en chaque point."
+            "q": "Qu'est-ce que l'effet Venturi ?",
+            "r": "Dans un rétrécissement, à la même altitude, la vitesse du fluide augmente et sa pression diminue."
+          },
+          {
+            "q": "Que devient la relation de Bernoulli (fournie) si les deux points sont à la même altitude ?",
+            "r": "Les termes ρ·g·z s'éliminent : p₁ + ½·ρ·v₁² = p₂ + ½·ρ·v₂²."
+          },
+          {
+            "q": "Que devient la relation de Bernoulli si le fluide est au repos ?",
+            "r": "Les termes de vitesse sont nuls : p₁ + ρ·g·z₁ = p₂ + ρ·g·z₂ (loi de la statique des fluides)."
+          },
+          {
+            "q": "Convertis un débit de 1 L·min⁻¹ en m³·s⁻¹.",
+            "r": "10⁻³ m³ / 60 s ≈ 1,7×10⁻⁵ m³·s⁻¹."
           }
         ]
       }
@@ -1951,11 +2095,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C1 Cours.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C1 Cours"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -2529,6 +2673,27 @@
       "principes": ["une-seule-tache", "difficulte-desirable", "erreur"]
     },
     {
+      "id": "C01-tl3",
+      "chapitre": "C01",
+      "type": "temps_limite",
+      "niveau": 2,
+      "titre": "Labolycée chronométré : Arôme de poire",
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 40 minutes : c'est le temps de l'épreuve pour 4 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 55,
+      "duree_chrono": 40,
+      "ressource": {
+        "type": "labolycee",
+        "url": "https://www.labolycee.org/exercices/arome-de-poire",
+        "source": "Asie 2025 jour 1, exercice 3",
+        "bareme": 4,
+        "difficulte_site": "Intermédiaire"
+      },
+      "autoevaluation": "Réussi : la plupart des points. Partiel : environ la moitié des points. Difficile : moins de la moitié des points.",
+      "depot_onenote": true,
+      "piliers": ["attention", "engagement", "retour"],
+      "principes": ["une-seule-tache", "difficulte-desirable", "erreur"]
+    },
+    {
       "id": "C02-memoire",
       "chapitre": "C02",
       "type": "cours",
@@ -2582,11 +2747,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C2 Cours.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C2 Cours"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -3084,11 +3249,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C3 COURS.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C3 COURS"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -3537,11 +3702,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C4 COURS.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C4 COURS"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -3960,11 +4125,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C5 COURS eleves.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C5 COURS eleves"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -4441,11 +4606,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C6 Cours ENRICHI et C7 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C6 Cours ENRICHI et C7 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -4933,11 +5098,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C8 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C8 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -5099,30 +5264,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "C08-ex01",
-      "chapitre": "C08",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Reconnaître une cinétique d'ordre 1",
-      "consigne": "Refais « Exercice type Reconnaître une cinétique d'ordre 1 » de C8 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "C8 Cours ENRICHI",
-        "exercice": "Exercice type Reconnaître une cinétique d'ordre 1"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "F. Déterminer si la loi de vitesse est d'ordre 1.",
-      "questions": [
-        "Le suivi d'une réaction donne un temps de demi-réaction constant : t½ = 30 s, quelle que soit la concentration initiale. Que peut-on conclure ?",
-        "Déterminer la constante de vitesse k."
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "C08-tl1",
       "chapitre": "C08",
       "type": "temps_limite",
@@ -5239,11 +5380,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C9 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C9 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -5405,29 +5546,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "C09-ex01",
-      "chapitre": "C09",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Calculer un rendement de synthèse",
-      "consigne": "Refais « Exercice type Calculer un rendement de synthèse » de C9 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "C9 Cours ENRICHI",
-        "exercice": "Exercice type Calculer un rendement de synthèse"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "R. Calculer le rendement d'une synthèse organique.",
-      "questions": [
-        "Une estérification part de 0,10 mol d'acide (réactif limitant). Après purification, on récupère 6,4 g d'ester de masse molaire M = 88 g·mol⁻¹. Quel est le rendement ?"
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "C09-tl1",
       "chapitre": "C09",
       "type": "temps_limite",
@@ -5544,11 +5662,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C10 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C10 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -5710,29 +5828,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "C10-ex01",
-      "chapitre": "C10",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Déterminer la capacité d'une pile",
-      "consigne": "Refais « Exercice type Déterminer la capacité d'une pile » de C10 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "C10 Cours ENRICHI",
-        "exercice": "Exercice type Déterminer la capacité d'une pile"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "V. Déterminer la capacité d'une pile.",
-      "questions": [
-        "Une pile utilise 0,050 mol de zinc (couple Zn²⁺/Zn, z = 2) comme réactif limitant. Déterminer la charge maximale et la capacité en A·h. F = 96 500 C·mol⁻¹."
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "C10-tl1",
       "chapitre": "C10",
       "type": "temps_limite",
@@ -5849,11 +5944,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C11 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C11 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -6010,29 +6105,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "C11-ex01",
-      "chapitre": "C11",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Calculer une masse déposée",
-      "consigne": "Refais « Exercice type Calculer une masse déposée » de C11 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "C11 Cours ENRICHI",
-        "exercice": "Exercice type Calculer une masse déposée"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "M. Déterminer une quantité de matière à partir de la durée de l'électrolyse et de l'intensité.",
-      "questions": [
-        "On réalise l'électrolyse d'une solution de sulfate de cuivre avec I = 1,0 A pendant 20 min. Quelle masse de cuivre se dépose ? (Cu²⁺ + 2e⁻ → Cu ; M(Cu) = 63,5 g·mol⁻¹ ; F = 96 500 C·mol⁻¹.)"
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "C11-tl1",
       "chapitre": "C11",
       "type": "temps_limite",
@@ -6149,11 +6221,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de C12 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "C12 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -6315,30 +6387,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "C12-ex01",
-      "chapitre": "C12",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Écrire une désintégration et exploiter t½",
-      "consigne": "Refais « Exercice type Écrire une désintégration et exploiter t½ » de C12 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "C12 Cours ENRICHI",
-        "exercice": "Exercice type Écrire une désintégration et exploiter t½"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Z. Écrire une équation de désintégration nucléaire.",
-      "questions": [
-        "Le radium 226 (²²⁶₈₈Ra) est émetteur α. Écrire l'équation de sa désintégration.",
-        "Sa demi-vie est t½ = 1600 ans : quelle fraction subsiste après 3200 ans ?"
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "C12-tl1",
       "chapitre": "C12",
       "type": "temps_limite",
@@ -6455,11 +6503,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P1 Cours.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P1 Cours"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -6911,11 +6959,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P2 Cours.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P2 Cours"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -7346,11 +7394,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P3 COURS.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P3 COURS"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -7722,11 +7770,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P4 COURS.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P4 COURS"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -8151,11 +8199,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P5 COURS – complété.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P5 COURS – complété"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -8584,11 +8632,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P6 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P6 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -9016,11 +9064,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P7 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P7 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -9182,29 +9230,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "P07-ex01",
-      "chapitre": "P07",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Établir l'équation de la trajectoire d'un projectile",
-      "consigne": "Refais « Exercice type Établir l'équation de la trajectoire d'un projectile » de P7 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "P7 Cours ENRICHI",
-        "exercice": "Exercice type Établir l'équation de la trajectoire d'un projectile"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Automatisme D — Déterminer l'équation de la trajectoire",
-      "questions": [
-        "Un projectile est lancé depuis l'origine avec une vitesse v₀ horizontale. Établir l'équation de sa trajectoire dans le champ de pesanteur (axe y vers le haut)."
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "P07-tl1",
       "chapitre": "P07",
       "type": "temps_limite",
@@ -9320,11 +9345,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P8 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P8 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -9486,29 +9511,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "P08-ex01",
-      "chapitre": "P08",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Déterminer le temps caractéristique et la tension",
-      "consigne": "Refais « Exercice type Déterminer le temps caractéristique et la tension » de P8 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "P8 Cours ENRICHI",
-        "exercice": "Exercice type Déterminer le temps caractéristique et la tension"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Automatisme J — Déterminer le temps caractéristique d'un circuit RC",
-      "questions": [
-        "Un condensateur C = 220 µF se charge à travers R = 4,7 kΩ sous E = 5,0 V. Déterminer τ et la tension u_C à t = τ."
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "P08-tl1",
       "chapitre": "P08",
       "type": "temps_limite",
@@ -9624,11 +9626,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P9 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P9 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -9785,29 +9787,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "P09-ex01",
-      "chapitre": "P09",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Établir la vitesse d'un satellite en orbite circulaire",
-      "consigne": "Refais « Exercice type Établir la vitesse d'un satellite en orbite circulaire » de P9 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "P9 Cours ENRICHI",
-        "exercice": "Exercice type Établir la vitesse d'un satellite en orbite circulaire"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Automatisme I — Établir l'expression de la vitesse d'un satellite",
-      "questions": [
-        "Un satellite décrit une orbite circulaire de rayon r autour de la Terre (masse M). Établir l'expression de sa vitesse."
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "P09-tl1",
       "chapitre": "P09",
       "type": "temps_limite",
@@ -9923,11 +9902,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P10 Cours ENRICHI et P10 Cours (rappels d'optique).",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P10 Cours ENRICHI et P10 Cours (rappels d'optique)"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -10084,30 +10063,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "P10-ex01",
-      "chapitre": "P10",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Calculer le grossissement d'une lunette",
-      "consigne": "Refais « Exercice type Calculer le grossissement d'une lunette » de P10 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "P10 Cours ENRICHI",
-        "exercice": "Exercice type Calculer le grossissement d'une lunette"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Automatisme G — Établir la formule du grossissement",
-      "questions": [
-        "Une lunette a un objectif de distance focale f'obj = 900 mm et un oculaire de f'oc = 25 mm. Calculer son grossissement.",
-        "Où se forme l'image intermédiaire ?"
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "P10-tl1",
       "chapitre": "P10",
       "type": "temps_limite",
@@ -10224,11 +10179,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P11 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P11 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -10390,29 +10345,6 @@
       "principes": ["repetition-espacee"]
     },
     {
-      "id": "P11-ex01",
-      "chapitre": "P11",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Exploiter l'énergie d'extraction",
-      "consigne": "Refais « Exercice type Exploiter l'énergie d'extraction » de P11 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "P11 Cours ENRICHI",
-        "exercice": "Exercice type Exploiter l'énergie d'extraction"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Automatisme I — Effet photoélectrique (fréquence et longueur d'onde seuil)",
-      "questions": [
-        "Le travail d'extraction d'un métal vaut W = 3,0 eV. Un rayonnement de longueur d'onde λ = 350 nm arrache-t-il des électrons ? (h = 6,63×10⁻³⁴ J·s ; c = 3,0×10⁸ m·s⁻¹ ; 1 eV = 1,6×10⁻¹⁹ J.)"
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
-    },
-    {
       "id": "P11-tl1",
       "chapitre": "P11",
       "type": "temps_limite",
@@ -10529,11 +10461,11 @@
       "type": "cours",
       "niveau": 1,
       "titre": "Flashcards du chapitre",
-      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Mets de côté les cartes ratées et repasse-les à la fin. Les cartes viennent de P12 Cours ENRICHI.",
+      "consigne": "Lis la question et réponds à voix haute ou par écrit AVANT de retourner la carte. Une carte « À revoir » revient à la fin du paquet. Ces cartes contiennent ce que tu dois savoir sans document le jour du bac.",
       "duree": 10,
       "ressource": {
         "type": "flashcards",
-        "document": "P12 Cours ENRICHI"
+        "document": "connaissances à savoir pour le bac"
       },
       "autoevaluation": "Réussi : presque toutes les cartes du premier coup. Partiel : environ la moitié. Difficile : moins de la moitié.",
       "depot_onenote": false,
@@ -10693,30 +10625,6 @@
       "depot_onenote": false,
       "piliers": ["consolidation"],
       "principes": ["repetition-espacee"]
-    },
-    {
-      "id": "P12-ex01",
-      "chapitre": "P12",
-      "type": "exercices",
-      "niveau": 1,
-      "titre": "Exercice type Condition de flottaison",
-      "consigne": "Refais « Exercice type Condition de flottaison » de P12 Cours ENRICHI sans regarder la solution rédigée dans le cours : cache-la. Bloqué ? Cherche encore 3 minutes avant de regarder seulement l'étape suivante. Compare ensuite avec la solution du cours et corrige-toi en couleur. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
-      "ressource": {
-        "type": "fichier",
-        "document": "P12 Cours ENRICHI",
-        "exercice": "Exercice type Condition de flottaison"
-      },
-      "autoevaluation": "Réussi : juste sans aide. Partiel : juste en regardant une étape, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
-      "depot_onenote": false,
-      "piliers": ["engagement", "retour"],
-      "principes": ["difficulte-desirable", "erreur"],
-      "capacite": "Utiliser l'expression vectorielle de la poussée d'Archimède.",
-      "questions": [
-        "Un objet de volume V et de masse volumique ρ_objet est plongé dans l'eau (ρ_eau). À quelle condition flotte-t-il ?",
-        "Exprimer la poussée quand il est totalement immergé."
-      ],
-      "remarque": "solution dans le cours : ne la regarde qu'après"
     },
     {
       "id": "P12-tl1",

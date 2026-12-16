@@ -569,6 +569,7 @@
           '<div class="besoins"><span class="niv-t">J\'ai besoin de :</span>' + BESOINS.map(function (x) {
             return '<label class="chk"><input type="checkbox" data-act="besoin" data-i="' + i + '" value="' + x.id + '"' + (c.besoins.indexOf(x.id) >= 0 ? ' checked' : '') + '> ' + esc(x.nom) + '</label>';
           }).join('') + '</div>' +
+          (sansExercices(b, c) ? '<p class="muted petit">Pas de feuille « S\'entraîner » pour ce chapitre : tu travailleras sur des sujets de bac en temps limité.</p>' : '') +
           (c.libre ? '<label for="res-' + i + '">Mes ressources <span class="muted">(facultatif : cours, fiche, manuel p. 120, annale…)</span></label>' +
             '<input id="res-' + i + '" data-act="ressources" data-i="' + i + '" maxlength="200" value="' + esc(c.ressources || '') + '">' : '') +
           '</div>';
@@ -580,6 +581,12 @@
     h += '<div class="actions"><button class="btn" type="submit">' + (b.id ? 'Enregistrer et recalculer' : 'Construire mon planning') + '</button>' +
       (E.etat.plannings.length ? '<button type="button" class="btn ghost" data-act="annuler">Annuler</button>' : '') + '</div></form>';
     return h;
+  }
+
+  /** Chapitre de la banque qui n'a aucun exercice de classe (pas de fichier SENTRAINER). */
+  function sansExercices(b, c) {
+    var banque = !c.libre && E.banques[b.discipline];
+    return !!banque && !banque.activites.some(function (a) { return a.chapitre === c.id && a.type === 'exercices'; });
   }
 
   function validerBrouillon(b) {
@@ -879,7 +886,9 @@
       E.config = r[0]; E.piliers = r[1]; E.methodes = r[2];
       return chargerBanques(E.etat.plannings.map(function (p) { return p.discipline; }));
     }).then(function () {
-      if (E.etat.plannings.length && !E.etat.analyse) recalculer();
+      // La banque a changé depuis le dernier calcul : on refait le planning (le travail déjà fait est gardé).
+      var versions = Object.keys(E.banques).map(function (id) { return id + ':' + E.banques[id].version; }).join(',');
+      if (E.etat.plannings.length && (!E.etat.analyse || E.etat.banque !== versions)) { E.etat.banque = versions; recalculer(); }
       E.vue = location.hash.slice(1) || (E.etat.plannings.length ? 'aujourdhui' : 'assistant');
       E.app.addEventListener('click', surClic);
       E.app.addEventListener('change', surChangement);

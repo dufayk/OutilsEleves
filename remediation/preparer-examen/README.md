@@ -2,7 +2,7 @@
 
 Module du site Remédiation : l'élève de terminale construit un planning de révision étalé jusqu'à son épreuve. Le planning s'appuie sur les 4 piliers de l'apprentissage (cadre de S. Dehaene) : **attention, engagement actif, retour d'information, consolidation**. L'outil explique aussi à l'élève pourquoi ces méthodes fonctionnent.
 
-- **Physique-chimie (mode complet)** : les activités viennent des fichiers COURS et SENTRAINER de la professeure. On y trouve des questions de restitution avec leurs réponses, des points clés, des flashcards et les questions des exercices. S'y ajoutent des exercices Labolycée chronométrés, avec un lien vers le site.
+- **Physique-chimie (mode complet)** : les flashcards portent uniquement sur ce que l'élève doit savoir sans document le jour du bac. Les exercices de classe viennent uniquement des fichiers SENTRAINER. Chaque chapitre a au moins trois sujets de bac Labolycée chronométrés, avec un lien vers le site. Les questions de restitution et les points clés viennent des fichiers COURS.
 - **Autres disciplines (mode planning)** : des séances typées avec des consignes de méthode. L'élève indique ses propres ressources ; l'outil n'en propose aucune.
 - **Aucune donnée personnelle** : pas de nom, pas de compte. Tout est enregistré dans le navigateur de l'élève (`localStorage`). L'élève peut exporter et importer un fichier JSON pour changer d'appareil.
 
@@ -23,7 +23,7 @@ Module du site Remédiation : l'élève de terminale construit un planning de r�
 
 Les fichiers JSON se modifient avec n'importe quel éditeur de texte. Garde les guillemets droits `"`, les virgules entre les éléments et les crochets. Vérifie ensuite le fichier sur https://jsonlint.com (copier-coller) avant de le publier.
 
-**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261215e` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
+**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261216b` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
 
 ## Ajouter un chapitre de physique-chimie
 
@@ -37,13 +37,14 @@ Dans `data/activites-pc.json`, ajoute un objet dans la liste `chapitres` :
   "cours": ["P13 COURS"],
   "entrainement": "P13 SENTRAINER",
   "savoirs": ["Ce que je dois savoir…", "Ce que je dois savoir faire…"],
-  "flashcards": { "source": "P13 COURS", "cartes": [ { "q": "Question", "r": "Réponse" } ] }
+  "flashcards": { "source": "connaissances à savoir pour le bac", "cartes": [ { "q": "Question", "r": "Réponse" } ] }
 }
 ```
 
 - `id` : une lettre (C ou P) et deux chiffres, sans doublon. **Ne change jamais l'id d'un chapitre existant** : les plannings des élèves y font référence.
 - `theme` : `Chimie` ou `Physique`. C'est le groupe où le chapitre apparaît dans la liste.
-- `flashcards` est facultatif. Si le chapitre n'en a pas, l'outil les remplace par « Fabrique tes flashcards ».
+- `flashcards` est facultatif (sans lui, l'outil propose « Fabrique tes flashcards »). Une carte = une définition, une relation, une démonstration courte ou une méthode exigible. Pas de valeur tabulée, ni de loi fournie dans les sujets (Bernoulli, loi de Newton thermique…).
+- `entrainement` vaut `null` si le chapitre n'a pas de fichier SENTRAINER. Il n'a alors aucun exercice de classe : l'outil propose trois sujets de bac à la place. Dès que le fichier existe, ajoute ses exercices (voir ci-dessous) et indique son nom ici.
 
 Ajoute ensuite les activités du chapitre (voir ci-dessous). L'algorithme utilise celles qui existent et ignore les rôles manquants.
 
@@ -105,6 +106,7 @@ Exemple de sujet Labolycée chronométré. Ne recopie jamais l'énoncé : on ren
 Règles à respecter :
 - **Durée du chrono** : barème × 10,5 min (3 h 30 pour 20 points), arrondie à 5 min. La `duree` totale vaut `duree_chrono` + 15 min d'autocorrection.
 - **`niveau`** : 1 = application directe, 2 = exercice de bac standard, 3 = exercice long ou d'approfondissement. Les niveaux 1 sont proposés en premier.
+- **`version`** (en haut du fichier) : change-la après toute modification, pour que les plannings déjà enregistrés par les élèves soient recalculés.
 - **`principes`** : identifiants de `data/piliers.json`. Chaque principe donne une étiquette sur l'activité.
 - **`depot_onenote: true`** affiche le bouton « Déposer dans OneNote » et le rappel du nom de la page.
 
@@ -130,7 +132,7 @@ Tout est dans `data/piliers.json`. Aucun texte des piliers n'est écrit dans le 
 | R1 | Retour · auto-évaluation | Priorité = (3 − niveau connaissances) + (3 − niveau savoir-faire) + nombre de besoins. Les chapitres fragiles commencent tôt et reviennent plus souvent. |
 | R2 | Consolidation · répétition espacée | Retours à J, J+1, J+3, J+7, J+14 (intervalles resserrés si l'examen est à moins de 20 jours). |
 | R3 | Engagement · entrelacement | 2 à 3 chapitres par jour, jamais plus de 3. |
-| R4 | Engagement · difficulté désirable | Cours, puis exercices, puis temps limité. Le temps limité arrive seulement dans les 40 % finaux de la période. |
+| R4 | Engagement · difficulté désirable | Cours, puis exercices, puis temps limité. Le temps limité arrive seulement dans les 40 % finaux de la période. Physique-chimie : au moins un sujet de bac par chapitre, même si l'élève ne l'a pas demandé. |
 | R5 | Attention · concentration et pauses | Séances de 10 à 30 min, 5 min de pause entre deux séances. Jamais plus que le temps déclaré. |
 | R6 | Consolidation · sommeil | La veille : rappel léger seulement, 30 min au plus. Le jour de l'examen : rien. |
 | R7 | Retour · auto-évaluation | Temps insuffisant : les chapitres fragiles passent d'abord, et ce qui manque est listé et expliqué. |

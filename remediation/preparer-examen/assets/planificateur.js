@@ -45,7 +45,9 @@
   var VEILLE_MAX = 30;                 // R6
   var BONUS_DIFFICILE = 2;             // R9
   var NB_EXERCICES = [6, 4, 2];        // nombre d'exercices visés selon le niveau en savoir-faire 1, 2, 3
-  var NB_TEMPS_LIMITE = 2;
+  var NB_TEMPS_LIMITE = 2;             // sujets de bac si l'élève coche « temps limité »
+  var MIN_TEMPS_LIMITE = 1;            // banque de la professeure : au moins un sujet de bac par chapitre, même sans cocher
+  var NB_SANS_EXERCICES = 3;           // chapitre sans fichier SENTRAINER : les sujets de bac remplacent les exercices de classe
   var RANG_TYPE = { cours: 0, exercices: 1, temps_limite: 2 };
 
   /* ---------------- Dates (chaînes AAAA-MM-JJ, calculs à midi UTC pour éviter les changements d'heure) ---------------- */
@@ -131,11 +133,16 @@
       if (i % 2 === 1 && cartes && i + 1 < nEx) ajoute('exercices', cartes);
     }
 
-    if (besoins.indexOf('temps_limite') >= 0) {
+    var nTL = besoins.indexOf('temps_limite') >= 0 ? NB_TEMPS_LIMITE : 0;
+    if (acts.some(function (a) { return a.mode === 'complet'; })) {
+      nTL = Math.max(nTL, MIN_TEMPS_LIMITE);
+      if (!exos.length && besoins.indexOf('exercices') >= 0) nTL = NB_SANS_EXERCICES;
+    }
+    if (nTL) {
       // les sujets les plus courts d'abord : ils tiennent plus facilement dans une journée
       var tl = acts.filter(function (a) { return a.type === 'temps_limite'; })
         .sort(function (a, b) { return a.duree - b.duree || a.niveau - b.niveau; });
-      for (var k = 0; k < NB_TEMPS_LIMITE; k++) ajoute('temps_limite', tl.length === 1 && tl[0].repetable ? tl[0] : tl[k]);
+      for (var k = 0; k < nTL; k++) ajoute('temps_limite', tl.length === 1 && tl[0].repetable ? tl[0] : tl[k]);
     }
 
     // Consolidation, une fois la file placée : on alterne se tester (flashcards, restitution)
