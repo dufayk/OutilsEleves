@@ -33,9 +33,9 @@
       "principes": ["rappel-actif", "difficulte-desirable"]
     },
     {
-      "cle": "exercice", "type": "exercices", "niveau": 2, "duree": 25, "depot": false, "repetable": true,
+      "cle": "exercice", "type": "exercices", "niveau": 2, "duree": 20, "depot": false, "repetable": true,
       "titre": "Refais un exercice sans le corrigé",
-      "consigne": "Choisis dans {ressources} un exercice sur « {chapitre} » que tu as déjà corrigé en classe. Refais-le sans regarder le corrigé. Bloqué ? Cherche encore 3 minutes avant d'ouvrir tes notes. Corrige-toi ensuite en couleur et écris en une phrase la cause de chaque erreur.",
+      "consigne": "Choisis dans {ressources} un exercice d'environ 5 questions sur « {chapitre} », déjà corrigé en classe. S'il est plus court, ajoutes-en un deuxième sur le même chapitre. Refais-les sans regarder le corrigé. Bloqué ? Cherche encore 3 minutes avant d'ouvrir tes notes. Corrige-toi ensuite en couleur et écris en une phrase la cause de chaque erreur.",
       "auto": "Réussi : juste sans aide. Partiel : juste avec tes notes, ou une ou deux erreurs. Difficile : bloqué ou plusieurs erreurs.",
       "principes": ["difficulte-desirable", "erreur"]
     },

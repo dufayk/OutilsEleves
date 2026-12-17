@@ -1,6 +1,7 @@
 {
-  "version": "2026-12-17",
+  "version": "2026-12-17c",
   "a_lire": "Banque d'activités de physique-chimie (mode complet). Pour ajouter ou modifier une activité ou un chapitre, voir le README, section « Modifier la banque d'activités ». duree = minutes ; niveau = niveau de l'élève visé (1 débutant, 2 intermédiaire, 3 à l'aise) ; piliers et principes renvoient aux identifiants de data/piliers.json. Flashcards (chapitres[].flashcards) : uniquement ce que l'élève doit savoir sans document le jour du bac ; pas de valeurs tabulées ni de lois fournies dans les sujets. Exercices de classe : uniquement ceux des fichiers « SENTRAINER » ; un chapitre sans fichier SENTRAINER n'a pas d'exercice et reçoit davantage de sujets de bac. Temps limité : sujets de bac Labolycée. Questions de restitution et points clés : fichiers « COURS » de la professeure.",
+  "regle_duree_exercices": "duree d'un exercice de classe = nb_questions × 4 min (20 min pour 5 questions). nb_questions = nombre de questions à traiter. Cas estimés à 5 : C01-ex09 et C01-ex10 (8 molécules), C02-ex09 et P05-ex07 (résolutions de problème), C03-ex03 (exercice du manuel).",
   "regle_duree_temps_limite": "duree_chrono = barème × 10,5 min (3 h 30 pour 20 points), arrondi à 5 min ; duree = duree_chrono + 15 min d'autocorrection. Exception : les exercices de physique de l'épreuve de sciences de l'ingénieur durent 30 min (durée de l'énoncé).",
   "regle_sujets_par_niveau": "chapitres[].sujets_par_niveau : pour chaque niveau en savoir-faire (1 = je ne sais pas encore, 2 = je sais en partie, 3 = je sais bien), les sujets de bac dans l'ordre où l'outil les propose. Le premier est donné en priorité.",
   "chapitres": [
@@ -2291,7 +2292,8 @@
       "niveau": 1,
       "titre": "EXO1 Synthèse de l'arôme de banane",
       "consigne": "Refais « EXO1 Synthèse de l'arôme de banane » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2315,7 +2317,8 @@
       "niveau": 1,
       "titre": "EXO2 L'odeur de Jasmin",
       "consigne": "Refais « EXO2 L'odeur de Jasmin » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2339,7 +2342,8 @@
       "niveau": 1,
       "titre": "EXO3 Un parfum de rose",
       "consigne": "Refais « EXO3 Un parfum de rose » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2363,7 +2367,8 @@
       "niveau": 1,
       "titre": "EXO4 Un champignon parfumé",
       "consigne": "Refais « EXO4 Un champignon parfumé » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2388,7 +2393,8 @@
       "niveau": 1,
       "titre": "EXO5 Synthèse de l'aspartame : identifier un spectre IR",
       "consigne": "Refais « EXO5 Synthèse de l'aspartame : identifier un spectre IR » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2412,7 +2418,8 @@
       "niveau": 1,
       "titre": "EXO6 Synthèse de l'arôme de banane (spectres IR)",
       "consigne": "Refais « EXO6 Synthèse de l'arôme de banane (spectres IR) » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2436,7 +2443,8 @@
       "niveau": 1,
       "titre": "EXO7 Fermentation de la pâte à pizza napolitaine",
       "consigne": "Refais « EXO7 Fermentation de la pâte à pizza napolitaine » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2460,7 +2468,8 @@
       "niveau": 1,
       "titre": "EXO8 Traitement anti-acarien",
       "consigne": "Refais « EXO8 Traitement anti-acarien » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2484,7 +2493,8 @@
       "niveau": 1,
       "titre": "EXO9 Nommer des molécules",
       "consigne": "Refais « EXO9 Nommer des molécules » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2505,7 +2515,8 @@
       "niveau": 1,
       "titre": "EXO10 Représenter des molécules en formule topologique",
       "consigne": "Refais « EXO10 Représenter des molécules en formule topologique » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2535,7 +2546,8 @@
       "niveau": 1,
       "titre": "EXO11 Molécules isomères",
       "consigne": "Refais « EXO11 Molécules isomères » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2560,7 +2572,8 @@
       "niveau": 2,
       "titre": "EXO12 Vers le bleu de thymol",
       "consigne": "Refais « EXO12 Vers le bleu de thymol » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2585,7 +2598,8 @@
       "niveau": 2,
       "titre": "EXO13 Le polypropylène",
       "consigne": "Refais « EXO13 Le polypropylène » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2612,7 +2626,8 @@
       "niveau": 2,
       "titre": "EXO14 Le polycarbonate de bisphénol",
       "consigne": "Refais « EXO14 Le polycarbonate de bisphénol » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2636,7 +2651,8 @@
       "niveau": 2,
       "titre": "EXO15 Synthèse de l'acide polylactique (PLA)",
       "consigne": "Refais « EXO15 Synthèse de l'acide polylactique (PLA) » (C1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C1 Sentrainer",
@@ -2943,7 +2959,8 @@
       "niveau": 1,
       "titre": "EXO1 Teneur en ion salicylate dans une crème",
       "consigne": "Refais « EXO1 Teneur en ion salicylate dans une crème » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -2968,7 +2985,8 @@
       "niveau": 1,
       "titre": "EXO2 Un assouplissant « fait maison »",
       "consigne": "Refais « EXO2 Un assouplissant « fait maison » » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -2992,7 +3010,8 @@
       "niveau": 1,
       "titre": "EXO3 L'importance de la vitamine C",
       "consigne": "Refais « EXO3 L'importance de la vitamine C » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3016,7 +3035,8 @@
       "niveau": 2,
       "titre": "EXO4 La spiruline",
       "consigne": "Refais « EXO4 La spiruline » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3041,7 +3061,8 @@
       "niveau": 2,
       "titre": "EXO5 Analyse d'un pigment à base d'oxyde de fer",
       "consigne": "Refais « EXO5 Analyse d'un pigment à base d'oxyde de fer » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3067,7 +3088,8 @@
       "niveau": 2,
       "titre": "EXO6 La chimie pour nettoyer les lentilles de contact",
       "consigne": "Refais « EXO6 La chimie pour nettoyer les lentilles de contact » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3092,7 +3114,8 @@
       "niveau": 1,
       "titre": "EXO7 Coloration de la laine",
       "consigne": "Refais « EXO7 Coloration de la laine » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3116,7 +3139,8 @@
       "niveau": 1,
       "titre": "EXO8 Un emballage intelligent au rayon poissonnerie",
       "consigne": "Refais « EXO8 Un emballage intelligent au rayon poissonnerie » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3141,7 +3165,8 @@
       "niveau": 3,
       "titre": "PROBLEME Dessalement de l'eau de mer (ex. 69 p. 80 du livre)",
       "consigne": "Refais « PROBLEME Dessalement de l'eau de mer (ex. 69 p. 80 du livre) » (C2 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "C2 SENTRAINER",
@@ -3445,7 +3470,8 @@
       "niveau": 2,
       "titre": "EXO1 Étude d'une solution aqueuse d'acide butyrique",
       "consigne": "Refais « EXO1 Étude d'une solution aqueuse d'acide butyrique » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3471,7 +3497,8 @@
       "niveau": 1,
       "titre": "EXO2 Synthèse de l'ammoniac",
       "consigne": "Refais « EXO2 Synthèse de l'ammoniac » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3495,7 +3522,8 @@
       "niveau": 1,
       "titre": "EXO3 Exercice 44 p. 195",
       "consigne": "Refais « EXO3 Exercice 44 p. 195 » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3516,7 +3544,8 @@
       "niveau": 1,
       "titre": "EXO4 Cuivre et ions argent",
       "consigne": "Refais « EXO4 Cuivre et ions argent » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3542,7 +3571,8 @@
       "niveau": 1,
       "titre": "EXO5 Analyse d'un sol",
       "consigne": "Refais « EXO5 Analyse d'un sol » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3567,7 +3597,8 @@
       "niveau": 1,
       "titre": "EXO6 Arôme de poire",
       "consigne": "Refais « EXO6 Arôme de poire » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3592,7 +3623,8 @@
       "niveau": 2,
       "titre": "EXO7 Synthèse d'un arôme d'orange",
       "consigne": "Refais « EXO7 Synthèse d'un arôme d'orange » (C3 sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C3 sentrainer",
@@ -3893,7 +3925,8 @@
       "niveau": 1,
       "titre": "EXO1 L'acide diatrizoïque",
       "consigne": "Refais « EXO1 L'acide diatrizoïque » (C4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C4 SENTRAINER",
@@ -3916,7 +3949,8 @@
       "niveau": 1,
       "titre": "EXO2 Nettoyage d'une paroi de douche",
       "consigne": "Refais « EXO2 Nettoyage d'une paroi de douche » (C4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C4 SENTRAINER",
@@ -3938,7 +3972,8 @@
       "niveau": 1,
       "titre": "EXO3 L'atropine",
       "consigne": "Refais « EXO3 L'atropine » (C4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C4 SENTRAINER",
@@ -3960,7 +3995,8 @@
       "niveau": 2,
       "titre": "EXO4 Ion lactate",
       "consigne": "Refais « EXO4 Ion lactate » (C4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "C4 SENTRAINER",
@@ -3986,7 +4022,8 @@
       "niveau": 2,
       "titre": "EXO5 Le sel d'oseille",
       "consigne": "Refais « EXO5 Le sel d'oseille » (C4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "C4 SENTRAINER",
@@ -4014,7 +4051,8 @@
       "niveau": 2,
       "titre": "EXO6 Acide salicylique",
       "consigne": "Refais « EXO6 Acide salicylique » (C4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "C4 SENTRAINER",
@@ -4321,7 +4359,8 @@
       "niveau": 2,
       "titre": "EXO1 L'acide lactique à la base de composés « verts »",
       "consigne": "Refais « EXO1 L'acide lactique à la base de composés « verts » » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4348,7 +4387,8 @@
       "niveau": 1,
       "titre": "EXO2 Un emballage intelligent",
       "consigne": "Refais « EXO2 Un emballage intelligent » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4371,7 +4411,8 @@
       "niveau": 1,
       "titre": "EXO3 L'eau de boisson des poules",
       "consigne": "Refais « EXO3 L'eau de boisson des poules » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4396,7 +4437,8 @@
       "niveau": 1,
       "titre": "EXO4 Encre et effaceur",
       "consigne": "Refais « EXO4 Encre et effaceur » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4419,7 +4461,8 @@
       "niveau": 2,
       "titre": "EXO5 L'acide lactique et le lactate d'éthyle",
       "consigne": "Refais « EXO5 L'acide lactique et le lactate d'éthyle » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4442,7 +4485,8 @@
       "niveau": 3,
       "titre": "EXO6 L'acide méthanoïque",
       "consigne": "Refais « EXO6 L'acide méthanoïque » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4468,7 +4512,8 @@
       "niveau": 2,
       "titre": "EXO7 Contrôle de la qualité d'un biberon",
       "consigne": "Refais « EXO7 Contrôle de la qualité d'un biberon » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4492,7 +4537,8 @@
       "niveau": 3,
       "titre": "EXO8 L'acide citrique",
       "consigne": "Refais « EXO8 L'acide citrique » (C5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "C5 SENTRAINER",
@@ -4802,7 +4848,8 @@
       "niveau": 2,
       "titre": "EXO1 Degré d'hydratation du chlorure de magnésium",
       "consigne": "Refais « EXO1 Degré d'hydratation du chlorure de magnésium » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4825,7 +4872,8 @@
       "niveau": 2,
       "titre": "EXO2 La vitamine C",
       "consigne": "Refais « EXO2 La vitamine C » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4848,7 +4896,8 @@
       "niveau": 3,
       "titre": "EXO3 L'aquarium récifal",
       "consigne": "Refais « EXO3 L'aquarium récifal » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4871,7 +4920,8 @@
       "niveau": 1,
       "titre": "EXO4 Juste une impression gustative ?",
       "consigne": "Refais « EXO4 Juste une impression gustative ? » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4892,7 +4942,8 @@
       "niveau": 2,
       "titre": "EXO5 L'ammoniac : un futur carburant pour les transports maritimes",
       "consigne": "Refais « EXO5 L'ammoniac : un futur carburant pour les transports maritimes » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4916,7 +4967,8 @@
       "niveau": 2,
       "titre": "EXO6 Contrôle d'un médicament",
       "consigne": "Refais « EXO6 Contrôle d'un médicament » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4942,7 +4994,8 @@
       "niveau": 2,
       "titre": "EXO7 L'acide méthanoïque",
       "consigne": "Refais « EXO7 L'acide méthanoïque » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -4966,7 +5019,8 @@
       "niveau": 3,
       "titre": "EXO8 Nettoyage des plaques de cuisson",
       "consigne": "Refais « EXO8 Nettoyage des plaques de cuisson » (C6 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "C6 SENTRAINER",
@@ -6699,7 +6753,8 @@
       "niveau": 1,
       "titre": "EXO1 Acoustique d'une salle",
       "consigne": "Refais « EXO1 Acoustique d'une salle » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -6723,7 +6778,8 @@
       "niveau": 2,
       "titre": "EXO2 Maille d'un tamis – vérification de la longueur d'onde de la diode laser",
       "consigne": "Refais « EXO2 Maille d'un tamis – vérification de la longueur d'onde de la diode laser » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -6748,7 +6804,8 @@
       "niveau": 2,
       "titre": "EXO3 Maille d'un tamis – calibrage du tamis de récupération",
       "consigne": "Refais « EXO3 Maille d'un tamis – calibrage du tamis de récupération » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -6773,7 +6830,8 @@
       "niveau": 1,
       "titre": "EXO4 L'expérience des trous d'Young",
       "consigne": "Refais « EXO4 L'expérience des trous d'Young » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -6797,7 +6855,8 @@
       "niveau": 2,
       "titre": "EXO5 Qualité d'écoute d'une enceinte bluetooth",
       "consigne": "Refais « EXO5 Qualité d'écoute d'une enceinte bluetooth » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -6822,7 +6881,8 @@
       "niveau": 2,
       "titre": "EXO6 La musique dans le calme",
       "consigne": "Refais « EXO6 La musique dans le calme » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -6847,7 +6907,8 @@
       "niveau": 3,
       "titre": "EXO7 Cas des ondes lumineuses monochromatiques (fentes d'Young)",
       "consigne": "Refais « EXO7 Cas des ondes lumineuses monochromatiques (fentes d'Young) » (P1 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P1 Sentrainer",
@@ -7155,7 +7216,8 @@
       "niveau": 1,
       "titre": "EXO1 Étude d'un gaz",
       "consigne": "Refais « EXO1 Étude d'un gaz » (P2 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P2 Sentrainer",
@@ -7179,7 +7241,8 @@
       "niveau": 2,
       "titre": "EXO2 Vol en montgolfière",
       "consigne": "Refais « EXO2 Vol en montgolfière » (P2 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P2 Sentrainer",
@@ -7203,7 +7266,8 @@
       "niveau": 2,
       "titre": "EXO3 Intérêt énergétique d'une PAC",
       "consigne": "Refais « EXO3 Intérêt énergétique d'une PAC » (P2 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P2 Sentrainer",
@@ -7229,7 +7293,8 @@
       "niveau": 2,
       "titre": "EXO4 Congélation de l'eau",
       "consigne": "Refais « EXO4 Congélation de l'eau » (P2 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P2 Sentrainer",
@@ -7255,7 +7320,8 @@
       "niveau": 1,
       "titre": "EXO5 Refroidissement d'un fer à cheval (chauffage du fer)",
       "consigne": "Refais « EXO5 Refroidissement d'un fer à cheval (chauffage du fer) » (P2 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P2 Sentrainer",
@@ -7281,7 +7347,8 @@
       "niveau": 2,
       "titre": "EXO6 Analyse énergétique d'une bouilloire",
       "consigne": "Refais « EXO6 Analyse énergétique d'une bouilloire » (P2 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P2 Sentrainer",
@@ -7561,7 +7628,8 @@
       "niveau": 1,
       "titre": "EXO1 Application",
       "consigne": "Refais « EXO1 Application » (P3 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P3 SENTRAINER",
@@ -7586,7 +7654,8 @@
       "niveau": 1,
       "titre": "EXO2 Vol droit équilibré d'un parapentiste",
       "consigne": "Refais « EXO2 Vol droit équilibré d'un parapentiste » (P3 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P3 SENTRAINER",
@@ -7609,7 +7678,8 @@
       "niveau": 2,
       "titre": "EXO3 Atterrissage du premier étage d'une fusée",
       "consigne": "Refais « EXO3 Atterrissage du premier étage d'une fusée » (P3 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P3 SENTRAINER",
@@ -7633,7 +7703,8 @@
       "niveau": 2,
       "titre": "EXO4 Étude de manœuvres avec un gyropode",
       "consigne": "Refais « EXO4 Étude de manœuvres avec un gyropode » (P3 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P3 SENTRAINER",
@@ -7656,7 +7727,8 @@
       "niveau": 3,
       "titre": "EXO5 Physique et raccordements routiers",
       "consigne": "Refais « EXO5 Physique et raccordements routiers » (P3 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "P3 SENTRAINER",
@@ -7961,7 +8033,8 @@
       "niveau": 1,
       "titre": "Exercice 1 Pompe à chaleur et habitation",
       "consigne": "Refais « Exercice 1 Pompe à chaleur et habitation » (P4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P4 SENTRAINER",
@@ -7983,7 +8056,8 @@
       "niveau": 3,
       "titre": "Exercice 2 Autour du basket-ball",
       "consigne": "Refais « Exercice 2 Autour du basket-ball » (P4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P4 SENTRAINER",
@@ -8006,7 +8080,8 @@
       "niveau": 2,
       "titre": "Exercice 3 Ariane 6 : un déluge d'eau pour se protéger du bruit",
       "consigne": "Refais « Exercice 3 Ariane 6 : un déluge d'eau pour se protéger du bruit » (P4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "P4 SENTRAINER",
@@ -8033,7 +8108,8 @@
       "niveau": 3,
       "titre": "Exercice 4 Comment s'entendre le jour de la fête de la musique ?",
       "consigne": "Refais « Exercice 4 Comment s'entendre le jour de la fête de la musique ? » (P4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "P4 SENTRAINER",
@@ -8061,7 +8137,8 @@
       "niveau": 2,
       "titre": "Exercice 5 Service et réception au volley-ball",
       "consigne": "Refais « Exercice 5 Service et réception au volley-ball » (P4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P4 SENTRAINER",
@@ -8087,7 +8164,8 @@
       "niveau": 2,
       "titre": "Exercice 6 Points de règlement au tennis de table",
       "consigne": "Refais « Exercice 6 Points de règlement au tennis de table » (P4 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P4 SENTRAINER",
@@ -8390,7 +8468,8 @@
       "niveau": 1,
       "titre": "Exercice 1 Des forces au mouvement",
       "consigne": "Refais « Exercice 1 Des forces au mouvement » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8412,7 +8491,8 @@
       "niveau": 1,
       "titre": "Exercice 2 Du mouvement aux forces",
       "consigne": "Refais « Exercice 2 Du mouvement aux forces » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8433,7 +8513,8 @@
       "niveau": 2,
       "titre": "Exercice 3 Voiture en panne (40 p 333)",
       "consigne": "Refais « Exercice 3 Voiture en panne (40 p 333) » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8456,7 +8537,8 @@
       "niveau": 2,
       "titre": "Exercice 4 Au ski (48 p 335)",
       "consigne": "Refais « Exercice 4 Au ski (48 p 335) » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 2,
+      "duree": 8,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8478,7 +8560,8 @@
       "niveau": 2,
       "titre": "Exercice 5 Descente en luge (47 p 334)",
       "consigne": "Refais « Exercice 5 Descente en luge (47 p 334) » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8501,7 +8584,8 @@
       "niveau": 2,
       "titre": "Exercice 6 Billard « trois bandes » (52 p 335)",
       "consigne": "Refais « Exercice 6 Billard « trois bandes » (52 p 335) » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 4,
+      "duree": 16,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8526,7 +8610,8 @@
       "niveau": 2,
       "titre": "Exercice 7 61 p 338",
       "consigne": "Refais « Exercice 7 61 p 338 » (P5 SENTRAINER) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 5,
+      "duree": 20,
       "ressource": {
         "type": "fichier",
         "document": "P5 SENTRAINER",
@@ -8828,7 +8913,8 @@
       "niveau": 2,
       "titre": "EXERCICE 1 Pompe à chaleur et habitation",
       "consigne": "Refais « EXERCICE 1 Pompe à chaleur et habitation » (P6 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "P6 Sentrainer",
@@ -8855,7 +8941,8 @@
       "niveau": 2,
       "titre": "EXERCICE 2 Panne de chauffage",
       "consigne": "Refais « EXERCICE 2 Panne de chauffage » (P6 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P6 Sentrainer",
@@ -8878,7 +8965,8 @@
       "niveau": 3,
       "titre": "EXERCICE 3 Refroidissement d'un fer à cheval (suite de l'EXO5 P2)",
       "consigne": "Refais « EXERCICE 3 Refroidissement d'un fer à cheval (suite de l'EXO5 P2) » (P6 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 1,
+      "duree": 4,
       "ressource": {
         "type": "fichier",
         "document": "P6 Sentrainer",
@@ -8900,7 +8988,8 @@
       "niveau": 3,
       "titre": "EXERCICE 4 Lunette astronomique et observation de Mars",
       "consigne": "Refais « EXERCICE 4 Lunette astronomique et observation de Mars » (P6 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 6,
+      "duree": 24,
       "ressource": {
         "type": "fichier",
         "document": "P6 Sentrainer",
@@ -8927,7 +9016,8 @@
       "niveau": 3,
       "titre": "EXERCICE 5 Capacité thermique massique du cuivre",
       "consigne": "Refais « EXERCICE 5 Capacité thermique massique du cuivre » (P6 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 8,
+      "duree": 32,
       "ressource": {
         "type": "fichier",
         "document": "P6 Sentrainer",
@@ -8955,7 +9045,8 @@
       "niveau": 2,
       "titre": "EXERCICE 6 Effet de serre",
       "consigne": "Refais « EXERCICE 6 Effet de serre » (P6 Sentrainer) sans regarder le corrigé ni le cours. Bloqué ? Cherche encore 3 minutes, puis ouvre ton cours et note l'endroit où tu as bloqué. Corrige-toi ensuite en couleur avec le corrigé. Pour chaque erreur, écris en une phrase sa cause : cours pas su, méthode, calcul ou lecture de l'énoncé.",
-      "duree": 25,
+      "nb_questions": 3,
+      "duree": 12,
       "ressource": {
         "type": "fichier",
         "document": "P6 Sentrainer",

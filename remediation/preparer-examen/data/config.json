@@ -18,11 +18,10 @@
 
   "onenote": {
     "lien": "https://stanislas365-my.sharepoint.com/:o:/r/personal/kdufay_stanislas-cannes_com/_layouts/15/Doc.aspx?sourcedoc=%7B4D30C739-03EA-48B3-B553-330BE3A8BA58%7D&file=Sp%C3%A9%20PC%2026_27&action=edit&mobileredirect=true&wdorigin=Sharepoint&RootFolder=%2Fpersonal%2Fkdufay_stanislas-cannes_com%2FDocuments%2FBlocs-notes%20OneNote%20pour%20la%20classe%2FSp%C3%A9%20PC%2026_27",
-    "section_depot": "Préparer un examen",
-    "nommage_page": "{date} – {chapitre} – {activite}",
-    "format_date": "AAAA-MM-JJ"
+    "section_depot": "Mes travaux",
+    "nommage_page": "{date} {chapitre} {activite}"
   },
-  "_aide_onenote": "lien : adresse ouverte par le bouton « Déposer dans OneNote ». Remplace-la par le lien de ton bloc-notes OneNote Class Notebook (dans OneNote : clic droit sur le bloc-notes > Copier le lien). section_depot : nom de la section où l'élève dépose son travail ; il est rappelé à l'élève. nommage_page : modèle du nom de page rappelé à l'élève ; {date}, {chapitre} et {activite} sont remplacés automatiquement.",
+  "_aide_onenote": "lien : adresse ouverte par le bouton « Déposer dans OneNote ». Remplace-la par le lien de ton bloc-notes OneNote Class Notebook (dans OneNote : clic droit sur le bloc-notes > Copier le lien). section_depot : nom de la section où l'élève dépose son travail ; il est rappelé à l'élève. nommage_page : modèle du nom de page rappelé à l'élève ; {date} (17/12), {chapitre} (C5) et {activite} (titre du sujet) sont remplacés automatiquement.",
 
   "documents_pc": "Tes documents de physique-chimie (cours, sentrainer) sont ceux distribués en classe.",
   "_aide_documents_pc": "Phrase affichée à côté des activités de physique-chimie pour dire à l'élève où trouver les documents cités (nom du fichier). Précise l'endroit si tu le souhaites : Canvas, OneNote, classeur…",

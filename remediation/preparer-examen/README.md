@@ -23,7 +23,7 @@ Module du site Remédiation : l'élève de terminale construit un planning de r�
 
 Les fichiers JSON se modifient avec n'importe quel éditeur de texte. Garde les guillemets droits `"`, les virgules entre les éléments et les crochets. Vérifie ensuite le fichier sur https://jsonlint.com (copier-coller) avant de le publier.
 
-**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261217b` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
+**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261217d` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
 
 ## Ajouter un chapitre de physique-chimie
 
@@ -74,7 +74,8 @@ Exemple d'exercice tiré d'un fichier SENTRAINER :
   "niveau": 2,
   "titre": "EXO7 Titre de l'exercice",
   "consigne": "Refais « EXO7 … » (C4 SENTRAINER) sans regarder le corrigé ni le cours. …",
-  "duree": 25,
+  "nb_questions": 2,
+  "duree": 8,
   "ressource": { "type": "fichier", "document": "C4 SENTRAINER", "exercice": "EXO7 Titre de l'exercice" },
   "questions": ["Q1. …", "Q2. …"],
   "autoevaluation": "Réussi : juste sans aide. Partiel : … Difficile : …",
@@ -105,6 +106,7 @@ Exemple de sujet Labolycée chronométré. Ne recopie jamais l'énoncé : on ren
 ```
 
 Règles à respecter :
+- **Durée d'un exercice de classe** : `nb_questions` × 4 min (20 min pour 5 questions). L'outil regroupe ensuite les exercices courts d'un même chapitre dans une seule séance d'environ 20 min.
 - **Durée du chrono** : barème × 10,5 min (3 h 30 pour 20 points), arrondie à 5 min. Exception : les exercices de physique tirés de l'épreuve de sciences de l'ingénieur durent 30 min (durée de l'énoncé). La `duree` totale vaut `duree_chrono` + 15 min d'autocorrection.
 - **`niveau`** : 1 = application directe, 2 = exercice de bac standard, 3 = exercice long ou d'approfondissement. Les niveaux 1 sont proposés en premier.
 - **`version`** (en haut du fichier) : change-la après toute modification, pour que les plannings déjà enregistrés par les élèves soient recalculés.
@@ -133,8 +135,8 @@ Tout est dans `data/piliers.json`. Aucun texte des piliers n'est écrit dans le 
 | R1 | Retour · auto-évaluation | Priorité = (3 − niveau connaissances) + (3 − niveau savoir-faire) + nombre de besoins. Les chapitres fragiles commencent tôt et sont enrichis en premier. |
 | R2 | Consolidation · répétition espacée | Retours à J, J+1, J+3, J+7, J+14… (intervalles resserrés ou élargis selon le temps qui reste). |
 | R3 | Engagement · entrelacement | Nombre de chapitres par jour : 1 par demi-heure déclarée, 3 au plus (1 h = 2 chapitres, 1 h 30 = 3), tous examens confondus, avec 20 min au moins sur chacun. Cette limite n'est jamais levée. Physique et chimie alternent à chaque changement de chapitre, dans la journée et d'un jour à l'autre. Exceptions à l'alternance : temps très compté, ou choix très déséquilibré (10 chapitres de physique et 1 de chimie) ; l'élève en est averti dans « Pourquoi ? ». |
-| R4 | Engagement · difficulté désirable | Pour un chapitre : cours et exercices de classe alternés, puis temps limité. Jamais d'exercice de classe après un temps limité du même chapitre. Les exercices commencent dès le 2e jour. Deux chapitres « éclaireurs » (un de physique, un de chimie) avancent plus vite, avec 3 exercices de classe au plus : le premier temps limité arrive après 3 ou 4 jours de travail. Il est en version courte si aucun sujet entier ne tient dans une journée ordinaire. Au moins un sujet de bac par chapitre, choisi selon le niveau en savoir-faire. |
-| R5 | Attention · concentration et pauses | Séances de 10 à 30 min (plus pour un sujet de bac), 5 min de pause entre deux séances. Jamais plus que le temps déclaré. |
+| R4 | Engagement · difficulté désirable | Pour un chapitre : cours et exercices de classe alternés, puis temps limité. Jamais d'exercice de classe après un temps limité du même chapitre. Les exercices commencent dès le 2e jour. Deux chapitres « éclaireurs » (un de physique, un de chimie) avancent plus vite, avec 3 séances d'exercices de classe au plus : le premier temps limité arrive après 3 ou 4 jours de travail. Il est en version courte si aucun sujet entier ne tient dans une journée ordinaire. Au moins un sujet de bac par chapitre, choisi selon le niveau en savoir-faire. |
+| R5 | Attention · concentration et pauses | Séances de 10 à 30 min environ (plus pour un sujet de bac ou un long exercice). Les exercices de classe comptent 4 min par question ; les plus courts sont regroupés par chapitre pour faire 20 à 28 min, 5 min de pause entre deux séances. Jamais plus que le temps déclaré. |
 | R6 | Consolidation · sommeil | La veille : rappel léger seulement, 30 min au plus. Le jour de l'examen : rien. |
 | R7 | Retour · auto-évaluation | Temps insuffisant : tous les chapitres sont travaillés. L'outil part du minimum (un temps limité, en version courte s'il le faut), puis ajoute exercices et cours tant que tout tient. Les arbitrages sont listés dans « Pourquoi ? ». |
 | R8 | Consolidation · pratique distribuée | Plusieurs examens : le temps est partagé selon l'urgence. Alerte si le total dépasse le temps disponible. |

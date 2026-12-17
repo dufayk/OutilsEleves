@@ -91,6 +91,7 @@ body.pe :focus-visible{outline:3px solid #111827;outline-offset:2px;border-radiu
 .consigne{font-size:1rem}
 .ress{margin:10px 0 4px}
 .questions{padding-left:22px}
+.exo+.exo{border-top:1px solid #d9dfe8;margin-top:12px;padding-top:4px}
 .questions li{margin:4px 0}
 details.rep{background:#f7f8fb;border-radius:10px;padding:8px 12px;margin:10px 0}
 details.rep summary{font-weight:700;color:var(--accent);cursor:pointer}

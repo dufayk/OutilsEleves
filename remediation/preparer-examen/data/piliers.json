@@ -149,9 +149,10 @@
   "contexte": {
     "rappel_attention": "Avant de commencer : téléphone dans une autre pièce (ou en mode avion), notifications coupées. Lance le minuteur.",
     "pause": "Pause de {minutes} minutes : lève-toi, bouge, bois de l'eau. Pas d'écran.",
+    "temps_exercice": "Même pour un seul exercice, écris sur ta feuille l'heure de début, l'heure de fin et le temps passé. Repère : environ 4 minutes par question, soit 20 minutes pour 5 questions. Si tu dépasses, note à quelle question tu as perdu du temps.",
     "veille": "Demain, c'est l'épreuve. Aujourd'hui, un rappel léger seulement : rien de nouveau. Couche-toi tôt : ta mémoire travaille pendant la nuit.",
     "difficile": "Tu as trouvé « {chapitre} » difficile : c'est une information utile, pas un échec. Le chapitre revient plus tôt dans ton planning ({date}), pour que tu le retravailles avant de l'oublier.",
-    "depot": "Dépose ton travail dans OneNote, section « {section} ». Nomme la page : {nom_page}.",
+    "depot": "Dépose ton travail dans OneNote, section « {section} ». Nomme la page : {nom_page}",
     "titre_pourquoi": "Pourquoi ton planning ressemble à ça",
     "titre_bilan": "Comment ton temps se répartit entre les piliers",
     "aide_bilan": "Une activité peut servir plusieurs piliers : son temps est alors partagé entre eux. Les pauses entre deux séances comptent pour l'attention.",

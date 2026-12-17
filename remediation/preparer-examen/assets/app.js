@@ -138,7 +138,31 @@
       E.cat[p.id] = m;
     }
     var a = E.cat[p.id][s.activite] || null;
+    if (a && a.type === 'exercices') return exercicesDeSeance(a, s, E.cat[p.id]);
     return a && s.extrait ? enVersionCourte(a, s) : a;
+  }
+  /** Séance d'exercices de classe : un ou plusieurs exercices du même chapitre, avec le temps conseillé (4 min par question). */
+  function exercicesDeSeance(a, s, cat) {
+    var liste = (s.exercices || [a.id]).map(function (id) { return cat[id]; }).filter(Boolean), temps = E.piliers.contexte.temps_exercice;
+    if (a.mode !== 'complet') return Object.assign({}, a, { temps_note: temps });
+    var x = { liste: liste, temps_note: temps, consigne: a.consigne };
+    if (liste.length > 1) {
+      x.titre = liste.map(function (e) { return e.titre; }).join(' + ');
+      x.consigne = a.consigne.replace(/^Refais .*?\([^)]*sentrainer\)/i, 'Refais ces ' + liste.length + ' exercices l\'un après l\'autre,');
+    }
+    return Object.assign({}, a, x);
+  }
+  /** Les exercices de la séance : document, temps conseillé, capacité, questions. */
+  function htmlExercices(liste) {
+    return liste.map(function (e) {
+      var r = e.ressource || {};
+      return '<div class="exo"><p class="ress">📄 <b>' + esc(r.document || '') + '</b> – ' + esc(r.exercice || e.titre) +
+        (r.source_bac ? ' <span class="muted">(' + esc(r.source_bac) + ')</span>' : '') + ' · <b>environ ' + fmtMin(e.duree) + '</b></p>' +
+        (e.capacite ? '<p class="petit"><b>Capacité travaillée :</b> ' + esc(e.capacite) + '</p>' : '') +
+        (e.questions && e.questions.length ? '<ul class="questions">' + e.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>' : '') +
+        (e.remarque ? '<p class="muted petit">⚠ ' + esc(e.remarque) + '</p>' : '') + '</div>';
+    }).join('') + '<p class="muted petit">' + esc(E.config.documents_pc) + '</p>' +
+      (liste.some(function (e) { return /sentrainer/i.test((e.ressource || {}).document || ''); }) ? '<p class="muted petit">' + esc(E.config.corriges_pc) + '</p>' : '');
   }
   /** Sujet de bac raccourci (temps compté, ou premier sujet placé tôt dans une journée courte) : mêmes conditions, premières questions seulement. */
   function enVersionCourte(a, s) {
@@ -228,6 +252,8 @@
 
   function corpsSeance(s, a, p, ch, n) {
     var h = '<p class="consigne">' + esc(a.consigne) + '</p>';
+    if (a.temps_note) h += '<p class="consigne">⏱️ <b>Note toujours ton temps.</b> ' + esc(a.temps_note) + '</p>';
+    if (a.liste) return h + htmlExercices(a.liste) + htmlChrono(s, a, n);
     var r = a.ressource || {};
     if (a.mode === 'planning') {
       h += '<p class="ress">📂 <b>Tes ressources :</b> ' + esc(a.ressources_eleve || E.methodes.ressources_vides) + '</p>';
@@ -256,7 +282,7 @@
         a.questions.map(function (q) { return '<li>' + esc(q) + '</li>'; }).join('') + '</ul>';
     }
     if (a.remarque) h += '<p class="muted petit">⚠ ' + esc(a.remarque) + '</p>';
-    if (a.mode === 'complet' && a.type === 'exercices' && /sentrainer/i.test(r.document || '')) h += '<p class="muted petit">' + esc(E.config.corriges_pc) + '</p>';
+
     h += htmlChrono(s, a, n);
     if (a.depot_onenote && p.discipline === 'pc') h += htmlDepot(s, a, ch);
     return h;
@@ -331,7 +357,10 @@
 
   /* ----- Dépôt OneNote ----- */
   function nomPage(s, a, ch) {
-    return PL.remplir(E.config.onenote.nommage_page, { date: E.auj, chapitre: nomChap(ch), activite: a.titre });
+    return PL.remplir(E.config.onenote.nommage_page, { // nom court : 17/12 C5 Acidité totale d'un vin
+      date: E.auj.slice(8) + '/' + E.auj.slice(5, 7), chapitre: code(ch) || ch.titre,
+      activite: a.titre.replace(/^Labolycée chronométré : /, '').replace(/ \(version courte\)$/, '')
+    });
   }
   function htmlDepot(s, a, ch) {
     var o = E.config.onenote;
@@ -565,7 +594,7 @@
         if (x.extrait) t.push('un sujet de bac en version courte (' + x.extrait + ' min de chrono, les premières questions)' +
           (x.jourMin ? ' : pour un sujet entier, il te faut un jour avec au moins ' + fmtMin(x.jourMin) : ''));
         if (x.tl) t.push(x.tl[0] ? x.tl[0] + ' sujet' + (x.tl[0] > 1 ? 's' : '') + ' de bac au lieu de ' + x.tl[1] : 'pas de sujet de bac');
-        if (x.ex) t.push(x.ex[0] ? x.ex[0] + ' exercice' + (x.ex[0] > 1 ? 's' : '') + ' de classe au lieu de ' + x.ex[1] : 'pas d\'exercice de classe : tu passes directement au sujet de bac');
+        if (x.ex) t.push(x.ex[0] ? x.ex[0] + ' séance' + (x.ex[0] > 1 ? 's' : '') + ' d\'exercices de classe au lieu de ' + x.ex[1] : 'pas d\'exercice de classe : tu passes directement au sujet de bac');
         if (x.cours) t.push(x.cours[0] ? x.cours[0] + ' séance' + (x.cours[0] > 1 ? 's' : '') + ' de cours au lieu de ' + x.cours[1] : 'pas de séance de cours : revois ton cours en corrigeant le sujet');
         var k = t.join(' ; ');
         if (!groupes[k]) { groupes[k] = []; ordre.push(k); }

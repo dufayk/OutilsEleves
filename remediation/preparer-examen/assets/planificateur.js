@@ -40,7 +40,7 @@
 (function () {
   'use strict';
 
-  var VERSION = '2026-12-17b';         // à changer quand les règles changent : les plannings enregistrés sont alors recalculés
+  var VERSION = '2026-12-17c';         // à changer quand les règles changent : les plannings enregistrés sont alors recalculés
   var PAUSE = 5;                       // R5 : minutes de pause entre deux séances
   var ESPACEMENT = [0, 1, 3, 7, 14];   // R2 : jours après le premier passage
   var ETALEMENT_DEBUTS = 0.3;          // R1 : tous les chapitres ont commencé avant 30 % de la période
@@ -53,7 +53,8 @@
   var RYTHME = [0, 1, 3, 5, 7, 9, 11, 13]; // R4 : jours au plus tard des séances qui précèdent le premier temps limité
   var VEILLE_MAX = 30;                 // R6
   var BONUS_DIFFICILE = 2;             // R9
-  var NB_EXERCICES = [6, 4, 2];        // nombre d'exercices visés selon le niveau en savoir-faire 1, 2, 3
+  var NB_EXERCICES = [6, 4, 2];        // nombre de séances d'exercices visées selon le niveau en savoir-faire 1, 2, 3
+  var SEANCE_EXOS = [20, 24, 28];      // une séance regroupe les exercices d'un chapitre jusqu'à 20 min (5 questions), 24 au plus (28 pour caser un exercice très court)
   var NB_TEMPS_LIMITE = 2;             // sujets de bac si l'élève coche « temps limité » (1 sinon)
   var NB_SANS_EXERCICES = 3;           // chapitre sans fichier SENTRAINER : les sujets de bac remplacent les exercices de classe
   var DUREE_BLANCHE = 210;             // R11 : 3 h 30 si la discipline n'indique pas de duree_epreuve
@@ -120,10 +121,33 @@
   var ECHELLE = [['f', 1], ['f', 2], ['q', 1], ['q', 2], ['f', 3], ['q', 3], ['f', 4], ['q', 4], ['q', 5], ['f', 5], ['q', 6], ['q', 7], ['q', 8]];
 
   /**
+   * Séances d'exercices de classe : un exercice dure 4 min par question, donc les plus courts sont regroupés
+   * (toujours dans le même chapitre) pour remplir environ 20 minutes. maxJour : la plus longue journée de l'élève.
+   */
+  function grouperExercices(exos, maxJour) {
+    var reste = exos.slice(), groupes = [], cible = Math.min(SEANCE_EXOS[0], maxJour);
+    function total(g) { return g.reduce(function (t, a) { return t + a.duree; }, 0); }
+    while (reste.length) {
+      var g = [reste.shift()];
+      for (var i = 0; i < reste.length && total(g) < cible;) {
+        if (total(g) + reste[i].duree <= Math.min(SEANCE_EXOS[1], maxJour)) g.push(reste.splice(i, 1)[0]); else i++;
+      }
+      groupes.push(g);
+    }
+    for (var n = groupes.length - 1; n >= 0; n--) { // séance trop courte : on la réunit à la suivante ou à la précédente si elle y tient
+      if (total(groupes[n]) >= cible) continue;
+      var tient = function (g) { return g && total(g) + total(groupes[n]) <= Math.min(SEANCE_EXOS[2], maxJour); };
+      var m = tient(groupes[n + 1]) ? n : tient(groupes[n - 1]) ? n - 1 : -1;
+      if (m >= 0) groupes.splice(m, 2, groupes[m].concat(groupes[m + 1]));
+    }
+    return groupes.map(function (g) { return Object.assign({}, g[0], { duree: total(g), exercices: g.map(function (a) { return a.id; }) }); });
+  }
+
+  /**
    * Tout ce que l'on peut proposer pour un chapitre, une fois retiré ce qui est déjà fait.
    * nbFaits : { id d'activité: nombre de fois faite }.
    */
-  function contenuChapitre(ch, acts, infos, nbFaits) {
+  function contenuChapitre(ch, acts, infos, nbFaits, maxJour) {
     var par = {}; acts.forEach(function (a) { par[a.cle] = a; });
     var besoins = ch.besoins || [];
     function veut(b) { return besoins.indexOf(b) >= 0; }
@@ -144,11 +168,11 @@
     /* Exercices de classe (fichiers SENTRAINER), les plus simples d'abord. */
     var exos = acts.filter(function (a) { return a.type === 'exercices'; })
       .sort(function (a, b) { return a.niveau - b.niveau || (a.id < b.id ? -1 : 1); });
-    var exFaits = exos.reduce(function (n, a) { return n + nFait(a); }, 0);
+    var exFaits = nbFaits['seances|' + ch.id] || 0; // en séances, pas en exercices
     var avecExos = exos.length > 0;
     if (exos.length === 1 && exos[0].repetable) { // mode planning : la même consigne, avec un exercice différent à chaque fois
       var e0 = exos[0]; exos = []; for (var i = 0; i < 12 - exFaits; i++) exos.push(e0);
-    } else exos = exos.filter(function (a) { return !nFait(a); });
+    } else exos = grouperExercices(exos.filter(function (a) { return !nFait(a); }), maxJour);
 
     /* Sujets de bac, dans l'ordre choisi pour le niveau de l'élève (chapitres[].sujets_par_niveau). */
     var tl = acts.filter(function (a) { return a.type === 'temps_limite'; });
@@ -164,6 +188,7 @@
 
     /* Ce que l'élève a demandé. */
     var vE = !avecExos ? 0 : veut('exercices') ? NB_EXERCICES[ch.sf - 1] : (ch.sf < 3 ? 2 : 1);
+    if (avecExos && !tlFaits) vE = Math.min(vE, exFaits + exos.length); // pas plus que ce que contient le chapitre
     var vT = veut('temps_limite') ? NB_TEMPS_LIMITE : 1;
     if (!avecExos) vT = veut('exercices') ? NB_SANS_EXERCICES : Math.max(vT, ch.sf < 3 ? 2 : 1);
     var vC = veut('cours') ? 5 - ch.conn : (ch.conn < 3 ? 2 : 1);
@@ -302,7 +327,8 @@
     var nbFaits = {}, blancheFaite = {}; // par examen
     gardees.forEach(function (s) {
       if (!fait(s)) return;
-      var n = nbFaits[s.planning] = nbFaits[s.planning] || {}; n[s.activite] = (n[s.activite] || 0) + 1;
+      var n = nbFaits[s.planning] = nbFaits[s.planning] || {}; (s.exercices || [s.activite]).forEach(function (id) { n[id] = (n[id] || 0) + 1; });
+      if (s.type === 'exercices') n['seances|' + s.chapitre] = (n['seances|' + s.chapitre] || 0) + 1;
       if (s.type === 'blanche') blancheFaite[s.planning + '|' + s.date] = 1;
     });
     var ordre0 = gardees.reduce(function (m, s) { return Math.max(m, (s.ordre || 0) + 1); }, 0);
@@ -344,7 +370,7 @@
         return {
           ch: ch, ordre: i, theme: infos ? infos.theme : null, prio: priorite(ch, dif.length),
           recent: dif.some(function (x) { return ecart(x, auj) <= 1; }), // R9 : « difficile » d'hier ou d'aujourd'hui
-          k: contenuChapitre(ch, acts, infos, nbFaits[p.id] || {}),
+          k: contenuChapitre(ch, acts, infos, nbFaits[p.id] || {}, Math.max(maxJour, 15)),
           derniere: vues.length ? vues[vues.length - 1].date : null, nbVues: vues.length, q: 0, f: 0
         };
       });
@@ -575,6 +601,7 @@
           var cle = pid + '|' + a.id + '#' + (dejaFait + c.nb[a.id]);
           var s = { id: cle + '@' + d, cle: cle, planning: pid, chapitre: c.c.ch.id, activite: a.id, date: d, duree: it.duree, type: a.type, phase: it.phase, veille: false, ordre: ordre++ };
           if (it.extrait) s.extrait = it.extrait;
+          if (a.exercices) s.exercices = a.exercices;
           sorties.push(s);
         }
       });
