@@ -3,7 +3,7 @@
 Module du site Remédiation : l'élève de terminale construit un planning de révision étalé jusqu'à son épreuve. Le planning s'appuie sur les 4 piliers de l'apprentissage (cadre de S. Dehaene) : **attention, engagement actif, retour d'information, consolidation**. L'outil explique aussi à l'élève pourquoi ces méthodes fonctionnent.
 
 - **Physique-chimie (mode complet)** : les flashcards portent uniquement sur ce que l'élève doit savoir sans document le jour du bac. Les exercices de classe viennent uniquement des fichiers SENTRAINER. Chaque chapitre a au moins trois sujets de bac Labolycée chronométrés, avec un lien vers le site. Les questions de restitution et les points clés viennent des fichiers COURS.
-- **Autres disciplines (mode planning)** : des séances typées avec des consignes de méthode. L'élève indique ses propres ressources ; l'outil n'en propose aucune.
+- **Mathématiques et SVT (mode planning)** : des séances typées avec des consignes de méthode. L'élève indique ses propres ressources ; l'outil n'en propose aucune.
 - **Aucune donnée personnelle** : pas de nom, pas de compte. Tout est enregistré dans le navigateur de l'élève (`localStorage`). L'élève peut exporter et importer un fichier JSON pour changer d'appareil.
 
 ## Les fichiers
@@ -16,14 +16,14 @@ Module du site Remédiation : l'élève de terminale construit un planning de r�
 | `data/piliers.json` | **Tous** les textes des piliers : cartes, bulles des étiquettes, messages en contexte, raisons de l'encart « Pourquoi » |
 | `data/methodes.json` | Consignes de méthode du mode planning (autres disciplines et chapitres ajoutés par l'élève) |
 | `data/activites-pc.json` | Banque de physique-chimie : chapitres, flashcards et activités |
-| `assets/planificateur.js` | Algorithme de planification (règles R1 à R10 commentées, chacune reliée à son pilier) |
+| `assets/planificateur.js` | Algorithme de planification (règles R1 à R11 commentées, chacune reliée à son pilier) |
 | `assets/app.js` | Interface élève |
 | `assets/piliers.js` | Chargement de `piliers.json`, page « Comment ça marche ? », étiquettes pilier · principe |
 | `assets/pe.css` | Styles du module (après `../assets/style.css`, commun au site) |
 
 Les fichiers JSON se modifient avec n'importe quel éditeur de texte. Garde les guillemets droits `"`, les virgules entre les éléments et les crochets. Vérifie ensuite le fichier sur https://jsonlint.com (copier-coller) avant de le publier.
 
-**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261216c` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
+**Après toute modification**, change le numéro `?v=…` des fichiers du module dans `index.html` et `comment-ca-marche.html` (par exemple `?v=20261217` devient `?v=20270110`). Sinon, les navigateurs des élèves gardent l'ancienne version en cache.
 
 ## Ajouter un chapitre de physique-chimie
 
@@ -44,6 +44,7 @@ Dans `data/activites-pc.json`, ajoute un objet dans la liste `chapitres` :
 - `id` : une lettre (C ou P) et deux chiffres, sans doublon. **Ne change jamais l'id d'un chapitre existant** : les plannings des élèves y font référence.
 - `theme` : `Chimie` ou `Physique`. C'est le groupe où le chapitre apparaît dans la liste.
 - `flashcards` est facultatif (sans lui, l'outil propose « Fabrique tes flashcards »). Une carte = une définition, une relation, une démonstration courte ou une méthode exigible. Pas de valeur tabulée, ni de loi fournie dans les sujets (Bernoulli, loi de Newton thermique…).
+- `sujets_par_niveau` : les sujets de bac du chapitre (identifiants `-tl…`), dans l'ordre où l'outil les propose, pour chaque niveau en savoir-faire (1, 2, 3). Exemple : `"sujets_par_niveau": { "1": ["P13-tl1", "P13-tl2"], "2": ["P13-tl2", "P13-tl1"], "3": ["P13-tl2", "P13-tl1"] }`. Sans cette ligne, l'ordre du fichier est gardé.
 - `entrainement` vaut `null` si le chapitre n'a pas de fichier SENTRAINER. Il n'a alors aucun exercice de classe : l'outil propose trois sujets de bac à la place. Dès que le fichier existe, ajoute ses exercices (voir ci-dessous) et indique son nom ici.
 
 Ajoute ensuite les activités du chapitre (voir ci-dessous). L'algorithme utilise celles qui existent et ignore les rôles manquants.
@@ -104,7 +105,7 @@ Exemple de sujet Labolycée chronométré. Ne recopie jamais l'énoncé : on ren
 ```
 
 Règles à respecter :
-- **Durée du chrono** : barème × 10,5 min (3 h 30 pour 20 points), arrondie à 5 min. La `duree` totale vaut `duree_chrono` + 15 min d'autocorrection.
+- **Durée du chrono** : barème × 10,5 min (3 h 30 pour 20 points), arrondie à 5 min. Exception : les exercices de physique tirés de l'épreuve de sciences de l'ingénieur durent 30 min (durée de l'énoncé). La `duree` totale vaut `duree_chrono` + 15 min d'autocorrection.
 - **`niveau`** : 1 = application directe, 2 = exercice de bac standard, 3 = exercice long ou d'approfondissement. Les niveaux 1 sont proposés en premier.
 - **`version`** (en haut du fichier) : change-la après toute modification, pour que les plannings déjà enregistrés par les élèves soient recalculés.
 - **`principes`** : identifiants de `data/piliers.json`. Chaque principe donne une étiquette sur l'activité.
@@ -129,16 +130,19 @@ Tout est dans `data/piliers.json`. Aucun texte des piliers n'est écrit dans le 
 
 | Règle | Pilier · principe | Ce qu'elle fait |
 |---|---|---|
-| R1 | Retour · auto-évaluation | Priorité = (3 − niveau connaissances) + (3 − niveau savoir-faire) + nombre de besoins. Les chapitres fragiles commencent tôt et reviennent plus souvent. |
-| R2 | Consolidation · répétition espacée | Retours à J, J+1, J+3, J+7, J+14 (intervalles resserrés si l'examen est à moins de 20 jours). |
-| R3 | Engagement · entrelacement | 2 à 3 chapitres par jour, jamais plus de 3. |
-| R4 | Engagement · difficulté désirable | Cours, puis exercices, puis temps limité. Le temps limité arrive seulement dans les 40 % finaux de la période. Physique-chimie : au moins un sujet de bac par chapitre, même si l'élève ne l'a pas demandé. |
-| R5 | Attention · concentration et pauses | Séances de 10 à 30 min, 5 min de pause entre deux séances. Jamais plus que le temps déclaré. |
+| R1 | Retour · auto-évaluation | Priorité = (3 − niveau connaissances) + (3 − niveau savoir-faire) + nombre de besoins. Les chapitres fragiles commencent tôt et sont enrichis en premier. |
+| R2 | Consolidation · répétition espacée | Retours à J, J+1, J+3, J+7, J+14… (intervalles resserrés ou élargis selon le temps qui reste). |
+| R3 | Engagement · entrelacement | Physique et chimie alternent à chaque séance, dans la journée et d'un jour à l'autre. 3 chapitres par jour au plus. Exceptions : temps très compté, ou choix très déséquilibré (10 chapitres de physique et 1 de chimie) ; l'élève en est averti dans « Pourquoi ? ». |
+| R4 | Engagement · difficulté désirable | Pour un chapitre : cours et exercices de classe alternés, puis temps limité. Jamais d'exercice de classe après un temps limité du même chapitre. Les exercices commencent dès le 2e jour. Au moins un sujet de bac par chapitre, choisi selon le niveau en savoir-faire. |
+| R5 | Attention · concentration et pauses | Séances de 10 à 30 min (plus pour un sujet de bac), 5 min de pause entre deux séances. Jamais plus que le temps déclaré. |
 | R6 | Consolidation · sommeil | La veille : rappel léger seulement, 30 min au plus. Le jour de l'examen : rien. |
-| R7 | Retour · auto-évaluation | Temps insuffisant : les chapitres fragiles passent d'abord, et ce qui manque est listé et expliqué. |
+| R7 | Retour · auto-évaluation | Temps insuffisant : tous les chapitres sont travaillés. L'outil part du minimum (un temps limité, en version courte s'il le faut), puis ajoute exercices et cours tant que tout tient. Les arbitrages sont listés dans « Pourquoi ? ». |
 | R8 | Consolidation · pratique distribuée | Plusieurs examens : le temps est partagé selon l'urgence. Alerte si le total dépasse le temps disponible. |
 | R9 | Retour · l'erreur pour apprendre | « Difficile » : le chapitre gagne en priorité, revient dès le lendemain, et le planning est recalculé. |
-| R10 | Consolidation · pratique distribuée | Une fois tout placé, le temps restant consolide les chapitres : se tester, refaire un exercice. |
+| R10 | Consolidation · pratique distribuée | Quand rien n'est attendu, le temps restant consolide les chapitres : surtout des exercices, et des flashcards. |
+| R11 | Engagement · difficulté désirable | Épreuve blanche complète à la date choisie par l'élève, au plus tard l'avant-veille de l'épreuve. Elle dure le temps de l'épreuve (`duree_epreuve` dans `config.json`), en plus du temps déclaré, et elle est seule ce jour-là. |
+
+Après une modification des règles, change `VERSION` en haut de `planificateur.js` : les plannings déjà enregistrés par les élèves sont alors recalculés.
 
 Les séances passées et celles faites aujourd'hui ne sont jamais modifiées. Le recalcul part d'aujourd'hui.
 

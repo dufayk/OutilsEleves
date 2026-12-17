@@ -10,45 +10,44 @@
    (identifiants de data/piliers.json) :
 
    [Retour · auto-evaluation]      R1  Priorité d'un chapitre = f(niveaux ressentis faibles, nombre de besoins).
-                                        Les chapitres prioritaires commencent plus tôt et reviennent plus souvent.
-   [Consolidation · repetition-espacee] R2  Chaque chapitre revient à J, J+1, J+3, J+7, J+14
-                                        (intervalles resserrés si l'examen est proche).
-   [Engagement · entrelacement]    R3  2 à 3 chapitres par jour, jamais plus de 3.
-   [Engagement · difficulte-desirable] R4  Progression cours → exercices → temps limité ;
-                                        le temps limité seulement dans les 40 % finaux de la période.
-   [Attention · concentration-pauses]  R5  Séances de 10 à 30 min séparées par 5 min de pause ;
+                                        Les chapitres prioritaires commencent plus tôt et sont enrichis en premier.
+   [Consolidation · repetition-espacee] R2  Chaque chapitre revient à J, J+1, J+3, J+7, J+14…
+                                        (intervalles resserrés ou élargis selon le temps qui reste).
+   [Engagement · entrelacement]    R3  Physique et chimie alternent à CHAQUE séance, dans la journée et d'un jour
+                                        à l'autre. 3 chapitres par jour au plus, sauf si le temps est compté.
+   [Engagement · difficulte-desirable] R4  Pour un chapitre : cours et exercices de classe alternés, puis temps limité.
+                                        Jamais d'exercice de classe après un temps limité du même chapitre.
+                                        Dès le 2e jour, chaque journée contient des exercices.
+   [Attention · concentration-pauses]  R5  Séances séparées par 5 min de pause ;
                                         le total (pauses comprises) ne dépasse JAMAIS le temps déclaré.
-                                        Exception assumée : un sujet en temps limité dure le temps de l'épreuve.
    [Consolidation · sommeil]       R6  Veille de l'examen : rappel léger seulement (30 min max), rien de nouveau.
                                         Jour de l'examen : aucune séance.
-   [Retour · auto-evaluation]      R7  Temps insuffisant : les chapitres prioritaires passent d'abord ;
-                                        ce qui n'a pas pu être placé est listé.
+   [Retour · auto-evaluation]      R7  Temps insuffisant : TOUS les chapitres sont travaillés. On garde le plus utile
+                                        (le temps limité, en version courte s'il le faut) et on liste les arbitrages.
    [Consolidation · pratique-distribuee] R8  Plusieurs examens en parallèle : le temps est partagé selon
-                                        l'urgence (travail restant / jours restants) : l'examen qui a reçu
-                                        moins que sa part passe devant. Alerte si le travail total
+                                        l'urgence (travail restant / jours restants). Alerte si le travail total
                                         dépasse le temps disponible.
-   [Consolidation · pratique-distribuee] R10 Quand toute la file d'un chapitre est placée, le temps restant
-                                        sert à le consolider : on alterne se tester et refaire un exercice.
    [Retour · erreur]               R9  Une séance jugée « difficile » : le chapitre gagne en priorité et
                                         revient dès le lendemain (après une nuit de sommeil).
+   [Consolidation · pratique-distribuee] R10 Quand rien n'est attendu, le temps restant consolide les chapitres
+                                        commencés : surtout des exercices, et des flashcards.
+   [Engagement · difficulte-desirable] R11 Épreuve blanche complète à la date choisie par l'élève, durée de la vraie
+                                        épreuve, seule ce jour-là (en plus du temps déclaré).
    ===================================================================== */
 (function () {
   'use strict';
 
+  var VERSION = '2026-12-17';          // à changer quand les règles changent : les plannings enregistrés sont alors recalculés
   var PAUSE = 5;                       // R5 : minutes de pause entre deux séances
   var ESPACEMENT = [0, 1, 3, 7, 14];   // R2 : jours après le premier passage
-  var HORIZON_ESPACEMENT = 20;         // R2 : en dessous de 20 jours, on resserre les intervalles
-  var ETALEMENT_DEBUTS = 0.35;         // R1 : tous les chapitres ont commencé avant 35 % de la période
+  var ETALEMENT_DEBUTS = 0.3;          // R1 : tous les chapitres ont commencé avant 30 % de la période
   var MAX_CHAP_JOUR = 3;               // R3
-  var MIN_CHAP_JOUR = 2;               // R3
-  var FIN_PERIODE = 0.6;               // R4 : le temps limité commence à 60 % de la période
   var VEILLE_MAX = 30;                 // R6
   var BONUS_DIFFICILE = 2;             // R9
   var NB_EXERCICES = [6, 4, 2];        // nombre d'exercices visés selon le niveau en savoir-faire 1, 2, 3
-  var NB_TEMPS_LIMITE = 2;             // sujets de bac si l'élève coche « temps limité »
-  var MIN_TEMPS_LIMITE = 1;            // banque de la professeure : au moins un sujet de bac par chapitre, même sans cocher
+  var NB_TEMPS_LIMITE = 2;             // sujets de bac si l'élève coche « temps limité » (1 sinon)
   var NB_SANS_EXERCICES = 3;           // chapitre sans fichier SENTRAINER : les sujets de bac remplacent les exercices de classe
-  var RANG_TYPE = { cours: 0, exercices: 1, temps_limite: 2 };
+  var DUREE_BLANCHE = 210;             // R11 : 3 h 30 si la discipline n'indique pas de duree_epreuve
 
   /* ---------------- Dates (chaînes AAAA-MM-JJ, calculs à midi UTC pour éviter les changements d'heure) ---------------- */
   function addJ(s, n) { var d = new Date(s + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); }
@@ -93,70 +92,133 @@
       return Object.assign({ cle: cle, mode: 'complet', repetable: cle === 'flashcards' }, a);
     });
   }
+  /* ---------------- Contenu possible d'un chapitre ---------------- */
+
+  /** Durées possibles d'un sujet de bac « en version courte » : [chrono, autocorrection] en minutes. */
+  var EXTRAITS = [[10, 5], [20, 5], [30, 10], [40, 15]]; // deux séances de 25 min + la pause tiennent dans 1 h
+  var DEMANDE = 5;       // niveau de contenu « ce que l'élève a demandé » (voir quantites)
+  var CONTENU_MAX = 8;
+  var ECART_REFAIRE = 14; // R10 : jours avant de refaire le même sujet (7 pour un exercice de classe)
+  var FORME_COURT = 4;   // formes du temps limité : -1 = aucun (flashcards seules), 0 à 3 = version courte, 4 = sujet entier le plus court, 5 = sujet prévu pour le niveau
+  var FORME_NIVEAU = 5;
+  /**
+   * R7 : échelle d'enrichissement. On part du minimum vital (10 min de flashcards par chapitre), remplacé
+   * aussitôt que possible par un temps limité, puis on ajoute dans cet ordre, tant que tout tient dans le temps déclaré.
+   * f = forme du temps limité, q = quantité de contenu.
+   */
+  var ECHELLE = [['f', 0], ['f', 1], ['f', 2], ['q', 1], ['q', 2], ['f', 3], ['q', 3], ['f', 4], ['q', 4], ['q', 5], ['f', 5], ['q', 6], ['q', 7], ['q', 8]];
 
   /**
-   * File d'attente d'un chapitre : les activités dans l'ordre où elles seront proposées.
-   * R4 [Engagement · difficulte-desirable] : cours, puis exercices, puis temps limité.
-   * R1 [Retour · auto-evaluation] : le contenu dépend des besoins cochés et des niveaux ressentis.
-   * [Engagement · rappel-actif] : la phase cours commence par « écris de mémoire » et des tests, jamais par une relecture.
-   * [Consolidation · repetition-espacee] : des flashcards reviennent toutes les 2 séances d'exercices.
+   * Tout ce que l'on peut proposer pour un chapitre, une fois retiré ce qui est déjà fait.
+   * nbFaits : { id d'activité: nombre de fois faite }.
    */
-  function fileChapitre(planning, ch, acts) {
+  function contenuChapitre(ch, acts, infos, nbFaits) {
     var par = {}; acts.forEach(function (a) { par[a.cle] = a; });
     var besoins = ch.besoins || [];
-    var nb = {};
-    var phases = { cours: [], exercices: [], temps_limite: [] };
-    function ajoute(phase, a) {
-      if (!a) return;
-      nb[a.id] = (nb[a.id] || 0) + 1;
-      phases[phase].push({ act: a, phase: phase, cle: planning.id + '|' + a.id + '#' + nb[a.id] });
-    }
+    function veut(b) { return besoins.indexOf(b) >= 0; }
+    function nFait(a) { return nbFaits[a.id] || 0; }
     var cartes = par.flashcards || null, fabrique = par.fabrique || null;
     var rest = acts.filter(function (a) { return /^restitution/.test(a.cle); });
-    if (rest.length === 1) rest = [rest[0], rest[0]]; // mode planning : la même consigne revient deux fois
 
-    if (besoins.indexOf('cours') >= 0) {
-      [par.memoire, fabrique, cartes, rest[0], par.fiche].concat(rest.slice(1)).forEach(function (a) { ajoute('cours', a); });
-    } else if (ch.conn < 3) {
-      ajoute('cours', fabrique || cartes); ajoute('cours', rest[0]);
-    } else {
-      ajoute('cours', cartes || fabrique);
-    }
+    /* Cours [Engagement · rappel-actif] : toujours se tester, jamais une simple relecture. */
+    var cours = (veut('cours') || ch.conn === 1 ? [par.memoire] : [])
+      .concat([fabrique, cartes, rest[0], veut('cours') ? par.fiche : null, rest[1], cartes, rest[2]]).filter(Boolean);
+    var reste = {}, coursFaits = 0;
+    cours = cours.filter(function (a) {
+      if (reste[a.id] == null) reste[a.id] = nFait(a);
+      if (reste[a.id] > 0) { reste[a.id]--; coursFaits++; return false; }
+      return true;
+    });
 
+    /* Exercices de classe (fichiers SENTRAINER), les plus simples d'abord. */
     var exos = acts.filter(function (a) { return a.type === 'exercices'; })
       .sort(function (a, b) { return a.niveau - b.niveau || (a.id < b.id ? -1 : 1); });
-    var nEx = besoins.indexOf('exercices') >= 0 ? NB_EXERCICES[ch.sf - 1] : (ch.sf < 3 ? 1 : 0);
-    for (var i = 0; i < nEx; i++) {
-      var a = exos.length === 1 && exos[0].repetable ? exos[0] : exos[i];
-      if (!a) break;
-      ajoute('exercices', a);
-      if (i % 2 === 1 && cartes && i + 1 < nEx) ajoute('exercices', cartes);
-    }
+    var exFaits = exos.reduce(function (n, a) { return n + nFait(a); }, 0);
+    var avecExos = exos.length > 0;
+    if (exos.length === 1 && exos[0].repetable) { // mode planning : la même consigne, avec un exercice différent à chaque fois
+      var e0 = exos[0]; exos = []; for (var i = 0; i < 12 - exFaits; i++) exos.push(e0);
+    } else exos = exos.filter(function (a) { return !nFait(a); });
 
-    var nTL = besoins.indexOf('temps_limite') >= 0 ? NB_TEMPS_LIMITE : 0;
-    if (acts.some(function (a) { return a.mode === 'complet'; })) {
-      nTL = Math.max(nTL, MIN_TEMPS_LIMITE);
-      if (!exos.length && besoins.indexOf('exercices') >= 0) nTL = NB_SANS_EXERCICES;
-    }
-    if (nTL) {
-      // les sujets les plus courts d'abord : ils tiennent plus facilement dans une journée
-      var tl = acts.filter(function (a) { return a.type === 'temps_limite'; })
-        .sort(function (a, b) { return a.duree - b.duree || a.niveau - b.niveau; });
-      for (var k = 0; k < nTL; k++) ajoute('temps_limite', tl.length === 1 && tl[0].repetable ? tl[0] : tl[k]);
-    }
+    /* Sujets de bac, dans l'ordre choisi pour le niveau de l'élève (chapitres[].sujets_par_niveau). */
+    var tl = acts.filter(function (a) { return a.type === 'temps_limite'; });
+    var tlFaits = tl.reduce(function (n, a) { return n + nFait(a); }, 0);
+    var ordre = infos && infos.sujets_par_niveau && infos.sujets_par_niveau[ch.sf];
+    if (ordre) tl.sort(function (a, b) { return (ordre.indexOf(a.id) + 1 || 99) - (ordre.indexOf(b.id) + 1 || 99); });
+    var tlTous = tl.slice();
+    if (tl.length === 1 && tl[0].repetable) tl = [tl[0], tl[0], tl[0]];
+    else tl = tl.filter(function (a) { return !nFait(a); });
 
-    // Consolidation, une fois la file placée : on alterne se tester (flashcards, restitution)
-    // et un exercice (d'abord ceux qui n'étaient pas dans la file).
-    var tests = [cartes].concat(rest.filter(function (a, i) { return rest.indexOf(a) === i; })).filter(Boolean);
-    var dansFile = {}; phases.exercices.forEach(function (it) { dansFile[it.act.id] = 1; });
-    var exConso = besoins.indexOf('exercices') >= 0 || ch.sf < 3 ?
-      exos.filter(function (a) { return !dansFile[a.id]; }).concat(exos.filter(function (a) { return dansFile[a.id]; })) : [];
-    var rotation = [];
-    for (var r = 0; r < Math.max(tests.length, exConso.length); r++) {
-      if (tests.length) rotation.push(tests[r % tests.length]);
-      if (exConso[r]) rotation.push(exConso[r]);
+    // R4 : un exercice de classe ne vient jamais après un sujet en temps limité du même chapitre.
+    if (tlFaits) exos = [];
+
+    /* Ce que l'élève a demandé. */
+    var vE = !avecExos ? 0 : veut('exercices') ? NB_EXERCICES[ch.sf - 1] : (ch.sf < 3 ? 2 : 1);
+    var vT = veut('temps_limite') ? NB_TEMPS_LIMITE : 1;
+    if (!avecExos) vT = veut('exercices') ? NB_SANS_EXERCICES : Math.max(vT, ch.sf < 3 ? 2 : 1);
+    var vC = veut('cours') ? 5 - ch.conn : (ch.conn < 3 ? 2 : 1);
+    vC = Math.min(vC, Math.max(veut('cours') ? 2 : 1, 1 + Math.floor((vE + vT) / 2))); // plus d'exercices que de cours
+    return {
+      par: par, cartes: cartes, fabrique: fabrique, rest: rest, cours: cours, exos: exos, tl: tl, tlTous: tlTous,
+      faits: { c: coursFaits, e: exFaits, t: tlFaits }, voulu: { c: vC, e: vE, t: vT }
+    };
+  }
+
+  /** Nombre total de séances de cours (c), d'exercices (e) et de temps limité (t) pour un niveau de contenu q (0 à 8). */
+  function quantites(k, q) {
+    var v = k.voulu;
+    if (q === 0) return { c: 0, e: 0, t: 1 };
+    if (q === 1) return { c: 1, e: 0, t: 1 };
+    if (q === 2) return { c: 1, e: Math.min(1, v.e), t: 1 };
+    if (q === 3) return { c: 1, e: Math.min(2, v.e), t: 1 };
+    if (q === 4) return { c: Math.min(2, v.c), e: Math.min(Math.max(2, Math.ceil(v.e / 2)), v.e), t: 1 };
+    var sup = q - DEMANDE, e = v.e + (k.exos.length ? [0, 2, 4, 99][sup] : 0), t = Math.max(v.t, [0, 0, 2, 3][sup]);
+    return { c: Math.max(v.c, sup ? Math.min(6, 1 + Math.floor((Math.min(e, k.exos.length + k.faits.e) + t) / 2)) : 0), e: e, t: t };
+  }
+
+  /** Le sujet n° i (parmi ceux qui restent) pour une forme donnée, adapté au plus long créneau de l'élève (maxJour). */
+  function sujet(k, i, f, maxJour) {
+    if (!k.tl[i]) return null;
+    var tri = k.tl.slice();
+    if (f < FORME_NIVEAU) tri.sort(function (a, b) { return a.duree - b.duree; }); // le plus court d'abord (tri stable : l'ordre du niveau départage)
+    var entiers = tri.filter(function (a) { return a.duree <= maxJour; });
+    var limite = f < FORME_COURT ? EXTRAITS[f][0] + EXTRAITS[f][1] : maxJour;
+    if (entiers[i] && entiers[i].duree <= limite) return { act: entiers[i], duree: entiers[i].duree };
+    if (f >= FORME_COURT && entiers.length) return null; // pas d'autre sujet entier possible : on s'arrête là
+    for (var x = Math.min(f, EXTRAITS.length - 1); x >= 0; x--) {
+      var d = EXTRAITS[x][0] + EXTRAITS[x][1];
+      if (d <= maxJour) return { act: k.tl[i], duree: d, extrait: EXTRAITS[x][0] };
     }
-    return { items: phases.cours.concat(phases.exercices, phases.temps_limite), phases: phases, rappel: par.rappel || null, rotation: rotation };
+    return null;
+  }
+
+  /**
+   * File d'un chapitre : une séance de cours, puis exercices et cours alternés, puis les sujets en temps limité.
+   * R4 [Engagement · difficulte-desirable] : tous les exercices de classe viennent avant le premier sujet en temps limité.
+   */
+  function fileChapitre(k, q, f, maxJour) {
+    var n = quantites(k, q);
+    function court(a) { return a.duree <= maxJour; }
+    if (f < 0) return k.cartes && court(k.cartes) && !k.faits.c && !k.faits.e && !k.faits.t ? [{ act: k.cartes, duree: k.cartes.duree, phase: 'cours' }] : [];
+    var dispo = k.cours.filter(court);
+    if (k.cartes && !k.faits.c && court(k.cartes) && (n.c === 1 || maxJour < 45)) { // temps compté : commencer par les flashcards (10 min)
+      dispo.splice(dispo.indexOf(k.cartes), 1); dispo.unshift(k.cartes);
+    }
+    var cours = dispo.slice(0, Math.max(0, n.c - k.faits.c))
+      .map(function (a) { return { act: a, duree: a.duree, phase: 'cours' }; });
+    var travail = k.exos.filter(court).slice(0, Math.max(0, n.e - k.faits.e))
+      .map(function (a) { return { act: a, duree: a.duree, phase: 'exercices' }; });
+    for (var i = 0; i < n.t - k.faits.t; i++) {
+      var s = sujet(k, i, f, maxJour);
+      if (s) { s.phase = 'temps_limite'; travail.push(s); }
+    }
+    if (!travail.length && !cours.length && !k.faits.c && k.cartes && court(k.cartes)) cours = [{ act: k.cartes, duree: k.cartes.duree, phase: 'cours' }];
+    var file = [], pas = Math.max(1, Math.min(2, Math.floor(travail.length / Math.max(1, cours.length)))), ic = 0;
+    if (cours.length) file.push(cours[ic++]);
+    travail.forEach(function (t, j) {
+      file.push(t);
+      if ((j + 1) % pas === 0 && j < travail.length - 1 && cours[ic]) file.push(cours[ic++]);
+    });
+    return file;
   }
 
   /** R1 [Retour · auto-evaluation] : niveaux 1 (fragile) à 3 (à l'aise) ; chaque besoin coché ajoute 1 ; R9 : chaque « difficile » ajoute 2. */
@@ -164,12 +226,25 @@
     return (3 - ch.conn) + (3 - ch.sf) + (ch.besoins || []).length + BONUS_DIFFICILE * nbDifficiles;
   }
 
-  /** R2 : intervalles de répétition, resserrés proportionnellement si la période est courte. */
-  function intervalles(H) {
-    if (H >= HORIZON_ESPACEMENT) return ESPACEMENT.slice();
-    var o = ESPACEMENT.map(function (x) { return Math.round(x * H / HORIZON_ESPACEMENT); });
-    for (var i = 1; i < o.length; i++) o[i] = Math.max(o[i], o[i - 1] + 1);
-    return o.filter(function (x) { return x < Math.max(H, 1); });
+  /** R2 : jours (depuis le début du chapitre) où les n séances de sa file sont attendues, sur une période de « dispo » jours. */
+  function rendezVous(n, dispo) {
+    var o = [];
+    for (var i = 0; i < n; i++) o.push(i < ESPACEMENT.length ? ESPACEMENT[i] : ESPACEMENT[ESPACEMENT.length - 1] + 8 * (i - ESPACEMENT.length + 1));
+    var der = o[n - 1] || 1, x = dispo / der;
+    if (x < 1) return o.map(function (v) { return Math.floor(v * x); });
+    x = Math.min(3, Math.max(1, x * 0.9));
+    return o.map(function (v, i) { return i < 2 ? v : Math.round(v * x); });
+  }
+
+  /** Met les chapitres de physique et de chimie en alternance (chacun dans l'ordre de priorité). R3 */
+  function alterner(chs, apres) {
+    var t = {}, ordre = [];
+    chs.forEach(function (c) { var x = c.theme || ''; if (!t[x]) { t[x] = []; ordre.push(x); } t[x].push(c); });
+    if (ordre.length < 2) return chs.slice();
+    if (apres != null && ordre[0] === apres) ordre.push(ordre.shift());
+    var r = [];
+    while (r.length < chs.length) ordre.forEach(function (x) { if (t[x].length) r.push(t[x].shift()); });
+    return r;
   }
 
   /* =====================================================================
@@ -178,235 +253,349 @@
            aujourdhui, banques {discipline: banque}, methodes }
      Les séances passées, et celles d'aujourd'hui déjà faites, sont gardées
      telles quelles ; tout le reste est recalculé.
+
+     Méthode : simuler() remplit le calendrier pour un contenu donné par
+     chapitre. On part du minimum (un temps limité par chapitre) et on
+     enrichit tant que TOUT tient (ECHELLE). Aucun chapitre n'est donc
+     abandonné au profit d'un autre (R7).
      ===================================================================== */
   function planifier(E) {
     var auj = E.aujourdhui, suivi = E.suivi || {};
     var fait = function (s) { return suivi[s.id] && suivi[s.id].fait; };
     var gardees = (E.seances || []).filter(function (s) { return s.date < auj || (s.date === auj && fait(s)); });
-    var faits = {}; gardees.forEach(function (s) { if (fait(s)) faits[s.cle] = s; });
-    var nouvelles = [], ordre = 0;
+    var nbFaits = {}, blancheFaite = {}; // par examen
+    gardees.forEach(function (s) {
+      if (!fait(s)) return;
+      var n = nbFaits[s.planning] = nbFaits[s.planning] || {}; n[s.activite] = (n[s.activite] || 0) + 1;
+      if (s.type === 'blanche') blancheFaite[s.planning + '|' + s.date] = 1;
+    });
+    var ordre0 = gardees.reduce(function (m, s) { return Math.max(m, (s.ordre || 0) + 1); }, 0);
 
     /* ----- Les jours, de aujourd'hui à la veille du dernier examen ----- */
-    var jourExamen = {}; E.plannings.forEach(function (p) { jourExamen[p.date] = true; });
+    var occupe = {}, blanches = [];
+    E.plannings.forEach(function (p) {
+      occupe[p.date] = true;                     // R6 : le jour d'un examen, pas de révision
+      if (p.date_blanche && p.date_blanche >= auj && p.date_blanche < p.date) {
+        occupe[p.date_blanche] = true;           // R11 : le jour de l'épreuve blanche, rien d'autre
+        if (!blancheFaite[p.id + '|' + p.date_blanche]) blanches.push(p);
+      }
+    });
     var fin = E.plannings.reduce(function (m, p) { return p.date > m ? p.date : m; }, auj);
-    var jours = {}, listeJours = [];
+    var listeJours = [], base = {};
     for (var d = auj; d < fin; d = addJ(d, 1)) {
-      // R6 : le jour d'un examen, pas de révision.
-      jours[d] = { budget: jourExamen[d] ? 0 : budgetJour(E.dispo, d), used: 0, n: 0, parP: {} };
       listeJours.push(d);
+      base[d] = { budget: occupe[d] ? 0 : budgetJour(E.dispo, d), used: 0, n: 0, exo: false, parP: {} };
     }
     gardees.forEach(function (s) { // séances d'aujourd'hui déjà faites : leur temps est déjà pris
-      var j = jours[s.date]; if (!j) return;
+      var j = base[s.date]; if (!j) return;
       j.used += s.duree + (j.n > 0 ? PAUSE : 0); j.n++;
-      etatP(j, s.planning).chaps[s.chapitre] = 1;
+      if (s.type !== 'cours') j.exo = true;
+      (j.parP[s.planning] = j.parP[s.planning] || {})[s.chapitre] = 1;
     });
-    function etatP(j, pid) { return j.parP[pid] || (j.parP[pid] = { used: 0, chaps: {} }); }
 
     /* ----- Préparation de chaque examen ----- */
     var P = E.plannings.map(function (p) {
-      var veille = addJ(p.date, -1);
+      var veille = addJ(p.date, -1), banque = E.banques[p.discipline];
+      var jv = base[veille], rappels = 0;
+      var travail = listeJours.filter(function (x) { return x < veille && base[x].budget > 0; });
+      var maxJour = travail.reduce(function (m, x) { return Math.max(m, base[x].budget - (x === auj && base[x].n ? base[x].used + PAUSE : 0)); }, 0);
+      var tries = travail.map(function (x) { return base[x].budget; }).sort(function (a, b) { return a - b; });
       var chs = p.chapitres.map(function (ch, i) {
-        var acts = activitesChapitre(p, ch, E.banques[p.discipline], E.methodes);
-        var f = fileChapitre(p, ch, acts);
+        var infos = !ch.libre && banque ? banque.chapitres.filter(function (x) { return x.id === ch.id; })[0] : null;
+        var acts = activitesChapitre(p, ch, banque, E.methodes);
         var dif = (E.difficiles && E.difficiles[p.id + '|' + ch.id]) || [];
-        var c = {
-          ch: ch, acts: acts, rappel: f.rappel, ordre: i, rot: f.rotation, irot: 0,
-          besoinPhase: {}, placesPhase: {}, faitsPhase: {}, nbSeances: 0, dernier: null,
-          prio: priorite(ch, dif.length),
+        var vues = gardees.filter(function (s) { return s.planning === p.id && s.chapitre === ch.id && fait(s); });
+        return {
+          ch: ch, ordre: i, theme: infos ? infos.theme : null, prio: priorite(ch, dif.length),
           recent: dif.some(function (x) { return ecart(x, auj) <= 1; }), // R9 : « difficile » d'hier ou d'aujourd'hui
-          file: f.items.filter(function (it) { return !faits[it.cle]; })
+          k: contenuChapitre(ch, acts, infos, nbFaits[p.id] || {}),
+          derniere: vues.length ? vues[vues.length - 1].date : null, q: 0, f: -1
         };
-        Object.keys(f.phases).forEach(function (ph) { c.besoinPhase[ph] = f.phases[ph].length; c.placesPhase[ph] = 0; c.faitsPhase[ph] = 0; });
-        gardees.forEach(function (s) { if (s.planning === p.id && s.chapitre === ch.id && fait(s) && s.phase in c.faitsPhase) c.faitsPhase[s.phase]++; });
-        return c;
       });
       // R1 : les chapitres les plus prioritaires d'abord (à égalité, l'ordre choisi par l'élève).
       chs.sort(function (a, b) { return b.prio - a.prio || a.ordre - b.ordre; });
-      var H = Math.max(0, ecart(auj, veille)); // jours de travail possibles avant la veille
-      var besoin = 0; chs.forEach(function (c) { c.file.forEach(function (it) { besoin += it.act.duree + PAUSE; }); });
+      var besoin = 0;
+      chs.forEach(function (c) { fileChapitre(c.k, DEMANDE, FORME_NIVEAU, Math.max(maxJour, 15)).forEach(function (it) { besoin += it.duree + PAUSE; }); });
+      // R6 [Consolidation · sommeil] : la veille, rappel léger (temps réservé avant le reste)
+      if (jv && jv.budget) {
+        var reste = Math.min(VEILLE_MAX, jv.budget - jv.used);
+        var avec = chs.filter(function (c) { return c.k.par.rappel && !(veille === auj && (nbFaits[p.id] || {})[c.k.par.rappel.id]); });
+        while (rappels < avec.length) {
+          var cr = avec[rappels].k.par.rappel.duree + (jv.n ? PAUSE : 0);
+          if (cr > reste) break;
+          reste -= cr; jv.used += cr; jv.n++; rappels++;
+        }
+      }
+      var themes = {}; chs.forEach(function (c) { if (c.theme) themes[c.theme] = (themes[c.theme] || 0) + 1; });
+      var nbs = Object.keys(themes).map(function (t) { return themes[t]; });
+      var dern = gardees.filter(function (s) { return s.planning === p.id && fait(s) && s.type !== 'blanche'; }).pop();
+      var cd = dern && chs.filter(function (c) { return c.ch.id === dern.chapitre; })[0];
+      var H = Math.max(0, ecart(auj, veille));
       return {
-        p: p, veille: veille, chs: chs, H: H, besoin: besoin,
-        coupure: addJ(auj, Math.floor(H * FIN_PERIODE)), // R4
-        urgence: besoin / Math.max(1, H), recu: 0,       // R8
-        travail: listeJours.filter(function (x) { return x < veille && jours[x].budget > 0; })
+        p: p, veille: veille, chs: chs, H: H, besoin: besoin, rappels: rappels, maxJour: maxJour,
+        median: tries[Math.floor(tries.length / 2)] || 0,
+        deux: nbs.length > 1, equilibre: Math.min.apply(null, nbs) * 3 >= Math.max.apply(null, nbs), // trop déséquilibré (10 et 1) : l'alternance ne peut pas être totale dernTheme: cd ? cd.theme : null, dernChap: cd ? cd.ch.id : null,
+        urgence: besoin / Math.max(1, H) // R8
       };
     });
 
-    /* ----- Outils de placement ----- */
-    function cout(j, duree) { return duree + (j.n > 0 ? PAUSE : 0); } // R5 : une pause avant chaque nouvelle séance
-    function peutPlacer(pp, c, d, it) {
-      var j = jours[d], q = etatP(j, pp.p.id), k = cout(j, it.act.duree);
-      if (j.used + k > j.budget) return false;                          // R5 : jamais plus que le temps déclaré
-      if (!q.chaps[c.ch.id] && Object.keys(q.chaps).length >= MAX_CHAP_JOUR) return false; // R3
-      if (it.act.type === 'temps_limite' && d < pp.coupure) return false; // R4
+    /* =================================================================
+       Remplissage du calendrier pour le contenu choisi (c.q et c.f).
+       large : le temps en trop sert à consolider (R10) quand rien n'est attendu dans les « large » jours qui
+       viennent ; false = la file d'abord, pour savoir si tout tient.
+       ================================================================= */
+    function simuler(large) {
+      var jours = {}, sorties = [], ordre = ordre0, ruptures = {};
+      listeJours.forEach(function (d) {
+        var b = base[d], parP = {};
+        Object.keys(b.parP).forEach(function (k) { parP[k] = Object.assign({}, b.parP[k]); });
+        jours[d] = { budget: b.budget, used: b.used, n: b.n, exo: b.exo, tl: 0, parP: parP };
+      });
+      var S = P.map(function (pp) {
+        var etale = Math.max(1, Math.floor(pp.H * ETALEMENT_DEBUTS));
+        var cs = alterner(pp.chs, pp.dernTheme).map(function (c, rang) {
+          var file = fileChapitre(c.k, c.q, c.f, pp.maxJour);
+          // R1 : les plus fragiles commencent tout de suite, les autres sont étalés ; R9 : « difficile » → dès demain.
+          var debut = c.recent ? 1 : c.derniere ? (ecart(c.derniere, auj) <= 1 ? 1 : 0) : Math.floor(rang * etale / pp.chs.length);
+          var rdv = rendezVous(file.length, Math.max(1, pp.H - 1 - debut));
+          file.forEach(function (it, i) { it.cible = debut + rdv[i]; });
+          return {
+            c: c, file: file, i: 0, nb: {}, vu: c.derniere, conso: null, irot: 0, commence: !!c.derniere, revoir: c.recent,
+            exosFaits: [], tlFait: c.k.faits.t > 0, refaits: {}
+          };
+        });
+        return { pp: pp, cs: cs, theme: pp.dernTheme, chap: pp.dernChap, recu: 0, serre: pp.serre };
+      });
+
+      function reste(x, theme) { return x.cs.some(function (c) { return c.i < c.file.length && c.c.theme !== theme; }); }
+      /**
+       * R10 [Consolidation · pratique-distribuee] : séance en plus, une fois le chapitre commencé. Surtout des exercices.
+       * sansCours : pas de séance de cours (il y en a déjà eu une juste avant).
+       */
+      function consolidation(c, place, court, exoDabord, sansCours, numJour) {
+        var k = c.c.k, seq = court ? ['carte', 'exo', 'question'] : ['exo', 'carte', 'exo', 'exo', 'question'];
+        function pret(ecartMin) { return function (a) { return c.refaits[a.id] == null || numJour - c.refaits[a.id] >= ecartMin; }; }
+        function plusAncien(l) { return l.reduce(function (m, a) { return !m || (c.refaits[a.id] == null ? -1 : c.refaits[a.id]) < (c.refaits[m.id] == null ? -1 : c.refaits[m.id]) ? a : m; }, null); }
+        for (var t = exoDabord ? -1 : 0; t < seq.length; t++) {
+          var genre = t < 0 ? 'exo' : seq[(c.irot + t) % seq.length], a = null;
+          if (genre !== 'exo') {
+            if (!sansCours) a = genre === 'carte' ? k.cartes : k.rest.length ? k.rest[c.irot % k.rest.length] : null;
+          } else if (!c.tlFait) a = plusAncien(c.exosFaits.filter(pret(ECART_REFAIRE / 2))); // avant le temps limité : refaire un exercice de classe
+          else { // après : d'autres sujets, puis les mêmes deux semaines plus tard au moins ; version courte si la journée est trop courte
+            var l = k.tlTous.filter(pret(ECART_REFAIRE));
+            a = plusAncien(l.filter(function (z) { return z.duree <= place; }));
+            if (!a && l.length) for (var x = EXTRAITS.length - 1; x > 1; x--) {
+              if (EXTRAITS[x][0] + EXTRAITS[x][1] <= place) return { act: plusAncien(l), duree: EXTRAITS[x][0] + EXTRAITS[x][1], extrait: EXTRAITS[x][0], phase: 'consolidation' };
+            }
+          }
+          if (a && a.duree <= place) return { act: a, duree: a.duree, phase: 'consolidation' };
+        }
+        return null;
+      }
+
+      listeJours.forEach(function (d, numJour) {
+        var j = jours[d];
+        if (!j.budget) return;
+        var actifs = S.filter(function (x) { return d < x.pp.veille; });
+        if (!actifs.length) return;
+
+        /** R8 : écart entre la part de temps que l'examen devrait recevoir (urgence) et celle déjà reçue. */
+        function retard(x) {
+          var urg = 0, recu = 0;
+          actifs.forEach(function (y) { urg += y.pp.urgence; recu += y.recu; });
+          return urg ? x.pp.urgence / urg - (recu ? x.recu / recu : 1 / actifs.length) : 0;
+        }
+        /** Les candidates d'un examen pour la prochaine séance du jour. */
+        function candidates(x) {
+          var place = j.budget - j.used - (j.n ? PAUSE : 0);
+          if (place <= 0) return [];
+          var vus = x.vus = j.parP[x.pp.p.id] || (j.parP[x.pp.p.id] = {}), nbVus = Object.keys(vus).length;
+          function possible(c) { return x.serre || vus[c.c.ch.id] || nbVus < MAX_CHAP_JOUR; } // R3 (levé si le temps est compté)
+          function note(c, it) {
+            var s = numJour - it.cible + c.c.prio * 0.5;
+            if (it.duree > x.pp.median) s += 12;                        // long sujet : on profite des rares journées assez longues
+            if (vus[c.c.ch.id]) s -= 6;                                 // R3 : préférer un autre chapitre
+            if (x.chap === c.c.ch.id && x.cs.length > 1) s -= 20;       // jamais deux fois de suite le même, si possible
+            if (c.vu === addJ(d, -1)) s -= 2;                           // laisser respirer un chapitre vu la veille
+            if (it.act.type === 'cours') s -= j.exo ? 0 : it.duree * 0.1;
+            return s;
+          }
+          var l = [], sup = [];
+          x.cs.forEach(function (c) {
+            if (!possible(c)) return;
+            var it = c.file[c.i];
+            if (it && it.duree <= place && !(it.act.type === 'temps_limite' && j.tl >= 2 && !x.serre)) l.push({ x: x, c: c, it: it, s: note(c, it), attente: it.cible - numJour });
+          });
+          function enPlus(filtre, court, lien) { // court : 25 min au plus, pour laisser la place au programme ; lien : séance qui permet d'alterner, elle peut revenir dès le lendemain
+            x.cs.forEach(function (c) {
+              if (!possible(c) || !filtre(c) || !(c.commence || c.c.recent)) return;
+              if (c.vu === d || (c.conso && ecart(c.conso, d) < (lien ? 1 : 3) && !c.revoir)) return;
+              var it = consolidation(c, court ? Math.min(place, 25) : place, court, !x.serre && (!j.exo || x.dernier === 'cours'), !x.serre && j.n > 0 && x.dernier === 'cours', numJour);
+              if (it) sup.push({ x: x, c: c, it: it, sup: true, attente: 0, s: (c.vu ? ecart(c.vu, d) : 5) + c.c.prio * 0.5 - c.irot * 1.5 + (c.revoir ? 30 : 0) });
+            });
+          }
+          /* R3 [Engagement · entrelacement] : physique et chimie alternent à chaque séance, d'un jour à l'autre aussi. */
+          var regle = x.pp.deux && x.theme;
+          function autre(c) { return c.c.theme !== x.theme; }
+          if (regle) {
+            var l2 = l.filter(function (z) { return autre(z.c); });
+            if (!l2.length) {
+              enPlus(autre, !large || (large > 15 && reste(x)), true); // rien de prévu dans l'autre matière : une courte séance de consolidation fait le lien
+              if (sup.length) return sup.map(function (z) { z.sup = false; return z; });
+              if (j.n && !x.serre && (x.pp.equilibre || reste(x, x.theme))) return []; // la suite attend demain plutôt que de rompre l'alternance
+            } else l = l2;
+          }
+          if (large && l.every(function (z) { return z.attente > large; })) { // R10 : rien d'attendu ces jours-ci → consolider
+            sup = []; enPlus(regle ? autre : function () { return true; }, false);
+            if (sup.length) return sup;
+          }
+          if (!x.serre && !j.exo && numJour > 0 && l.length && l.every(function (z) { return z.it.act.type === 'cours'; })) {
+            // une journée sans exercice en vue : on en refait un déjà travaillé
+            sup = []; enPlus(regle ? autre : function () { return true; }, true, true);
+            sup = sup.filter(function (z) { return z.it.act.type !== 'cours'; });
+            if (sup.length) return sup.map(function (z) { z.sup = false; return z; });
+          }
+          return l;
+        }
+
+        for (;;) {
+          var l = [];
+          actifs.forEach(function (x) {
+            var r = 40 * retard(x);
+            candidates(x).forEach(function (z) { z.s += r - (z.sup ? 1000 : 0); l.push(z); });
+          });
+          if (!l.length) break;
+          // Dès le 2e jour, chaque journée contient des exercices : ils passent en premier.
+          if (!j.exo && numJour > 0) { var ex = l.filter(function (z) { return z.it.act.type !== 'cours'; }); if (ex.length) l = ex; }
+          var b = l.reduce(function (m, z) { return !m || z.s > m.s ? z : m; }, null);
+          placer(b);
+        }
+
+        function placer(z) {
+          var x = z.x, c = z.c, it = z.it, a = it.act, pid = x.pp.p.id;
+          var memeTheme = x.pp.deux && x.theme && c.c.theme === x.theme;
+          if (memeTheme) ruptures[pid] = (ruptures[pid] || 0) + 1;
+          if (it.phase === 'consolidation') { c.conso = d; c.irot++; c.revoir = false; } else c.i++;
+          if (a.type !== 'cours') c.refaits[a.id] = numJour;
+          if (a.type === 'temps_limite') { c.tlFait = true; j.tl++; }
+          if (a.type === 'exercices' && c.exosFaits.indexOf(a) < 0) c.exosFaits.push(a);
+          if (a.type !== 'cours') j.exo = true;
+          x.dernier = a.type;
+          c.commence = true; c.vu = d; x.theme = c.c.theme; x.chap = c.c.ch.id; x.recu += it.duree;
+          j.used += it.duree + (j.n ? PAUSE : 0); j.n++;
+          (j.parP[pid] = j.parP[pid] || {})[c.c.ch.id] = 1;
+          var dejaFait = (nbFaits[pid] || {})[a.id] || 0;
+          c.nb[a.id] = (c.nb[a.id] || 0) + 1;
+          var cle = pid + '|' + a.id + '#' + (dejaFait + c.nb[a.id]);
+          var s = { id: cle + '@' + d, cle: cle, planning: pid, chapitre: c.c.ch.id, activite: a.id, date: d, duree: it.duree, type: a.type, phase: it.phase, veille: false, ordre: ordre++ };
+          if (it.extrait) s.extrait = it.extrait;
+          sorties.push(s);
+        }
+      });
+
+      var manque = 0; S.forEach(function (x) { x.cs.forEach(function (c) { manque += c.file.length - c.i; }); });
+      return { seances: sorties, manque: manque, etats: S, ruptures: ruptures, ordre: ordre };
+    }
+
+    /* ----- R7 [Retour · auto-evaluation] : enrichir tant que tout tient ----- */
+    var tous = []; P.forEach(function (pp) { pp.chs.forEach(function (c) { tous.push(c); }); });
+    tous.sort(function (a, b) { return b.prio - a.prio; });
+    function enrichir() {
+      tous.forEach(function (c) { c.q = 0; c.f = -1; });
+      if (simuler(false).manque) return false;
+      ECHELLE.forEach(monter);
       return true;
     }
-    /** Indice, dans la file du chapitre, de l'activité à placer ce jour-là (-1 si aucune). */
-    function prochaine(pp, c, d) {
-      var i;
-      if (d >= pp.coupure) { // R4 : en fin de période, le temps limité passe devant s'il tient dans la journée
-        for (i = 0; i < c.file.length; i++) if (c.file[i].act.type === 'temps_limite' && peutPlacer(pp, c, d, c.file[i])) return i;
+    function monter(e) {
+      var champ = e[0], v = e[1];
+      var prets = tous.filter(function (c) { return c[champ] === v - 1; });
+      function essai(liste) {
+        liste.forEach(function (c) { c[champ] = v; });
+        if (simuler(false).manque === 0) return true;
+        liste.forEach(function (c) { c[champ] = v - 1; });
+        return false;
       }
-      for (i = 0; i < c.file.length; i++) {
-        if (c.file[i].act.type === 'temps_limite') continue;
-        return peutPlacer(pp, c, d, c.file[i]) ? i : -1; // R4 : on garde l'ordre, pas de saut
-      }
-      return -1;
+      if (prets.length && !essai(prets) && prets.length > 1) prets.forEach(function (c) { essai([c]); });
     }
-    /**
-     * R8 : écart entre la part de temps qu'un examen devrait recevoir (selon son urgence)
-     * et celle qu'il a déjà reçue depuis aujourd'hui. Positif = il est en retard sur sa part.
-     */
-    function retardPart(pp, actifs) {
-      var urg = 0, recu = 0;
-      actifs.forEach(function (q) { urg += q.urgence; recu += q.recu; });
-      if (!urg) return 0;
-      return pp.urgence / urg - (recu ? pp.recu / recu : 1 / actifs.length);
-    }
-    function ajouterSeance(pp, c, d, it, veille) {
-      var j = jours[d], q = etatP(j, pp.p.id), k = cout(j, it.act.duree);
-      j.used += k; j.n++; q.used += k; q.chaps[c.ch.id] = 1;
-      nouvelles.push({
-        id: it.cle + '@' + d, cle: it.cle, planning: pp.p.id, chapitre: c.ch.id, activite: it.act.id,
-        date: d, duree: it.act.duree, type: it.act.type, phase: it.phase, veille: !!veille, ordre: ordre++
-      });
-      c.nbSeances++; c.dernier = d;
-    }
+    // D'abord avec toutes les règles ; si un chapitre n'a pas au moins 30 min de temps limité, le temps est compté :
+    // on lève alors la limite de 3 chapitres par jour et l'alternance obligatoire (R3) pour l'examen concerné.
+    P.forEach(function (pp) { pp.serre = false; });
+    var ok = enrichir();
+    var serres = P.filter(function (pp) { return !ok || pp.chs.some(function (c) { return c.f < 2 && c.k.tl.length && !c.k.faits.t; }); });
+    if (serres.length) { serres.forEach(function (pp) { pp.serre = true; }); enrichir(); }
+    var R = null;
+    [4, 8, 15, 999, false].some(function (x) { // le plus espacé possible, tant que tout tient
+      var r = simuler(x);
+      if (!R || r.manque < R.manque) R = r;
+      return !R.manque;
+    });
+    var nouvelles = R.seances, ordre = R.ordre;
 
-    /* ----- R6 [Consolidation · sommeil] : la veille, rappel léger (réservé avant le reste) ----- */
-    P.forEach(function (pp) {
-      var j = jours[pp.veille];
-      if (!j || !j.budget) return;
-      var reste = Math.min(VEILLE_MAX, j.budget - j.used);
-      pp.chs.forEach(function (c) {
-        if (!c.rappel) return;
-        var it = { act: c.rappel, phase: 'rappel', cle: pp.p.id + '|' + c.rappel.id + '#veille' };
-        if (faits[it.cle]) return;
-        var k = cout(j, it.act.duree);
-        if (k > reste) return;
-        ajouterSeance(pp, c, pp.veille, it, true); reste -= k;
+    /* ----- R11 : l'épreuve blanche complète (hors temps déclaré : elle dure le temps de l'épreuve) ----- */
+    blanches.forEach(function (p) {
+      var cle = p.id + '|blanche#' + p.date_blanche;
+      nouvelles.push({ id: cle + '@' + p.date_blanche, cle: cle, planning: p.id, chapitre: '*', activite: 'blanche', date: p.date_blanche,
+        duree: p.duree_blanche || DUREE_BLANCHE, type: 'blanche', phase: 'blanche', veille: false, ordre: ordre++ });
+    });
+
+    /* ----- R6 : les rappels de la veille, en alternance avec la dernière séance ----- */
+    R.etats.forEach(function (x) {
+      var dejaVeille = x.pp.veille === auj ? (nbFaits[x.pp.p.id] || {}) : {};
+      function oublie(c) { return c.derniere || nouvelles.some(function (s) { return s.planning === x.pp.p.id && s.chapitre === c.ch.id; }) ? 0 : 1; }
+      var cs = x.pp.chs.filter(function (c) { return c.k.par.rappel && !dejaVeille[c.k.par.rappel.id]; });
+      alterner(cs.filter(oublie), x.theme).concat(alterner(cs.filter(function (c) { return !oublie(c); }), x.theme)).slice(0, x.pp.rappels).forEach(function (c) {
+        var a = c.k.par.rappel, cle = x.pp.p.id + '|' + a.id + '#veille';
+        nouvelles.push({ id: cle + '@' + x.pp.veille, cle: cle, planning: x.pp.p.id, chapitre: c.ch.id, activite: a.id, date: x.pp.veille,
+          duree: a.duree, type: a.type, phase: 'rappel', veille: true, ordre: ordre++ });
       });
     });
 
-    /* ----- R2 [Consolidation · repetition-espacee] + R3 + R8 : on avance jour après jour -----
-       Ordre chronologique : la file de chaque chapitre est consommée dans l'ordre des dates,
-       donc la progression cours → exercices → temps limité (R4) est respectée. */
-    P.forEach(function (pp) {
-      var off = intervalles(pp.H), n = pp.chs.length;
-      var etale = Math.max(1, Math.floor(pp.H * ETALEMENT_DEBUTS));
-      pp.chs.forEach(function (c, rang) {
-        // R1 : le plus fragile commence aujourd'hui, les autres sont étalés ; R9 : « difficile » → dès demain.
-        c.debut = addJ(auj, c.recent ? 1 : Math.floor(rang * etale / n));
-        c.rdv = off.slice(0, c.prio >= 6 ? 5 : c.prio >= 4 ? 4 : 3); // R1 : plus prioritaire = plus de retours
-        c.k = 0; c.premier = null;
-      });
-    });
-    /** R2 : le chapitre a-t-il un rendez-vous (éventuellement en retard) ce jour-là ? */
-    function rdvDu(c, d) {
-      if (c.k >= c.rdv.length) return false;
-      return d >= (c.premier ? addJ(c.premier, c.rdv[c.k]) : c.debut);
-    }
-    /**
-     * Ce que le chapitre peut recevoir ce jour-là : la suite de sa file ; quand elle est placée,
-     * une séance de consolidation ([Consolidation · pratique-distribuee] : on revient sur ce qui est su,
-     * en se testant), une seule par jour et par chapitre.
-     */
-    function choisir(pp, c, d) {
-      var i = prochaine(pp, c, d);
-      if (i >= 0) return { i: i };
-      var resteCours = c.file.some(function (it) { return it.act.type !== 'temps_limite'; });
-      if (resteCours || !c.rot.length || etatP(jours[d], pp.p.id).chaps[c.ch.id]) return null;
-      var a = c.rot[c.irot % c.rot.length];
-      var it = { act: a, phase: 'consolidation', cle: pp.p.id + '|' + a.id + '#c' + (c.irot + 1) };
-      return peutPlacer(pp, c, d, it) ? { sup: it } : null;
-    }
-    function placer(pp, c, d, x) {
-      var it;
-      if (x.sup) { it = x.sup; c.irot++; } else { it = c.file.splice(x.i, 1)[0]; c.placesPhase[it.phase]++; }
-      if (!c.premier) c.premier = d;
-      if (rdvDu(c, d)) c.k++;
-      ajouterSeance(pp, c, d, it, false);
-      pp.recu += it.act.duree;
-    }
-
-    listeJours.forEach(function (d) {
-      var j = jours[d];
-      if (!j.budget) return;
-      var actifs = P.filter(function (pp) { return d < pp.veille; });
-      // R8 : l'examen le plus en retard sur sa part de temps passe en premier.
-      function parRetard() { return actifs.slice().sort(function (a, b) { return retardPart(b, actifs) - retardPart(a, actifs); }); }
-      // 0. R4 : en fin de période, un sujet en temps limité passe en premier (il lui faut un long créneau d'un seul tenant).
-      parRetard().forEach(function (pp) {
-        if (d < pp.coupure) return;
-        pp.chs.some(function (c) {
-          if (!c.file.some(function (it) { return it.act.type === 'temps_limite'; })) return false;
-          var x = choisir(pp, c, d);
-          if (!x || x.sup || c.file[x.i].act.type !== 'temps_limite') return false;
-          placer(pp, c, d, x); return true; // un seul par jour et par examen
-        });
-      });
-      // 1. Rendez-vous espacés du jour (R2), chapitres prioritaires d'abord (R1).
-      parRetard().forEach(function (pp) {
-        pp.chs.forEach(function (c) {
-          if (!rdvDu(c, d) || etatP(j, pp.p.id).chaps[c.ch.id]) return;
-          var x = choisir(pp, c, d);
-          if (x) placer(pp, c, d, x);
-        });
-      });
-      // 2. Le temps qui reste, séance par séance : on prend à chaque fois la meilleure candidate.
-      for (;;) {
-        var best = null;
-        actifs.forEach(function (pp) {
-          var q = etatP(j, pp.p.id), nbChap = Object.keys(q.chaps).length;
-          var bonusPart = Math.round(200 * retardPart(pp, actifs));  // R8 : partage équitable selon l'urgence
-          pp.chs.forEach(function (c) {
-            var x = choisir(pp, c, d);
-            if (!x) return;
-            var s = c.prio * 10 + Math.min(c.file.length, 10) + bonusPart;
-            // R10 : la consolidation passe toujours après le programme de tous les chapitres (de tous les examens),
-            // et tourne entre les chapitres (les plus fragiles un peu plus souvent).
-            if (x.sup) s = -1000 + c.prio * 3 - 10 * c.irot + bonusPart;
-            if (q.chaps[c.ch.id]) s -= 15;                   // R3 : préférer un autre chapitre…
-            else if (nbChap < MIN_CHAP_JOUR) s += 8;         // R3 : …pour avoir au moins 2 chapitres dans la journée
-            else if (!c.premier && d < c.debut) s -= 25;     // R1 : sinon, un chapitre attend son tour pour commencer
-            if (c.dernier === addJ(d, -1)) s -= 5;           // pratique distribuée : laisser respirer un chapitre vu la veille
-            if (!best || s > best.s) best = { pp: pp, c: c, x: x, s: s };
-          });
-        });
-        if (!best) break;
-        placer(best.pp, best.c, d, best.x);
-      }
-    });
-
-    /* ----- R7 [Retour · auto-evaluation] : ce qui n'a pas pu être placé ----- */
-    var analyse = { plannings: {}, alerte: null };
-    var dispoTotal = 0;
-    listeJours.forEach(function (d) { dispoTotal += jours[d].budget; });
-    var besoinTotal = 0;
+    /* ----- Analyse : ce qui a été réduit, et pourquoi ----- */
+    var analyse = { plannings: {}, alerte: null }, dispoTotal = 0, besoinTotal = 0, unArbitrage = false;
+    listeJours.forEach(function (d) { dispoTotal += base[d].budget; });
     P.forEach(function (pp) {
       besoinTotal += pp.besoin;
-      var nonCouverts = [];
-      pp.chs.forEach(function (c) {
-        var manque = Object.keys(c.besoinPhase).filter(function (ph) {
-          return c.besoinPhase[ph] > 0 && !c.placesPhase[ph] && !c.faitsPhase[ph];
-        });
-        // pour le temps limité, on indique la plus petite durée d'un seul tenant qu'il faudrait
-        var minTL = c.file.filter(function (it) { return it.act.type === 'temps_limite'; })
-          .reduce(function (m, it) { return Math.min(m, it.act.duree); }, Infinity);
-        if (manque.length) nonCouverts.push({ chapitre: c.ch.id, titre: c.ch.titre, phases: manque, minTL: isFinite(minTL) ? minTL : null });
+      var nonCouverts = [], arbitrages = [];
+      pp.chs.slice().sort(function (a, b) { return a.ordre - b.ordre; }).forEach(function (c) {
+        var ss = nouvelles.filter(function (s) { return s.planning === pp.p.id && s.chapitre === c.ch.id; });
+        if (!ss.length && !c.derniere) { nonCouverts.push({ chapitre: c.ch.id, titre: c.ch.titre }); return; }
+        var rappelSeul = !c.derniere && ss.every(function (s) { return s.veille; });
+        if (rappelSeul) { arbitrages.push({ chapitre: c.ch.id, rappelSeul: true }); return; }
+        ss = ss.filter(function (s) { return !s.veille; });
+        function nb(type) { // séances différentes : refaire le même exercice ne compte pas deux fois
+          var vus = {};
+          return ss.filter(function (s) {
+            if (s.type !== type || (s.phase === 'consolidation' && (vus[s.activite] || type === 'cours'))) return false;
+            vus[s.activite] = 1; return true;
+          }).length;
+        }
+        var v = c.k.voulu, x = { chapitre: c.ch.id }, dit = false;
+        var e = nb('exercices') + c.k.faits.e, t = nb('temps_limite') + c.k.faits.t, co = nb('cours') + c.k.faits.c;
+        var eMax = Math.min(v.e, c.k.exos.length + c.k.faits.e);
+        if (e < eMax) { x.ex = [e, eMax]; dit = true; }
+        if (t < Math.min(v.t, c.k.tl.length + c.k.faits.t)) { x.tl = [t, v.t]; dit = true; }
+        if (co < v.c) { x.cours = [co, v.c]; dit = true; }
+        var ext = ss.filter(function (s) { return s.extrait && s.phase !== 'consolidation'; })[0];
+        if (ext) {
+          x.extrait = ext.extrait; dit = true;
+          var min = c.k.tl.reduce(function (m, a) { return Math.min(m, a.duree); }, Infinity);
+          if (pp.maxJour < min) x.jourMin = min; // le blocage vient de la longueur des journées, pas du temps total
+        }
+        if (dit) arbitrages.push(x);
       });
-      var restant = 0; pp.chs.forEach(function (c) { c.file.forEach(function (it) { restant += it.act.duree; }); });
+      if (arbitrages.length || nonCouverts.length) unArbitrage = true;
+      var compte = {}; pp.chs.forEach(function (c) { if (c.theme) compte[c.theme] = (compte[c.theme] || 0) + 1; });
       analyse.plannings[pp.p.id] = {
-        nonCouverts: nonCouverts, restant: restant, besoin: pp.besoin, veille: pp.veille,
-        raisons: raisons(pp, gardees.concat(nouvelles), nonCouverts)
+        nonCouverts: nonCouverts, arbitrages: arbitrages, besoin: pp.besoin, veille: pp.veille,
+        ruptures: R.ruptures[pp.p.id] || 0, themes: compte,
+        raisons: raisons(pp, gardees.concat(nouvelles))
       };
     });
     // R8 : alerte si, tous examens confondus, le travail dépasse le temps disponible.
-    if (P.length > 1 && besoinTotal > dispoTotal) analyse.alerte = { besoin: besoinTotal, dispo: dispoTotal };
+    if (P.length > 1 && unArbitrage && besoinTotal > dispoTotal) analyse.alerte = { besoin: besoinTotal, dispo: dispoTotal };
 
     var seances = gardees.concat(nouvelles).sort(function (a, b) {
-      return a.date < b.date ? -1 : a.date > b.date ? 1 :
-        (RANG_TYPE[a.type] - RANG_TYPE[b.type]) || ((a.ordre || 0) - (b.ordre || 0));
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : (a.ordre || 0) - (b.ordre || 0);
     });
     return { seances: seances, analyse: analyse };
   }
@@ -416,8 +605,8 @@
    * Liste des raisons, chacune avec le principe qui la justifie (textes : piliers.json > raisons).
    * Seules les raisons vraiment visibles dans le planning de l'élève sont gardées.
    */
-  function raisons(pp, toutes, nonCouverts) {
-    var s = toutes.filter(function (x) { return x.planning === pp.p.id; });
+  function raisons(pp, toutes) {
+    var s = toutes.filter(function (x) { return x.planning === pp.p.id && x.chapitre !== '*'; });
     var titre = {}; pp.chs.forEach(function (c) { titre[c.ch.id] = c.ch.titre; });
     var r = [];
     if (pp.chs.length > 1) {
@@ -437,19 +626,21 @@
     var compte = {}, nbJours = 0;
     Object.keys(chapParJour).forEach(function (d) { var n = Object.keys(chapParJour[d]).length; compte[n] = (compte[n] || 0) + 1; nbJours++; });
     var multi = (compte[2] || 0) + (compte[3] || 0);
+    if (pp.deux) r.push({ cle: 'alternance', principe: 'entrelacement', v: {} });
+    if (pp.p.date_blanche) r.push({ cle: 'epreuve_blanche', principe: 'difficulte-desirable', v: {} });
     if (multi * 2 >= nbJours && multi > 0) r.push({ cle: 'entrelacement', principe: 'entrelacement', v: { n: (compte[3] || 0) > (compte[2] || 0) ? 3 : 2 } });
-    var tl = s.filter(function (x) { return x.type === 'temps_limite'; })[0];
-    if (tl) r.push({ cle: 'progression', principe: 'difficulte-desirable', v: { chapitre: titre[tl.chapitre] } });
+    var tl = s.filter(function (x) { return x.type === 'temps_limite' && x.phase === 'temps_limite'; })[0];
+    if (tl && s.some(function (x) { return x.chapitre === tl.chapitre && x.type === 'exercices'; })) r.push({ cle: 'progression', principe: 'difficulte-desirable', v: { chapitre: titre[tl.chapitre] } });
     if (s.some(function (x) { return x.type === 'cours'; })) r.push({ cle: 'rappel_actif', principe: 'rappel-actif', v: {} });
     if (s.some(function (x) { return x.type !== 'cours'; })) r.push({ cle: 'erreur', principe: 'erreur', v: {} });
     r.push({ cle: 'seances', principe: 'concentration-pauses', v: {} });
     if (s.some(function (x) { return x.veille; })) r.push({ cle: 'veille', principe: 'sommeil', v: {} });
-    if (nonCouverts.length) r.push({ cle: 'manque_temps', principe: 'auto-evaluation', v: {} });
+
     return r;
   }
 
   window.PE_PLAN = {
-    planifier: planifier, activitesChapitre: activitesChapitre, fileChapitre: fileChapitre, priorite: priorite,
+    planifier: planifier, activitesChapitre: activitesChapitre, priorite: priorite, VERSION: VERSION,
     addJ: addJ, ecart: ecart, dateLocale: dateLocale, budgetJour: budgetJour, jourSemaine: jourSemaine, remplir: remplir,
     PAUSE: PAUSE
   };

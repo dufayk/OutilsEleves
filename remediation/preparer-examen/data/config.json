@@ -10,21 +10,11 @@
   "_aide_examens": "Liste proposée à l'élève, sans date : c'est l'élève qui saisit la date de son examen. Pour ajouter un examen, copie une ligne { \"id\": ..., \"nom\": ... } avec un id nouveau (minuscules, sans espace ni accent). Ne change pas l'id d'un examen déjà utilisé par des élèves : seul le nom peut changer.",
 
   "disciplines": [
-    { "id": "pc", "nom": "Physique-chimie", "mode": "complet", "banque": "data/activites-pc.json" },
-    { "id": "svt", "nom": "Sciences de la vie et de la Terre", "mode": "planning" },
-    { "id": "maths", "nom": "Mathématiques", "mode": "planning" },
-    { "id": "ses", "nom": "Sciences économiques et sociales", "mode": "planning" },
-    { "id": "hggsp", "nom": "Histoire-géographie, géopolitique et sciences politiques", "mode": "planning" },
-    { "id": "hlp", "nom": "Humanités, littérature et philosophie", "mode": "planning" },
-    { "id": "llcer", "nom": "Langues, littératures et cultures étrangères et régionales", "mode": "planning" },
-    { "id": "llca", "nom": "Littératures, langues et cultures de l'Antiquité", "mode": "planning" },
-    { "id": "nsi", "nom": "Numérique et sciences informatiques", "mode": "planning" },
-    { "id": "si", "nom": "Sciences de l'ingénieur", "mode": "planning" },
-    { "id": "arts", "nom": "Arts", "mode": "planning" },
-    { "id": "eppcs", "nom": "Éducation physique, pratiques et culture sportives", "mode": "planning" },
-    { "id": "autre", "nom": "Autre discipline", "mode": "planning", "nom_libre": true }
+    { "id": "maths", "nom": "Mathématiques", "mode": "planning", "duree_epreuve": 240 },
+    { "id": "pc", "nom": "Physique-chimie", "mode": "complet", "banque": "data/activites-pc.json", "duree_epreuve": 210 },
+    { "id": "svt", "nom": "SVT", "mode": "planning", "duree_epreuve": 210 }
   ],
-  "_aide_disciplines": "mode « complet » : activités fournies par la banque indiquée (seule la physique-chimie en a une). mode « planning » : l'outil répartit des séances typées (cours / exercices / temps limité) avec des consignes de méthode, et l'élève indique ses propres ressources. nom_libre : l'élève écrit le nom de la discipline. Pour retirer une discipline, supprime sa ligne (attention à la virgule de la ligne précédente).",
+  "_aide_disciplines": "mode « complet » : activités fournies par la banque indiquée (seule la physique-chimie en a une). mode « planning » : l'outil répartit des séances typées (cours / exercices / temps limité) avec des consignes de méthode, et l'élève indique ses propres ressources. duree_epreuve : durée en minutes de l'épreuve, donc de l'épreuve blanche complète (210 = 3 h 30). Pour retirer une discipline, supprime sa ligne (attention à la virgule de la ligne précédente).",
 
   "onenote": {
     "lien": "https://stanislas365-my.sharepoint.com/:o:/r/personal/kdufay_stanislas-cannes_com/_layouts/15/Doc.aspx?sourcedoc=%7B4D30C739-03EA-48B3-B553-330BE3A8BA58%7D&file=Sp%C3%A9%20PC%2026_27&action=edit&mobileredirect=true&wdorigin=Sharepoint&RootFolder=%2Fpersonal%2Fkdufay_stanislas-cannes_com%2FDocuments%2FBlocs-notes%20OneNote%20pour%20la%20classe%2FSp%C3%A9%20PC%2026_27",

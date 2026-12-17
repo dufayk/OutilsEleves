@@ -27,9 +27,9 @@
   var TYPES = {
     cours: { nom: 'Cours', ico: '📘' },
     exercices: { nom: 'Exercices', ico: '✏️' },
-    temps_limite: { nom: 'Temps limité', ico: '⏱️' }
+    temps_limite: { nom: 'Temps limité', ico: '⏱️' },
+    blanche: { nom: 'Épreuve blanche', ico: '📝' }
   };
-  var PHASES = { cours: 'le cours', exercices: 'les exercices', temps_limite: 'le temps limité' };
   var EVALS = [
     { id: 'reussi', nom: 'Réussi', ico: '✓' },
     { id: 'partiel', nom: 'Partiel', ico: '≈' },
@@ -37,6 +37,8 @@
   ];
   var JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   var ORDRE_SEMAINE = [1, 2, 3, 4, 5, 6, 0];
+  var SEMAINE_DEFAUT = [120, 60, 60, 90, 60, 60, 120]; // dimanche → samedi, en minutes
+  var CLE_BROUILLON = 'pe_brouillon_v1'; // formulaire en cours : gardé si l'élève quitte la page (les 4 piliers, par exemple)
   var VUES = [
     { id: 'aujourdhui', nom: 'Aujourd\'hui' },
     { id: 'calendrier', nom: 'Calendrier' },
@@ -55,18 +57,37 @@
   function etatVide() {
     return {
       version: 1, plannings: [],
-      dispo: { semaine: [60, 45, 45, 60, 45, 45, 90], jours: {} }, // dimanche → samedi, en minutes
+      dispo: { semaine: SEMAINE_DEFAUT.slice(), jours: {} },
       seances: [], suivi: {}, difficiles: {}, analyse: null, calcule: null
     };
   }
   function lireEtat() {
     try {
       var e = JSON.parse(localStorage.getItem(CLE));
-      if (e && e.version === 1 && Array.isArray(e.plannings)) return e;
+      if (e && e.version === 1 && Array.isArray(e.plannings)) {
+        // aucun examen enregistré et anciens temps par défaut jamais modifiés : on passe aux nouveaux
+        if (!e.plannings.length && String(e.dispo.semaine) === '60,45,45,60,45,45,90') e.dispo.semaine = SEMAINE_DEFAUT.slice();
+        return e;
+      }
     } catch (err) { /* fichier abîmé : on repart de zéro */ }
     return etatVide();
   }
   function sauver() { localStorage.setItem(CLE, JSON.stringify(E.etat)); }
+
+  /** Le formulaire en cours est enregistré à chaque réponse. ouvert = l'élève était sur le formulaire. */
+  function garderBrouillon() {
+    if (!E.brouillon) { localStorage.removeItem(CLE_BROUILLON); return; }
+    localStorage.setItem(CLE_BROUILLON, JSON.stringify({ brouillon: E.brouillon, ouvert: E.vue === 'assistant' }));
+  }
+  /** Rend true si l'élève avait quitté la page au milieu du formulaire. */
+  function reprendreBrouillon() {
+    var x = null;
+    try { x = JSON.parse(localStorage.getItem(CLE_BROUILLON)); } catch (err) { /* abîmé : on l'ignore */ }
+    if (!x || !x.brouillon || !Array.isArray(x.brouillon.chapitres)) return false;
+    if (x.brouillon.id && !planning(x.brouillon.id)) return false; // examen supprimé entre-temps
+    E.brouillon = x.brouillon;
+    return !!x.ouvert;
+  }
 
   /* ---------------- Outils ---------------- */
   function getJSON(url) {
@@ -87,7 +108,8 @@
   }
   function discipline(id) { return E.config.disciplines.filter(function (d) { return d.id === id; })[0]; }
   function planning(pid) { return E.etat.plannings.filter(function (p) { return p.id === pid; })[0]; }
-  function chapitre(p, cid) { return p.chapitres.filter(function (c) { return c.id === cid; })[0]; }
+  var TOUS_CHAPITRES = { id: '*', titre: 'Tous les chapitres de l\'examen', libre: true }; // épreuve blanche
+  function chapitre(p, cid) { return cid === '*' ? TOUS_CHAPITRES : p.chapitres.filter(function (c) { return c.id === cid; })[0]; }
   function code(ch) { return ch.libre ? '' : ch.id.replace(/^([CP])0?(\d+)/, '$1$2').replace('C6', 'C6-C7'); }
   function nomChap(ch) { return (code(ch) ? code(ch) + ' · ' : '') + ch.titre; }
   function nomPlanning(p) { return p.examen_nom + ' – ' + p.discipline_nom; }
@@ -106,9 +128,27 @@
       p.chapitres.forEach(function (ch) {
         PL.activitesChapitre(p, ch, E.banques[p.discipline], E.methodes).forEach(function (a) { m[a.id] = a; });
       });
+      m.blanche = {
+        id: 'blanche', cle: 'blanche', type: 'blanche', mode: 'blanche', titre: 'Épreuve blanche complète',
+        consigne: 'Fais le sujet complet fourni par ton professeur, seul et à la maison, dans les conditions de l\'épreuve : ' + fmtMin(p.duree_blanche || 210) +
+          ' d\'affilée, sur copie, sans cours, téléphone dans une autre pièce. Tu n\'as pas encore le sujet ? Demande-le avant ce jour. Corrige-toi ensuite avec le corrigé et note les chapitres à retravailler.',
+        autoevaluation: 'Réussi : la plupart des points. Partiel : environ la moitié des points. Difficile : moins de la moitié des points.',
+        principes: ['une-seule-tache', 'difficulte-desirable', 'erreur']
+      };
       E.cat[p.id] = m;
     }
-    return E.cat[p.id][s.activite] || null;
+    var a = E.cat[p.id][s.activite] || null;
+    return a && s.extrait ? enVersionCourte(a, s) : a;
+  }
+  /** Sujet de bac raccourci quand le temps est compté : mêmes conditions, premières questions seulement. */
+  function enVersionCourte(a, s) {
+    var pc = a.mode === 'complet';
+    return Object.assign({}, a, {
+      titre: a.titre + ' (version courte)', duree_chrono: s.extrait,
+      consigne: (s.phase === 'consolidation' ? 'Ta journée est trop courte pour le sujet entier : tu n\'en fais que le début. ' : 'Ton temps est compté : tu ne fais que le début du sujet. ') + (pc ? 'Ouvre le sujet sur Labolycée (bouton « Sujet »).' : 'Prends un sujet type examen sur ce chapitre (annale, devoir, sujet de ton manuel).') +
+        ' Lance un chrono de ' + s.extrait + ' minutes et traite les questions dans l\'ordre, sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo et corrige-toi pendant ' + (s.duree - s.extrait) +
+        ' minutes, seulement sur les questions traitées. Si tu as du temps un autre jour, termine le sujet.'
+    });
   }
   function principesDe(a) { return (a && a.principes) || []; }
   function piliersDe(a) {
@@ -159,6 +199,7 @@
       (E.message ? '<div class="card fb ' + (E.message.type === 'ko' ? 'ko' : 'ok') + '">' + esc(E.message.texte) + '</div>' : '') + '</div>';
     h += ({ aujourdhui: vueAujourdhui, calendrier: vueCalendrier, pourquoi: vuePourquoi, reglages: vueReglages, assistant: vueAssistant }[v] || vueAujourdhui)();
     E.app.innerHTML = h;
+    garderBrouillon();
     if (garde && document.getElementById(garde)) document.getElementById(garde).focus();
     majChrono();
   }
@@ -192,7 +233,7 @@
       h += '<p class="ress">📂 <b>Tes ressources :</b> ' + esc(a.ressources_eleve || E.methodes.ressources_vides) + '</p>';
     } else if (r.type === 'labolycee') {
       h += '<p class="ress"><a class="btn" href="' + esc(r.url) + '" target="_blank" rel="noopener">Sujet sur Labolycée ↗</a></p>' +
-        '<p class="muted petit">' + esc(r.source) + ' · ' + esc(String(r.bareme).replace('.', ',')) + ' points · chrono ' + fmtMin(a.duree_chrono) + ' + 15 min d\'autocorrection</p>';
+        '<p class="muted petit">' + esc(r.source) + ' · ' + esc(String(r.bareme).replace('.', ',')) + ' points · chrono ' + fmtMin(a.duree_chrono) + ' + ' + fmtMin(s.duree - a.duree_chrono) + ' d\'autocorrection</p>';
     } else if (r.type === 'flashcards') {
       h += htmlDeck(s, a, p, n);
     } else if (r.document) {
@@ -337,7 +378,7 @@
       return h;
     }
     var total = du.reduce(function (t, s) { return t + s.duree; }, 0) + PL.PAUSE * (du.length - 1);
-    h += '<p class="muted">' + du.length + ' séance' + (du.length > 1 ? 's' : '') + ' · ' + fmtMin(total) + ' pauses comprises (tu as prévu ' + fmtMin(budget) + ')</p>';
+    h += '<p class="muted">' + du.length + ' séance' + (du.length > 1 ? 's' : '') + ' · ' + fmtMin(total) + ' pauses comprises' + (du.some(function (s) { return s.type === 'blanche'; }) ? '' : ' (tu as prévu ' + fmtMin(budget) + ')') + '</p>';
     h += du.map(function (s, i) {
       return (i ? '<div class="pause-sep"><span aria-hidden="true">☕</span> Pause ' + PL.PAUSE + ' min : lève-toi, bouge, sans écran</div>' : '') + htmlSeance(s, true);
     }).join('');
@@ -354,8 +395,10 @@
     E.etat.plannings.forEach(function (p) {
       var a = an.plannings[p.id];
       if (a && a.nonCouverts.length) {
-        h += '<div class="card fb ko"><b class="t">' + esc(nomPlanning(p)) + ' : tout n\'est pas couvert.</b>' + esc(E.piliers.raisons.manque_temps) +
-          ' <a href="#pourquoi">Voir ce qui manque</a></div>';
+        h += '<div class="card fb ko"><b class="t">' + esc(nomPlanning(p)) + ' : il n\'y a pas assez de temps pour tous tes chapitres.</b>' +
+          'Ajoute du temps dans « Mes examens ». <a href="#pourquoi">Voir les chapitres concernés</a></div>';
+      } else if (a && a.arbitrages && a.arbitrages.length) {
+        h += '<div class="card note">⏳ <b>' + esc(nomPlanning(p)) + '</b> : tous tes chapitres sont travaillés, mais ton temps est compté. L\'outil a fait des choix. <a href="#pourquoi">Voir lesquels</a></div>';
       }
     });
     return h;
@@ -437,7 +480,7 @@
       ss.map(function (s) {
         var a = activite(s), ch = chapitre(planning(s.planning), s.chapitre); if (!a || !ch) return '';
         return '<span class="m-s t-' + a.type + (suivi(s).fait ? ' fait' : '') + '"><span class="m-ico">' + (suivi(s).fait ? '✓' : TYPES[a.type].ico) + '</span> ' +
-          esc(code(ch) || ch.titre) + (E.impression ? ' – ' + esc(a.titre) : '') + '</span>';
+          esc(code(ch) || (a.type === 'blanche' ? 'Épreuve blanche' : ch.titre)) + (E.impression ? ' – ' + esc(a.titre) : '') + '</span>';
       }).join('') + (repos ? '<span class="m-repos">repos</span>' : '') + '</button>';
   }
 
@@ -447,7 +490,7 @@
     var exams = E.etat.plannings.filter(function (p) { return p.date === d; });
     var titre = fmtDate(d);
     var h = '<section class="j-detail" aria-live="polite"><div class="j-tete"><h2 id="jour-vu">' + esc(titre.charAt(0).toUpperCase() + titre.slice(1)) + (d === E.auj ? ' <span class="muted">· aujourd\'hui</span>' : '') + '</h2>' +
-      (d >= E.auj && !exams.length ? '<button type="button" class="lien j-edit" data-act="edit-jour" data-jour="' + d + '">' + fmtMin(budget) + ' dispo · modifier</button>' : '') + '</div>';
+      (d >= E.auj && !exams.length && !ss.some(function (s) { return s.type === 'blanche'; }) ? '<button type="button" class="lien j-edit" data-act="edit-jour" data-jour="' + d + '">' + fmtMin(budget) + ' dispo · modifier</button>' : '') + '</div>';
     if (E.editJour === d) {
       h += '<form class="j-form card" data-form="jour" data-jour="' + d + '"><label for="min-' + d + '">Minutes disponibles le ' + esc(titre) + ' (0 = jour sans révision)</label>' +
         '<input id="min-' + d + '" type="number" min="0" max="600" step="5" value="' + budget + '"> <button class="btn" type="submit">Enregistrer</button> ' +
@@ -495,12 +538,11 @@
       var a = an.plannings[p.id]; if (!a) return;
       h += '<section class="card pq"><h2>' + esc(nomPlanning(p)) + '</h2>';
       if (a.nonCouverts.length) {
-        h += '<div class="fb ko"><b class="t">Ce que ton temps ne permet pas de couvrir</b><ul>' + a.nonCouverts.map(function (x) {
-          return '<li>' + esc(nomChap(chapitre(p, x.chapitre) || { titre: x.titre, libre: true })) + ' : ' + esc(x.phases.map(function (ph) {
-            return PHASES[ph] + (ph === 'temps_limite' && x.minTL ? ' (il te faut un jour avec au moins ' + fmtMin(x.minTL) + ' d\'affilée)' : '');
-          }).join(', ')) + '</li>';
-        }).join('') + '</ul><p class="petit">Pour les couvrir : ajoute du temps (calendrier ou « Mes examens »), ou retire un chapitre que tu sais déjà bien.</p></div>';
+        h += '<div class="fb ko"><b class="t">Les chapitres qui ne rentrent pas, même en version courte</b><ul>' + a.nonCouverts.map(function (x) {
+          return '<li>' + esc(nomChap(chapitre(p, x.chapitre) || { titre: x.titre, libre: true })) + '</li>';
+        }).join('') + '</ul><p class="petit">Pour les travailler : ajoute du temps (calendrier ou « Mes examens »).</p></div>';
       }
+      h += htmlArbitrages(p, a);
       E.piliers.piliers.forEach(function (pil) {
         var rs = a.raisons.filter(function (r) { return E.piliers.parPrincipe[r.principe] && E.piliers.parPrincipe[r.principe].pilier.id === pil.id; });
         if (!rs.length) return;
@@ -510,6 +552,35 @@
       h += bilan(p) + '</section>';
     });
     return h + '<p><a class="btn ghost" href="comment-ca-marche.html?retour=index.html%23pourquoi">Comprendre les 4 piliers</a></p>';
+  }
+
+  /** R7 : les choix faits par l'outil quand le temps ne suffit pas, chapitre par chapitre (regroupés s'ils sont identiques). */
+  function htmlArbitrages(p, a) {
+    var h = '';
+    if (a.arbitrages && a.arbitrages.length) {
+      var groupes = {}, ordre = [];
+      a.arbitrages.forEach(function (x) {
+        var t = [];
+        if (x.rappelSeul) t.push('seulement un rappel de 10 minutes la veille');
+        if (x.extrait) t.push('un sujet de bac en version courte (' + x.extrait + ' min de chrono, les premières questions)' +
+          (x.jourMin ? ' : pour un sujet entier, il te faut un jour avec au moins ' + fmtMin(x.jourMin) : ''));
+        if (x.tl) t.push(x.tl[0] ? x.tl[0] + ' sujet' + (x.tl[0] > 1 ? 's' : '') + ' de bac au lieu de ' + x.tl[1] : 'pas de sujet de bac');
+        if (x.ex) t.push(x.ex[0] ? x.ex[0] + ' exercice' + (x.ex[0] > 1 ? 's' : '') + ' de classe au lieu de ' + x.ex[1] : 'pas d\'exercice de classe : tu passes directement au sujet de bac');
+        if (x.cours) t.push(x.cours[0] ? x.cours[0] + ' séance' + (x.cours[0] > 1 ? 's' : '') + ' de cours au lieu de ' + x.cours[1] : 'pas de séance de cours : revois ton cours en corrigeant le sujet');
+        var k = t.join(' ; ');
+        if (!groupes[k]) { groupes[k] = []; ordre.push(k); }
+        var ch = chapitre(p, x.chapitre) || { titre: x.chapitre, libre: true };
+        groupes[k].push(code(ch) || ch.titre);
+      });
+      h += '<div class="card note"><b>Les choix que l\'outil a dû faire</b><p>' + esc(E.piliers.raisons.manque_temps) + '</p><ul>' + ordre.map(function (k) {
+        return '<li><b>' + groupes[k].map(esc).join(', ') + '</b> : ' + esc(k) + '.</li>';
+      }).join('') + '</ul><p class="petit">Pour en faire plus : ajoute du temps (calendrier ou « Mes examens »).</p></div>';
+    }
+    if (a.ruptures && a.themes) {
+      h += '<div class="card note"><b>Alternance physique / chimie</b><p>Tu as choisi ' + (a.themes.Physique || 0) + ' chapitre(s) de physique et ' + (a.themes.Chimie || 0) + ' de chimie. ' +
+        'L\'alternance n\'a pas pu être respectée ' + a.ruptures + ' fois : l\'outil a préféré travailler tous tes chapitres plutôt que de répéter toujours les mêmes.</p></div>';
+    }
+    return h;
   }
 
   /** Bilan visuel : part du temps de révision consacrée à chaque pilier. */
@@ -547,12 +618,13 @@
     var h = '<h1>Mes examens</h1>';
     h += E.etat.plannings.map(function (p) {
       return '<div class="card exam"><div><b>' + esc(nomPlanning(p)) + '</b><br><span class="muted">' + esc(fmtDate(p.date)) + ' · ' +
-        p.chapitres.length + ' chapitre' + (p.chapitres.length > 1 ? 's' : '') + '</span></div><div class="actions">' +
+        p.chapitres.length + ' chapitre' + (p.chapitres.length > 1 ? 's' : '') + '<br>' +
+        (p.date_blanche ? 'Épreuve blanche : ' + esc(fmtDate(p.date_blanche)) : 'Épreuve blanche : pas encore de date (clique sur « Modifier »)') + '</span></div><div class="actions">' +
         '<button type="button" class="btn ghost" data-act="modifier" data-pid="' + esc(p.id) + '">Modifier</button>' +
         '<button type="button" class="btn ghost" data-act="supprimer" data-pid="' + esc(p.id) + '">Supprimer</button></div></div>';
     }).join('');
     h += '<p><button type="button" class="btn" data-act="nouveau">+ Ajouter un examen</button></p>';
-    h += '<form class="card" data-form="semaine"><h2>Mon temps disponible</h2>' + champsSemaine() +
+    h += '<form class="card" data-form="semaine"><h2>Mon temps disponible</h2>' + champsSemaine(E.etat.dispo.semaine) +
       '<p class="muted petit">Valable pour tous tes examens. Pour un jour précis (sortie, jour sans révision…), modifie-le dans le calendrier.</p>' +
       '<button class="btn" type="submit">Enregistrer et recalculer</button></form>';
     h += '<section class="card"><h2>Sauvegarde</h2><p class="muted">Tout reste sur cet appareil, dans ce navigateur : aucun nom, aucun compte, rien n\'est envoyé. ' +
@@ -565,16 +637,19 @@
     return h;
   }
 
-  function champsSemaine() {
+  function champsSemaine(semaine) {
     return '<div class="semaine-grille">' + ORDRE_SEMAINE.map(function (j) {
-      return '<label><span class="nj">' + JOURS[j] + '</span><input type="number" min="0" max="600" step="5" name="j' + j + '" value="' + E.etat.dispo.semaine[j] + '"><span class="petit muted">min</span></label>';
+      return '<label><span class="nj">' + JOURS[j] + '</span><input type="number" min="0" max="600" step="5" name="j' + j + '" value="' + semaine[j] + '"><span class="petit muted">min</span></label>';
     }).join('') + '</div>';
   }
 
   /* ---------------- Assistant : créer ou modifier un examen ---------------- */
   function nouveauBrouillon() {
-    return { id: null, examen: '', date: '', discipline: '', nom_libre: '', chapitres: [] };
+    return { id: null, examen: '', date: '', date_blanche: '', discipline: '', chapitres: [], semaine: E.etat.dispo.semaine.slice() };
   }
+  /** Dernier jour possible pour l'épreuve blanche : l'avant-veille de l'épreuve (la veille reste légère). */
+  function maxBlanche(b) { return b.date ? PL.addJ(b.date, -2) : ''; }
+  function blancheObligatoire(b) { return !!b.date && maxBlanche(b) >= E.auj; }
 
   function vueAssistant() {
     var b = E.brouillon || (E.brouillon = nouveauBrouillon());
@@ -587,9 +662,13 @@
       '<label for="f-examen">Examen</label><select id="f-examen" data-champ="examen" required><option value="">– choisis –</option>' +
       E.config.examens.map(function (x) { return '<option value="' + esc(x.id) + '"' + (b.examen === x.id ? ' selected' : '') + '>' + esc(x.nom) + '</option>'; }).join('') + '</select>' +
       '<label for="f-date">Date de l\'épreuve</label><input id="f-date" type="date" data-champ="date" min="' + demain + '" value="' + esc(b.date) + '" required>' +
+      '<label for="f-blanche">Date de ton épreuve blanche complète' + (d && d.duree_epreuve ? ' (' + fmtMin(d.duree_epreuve) + ')' : '') + '</label>' +
+      '<input id="f-blanche" type="date" data-champ="date_blanche" min="' + E.auj + '" max="' + maxBlanche(b) + '" value="' + esc(b.date_blanche || '') + '" aria-describedby="aide-blanche" required>' +
+      '<p class="muted petit" id="aide-blanche">À faire seul, à la maison, avant le jour de l\'épreuve. Le sujet te sera fourni. Choisis un jour où tu as ' + (d && d.duree_epreuve ? fmtMin(d.duree_epreuve) : '3 h 30') +
+      ' d\'affilée, par exemple un samedi ou un dimanche, une à deux semaines avant l\'épreuve.</p>' +
       '<label for="f-disc">Discipline</label><select id="f-disc" data-champ="discipline" required><option value="">– choisis –</option>' +
       E.config.disciplines.map(function (x) { return '<option value="' + esc(x.id) + '"' + (b.discipline === x.id ? ' selected' : '') + '>' + esc(x.nom) + '</option>'; }).join('') + '</select>' +
-      (d && d.nom_libre ? '<label for="f-nomlibre">Nom de la discipline</label><input id="f-nomlibre" data-champ="nom_libre" value="' + esc(b.nom_libre) + '" maxlength="60">' : '') +
+
       (d && d.mode === 'planning' ? '<p class="muted petit">Pour cette discipline, l\'outil organise tes séances et te donne des méthodes. C\'est toi qui indiques tes ressources (cours, fiches, annales…).</p>' : '') +
       '</fieldset>';
 
@@ -636,7 +715,7 @@
     }
 
     h += '<fieldset class="card"><legend>' + (b.chapitres.length ? '4' : '3') + '. Ton temps disponible</legend><p class="muted petit">Minutes de révision possibles chaque jour, pour tous tes examens. 0 = jour sans révision. Tu pourras changer un jour précis dans le calendrier.</p>' +
-      champsSemaine() + '</fieldset>';
+      champsSemaine(b.semaine || E.etat.dispo.semaine) + '</fieldset>';
     h += '<div class="actions"><button class="btn" type="submit">' + (b.id ? 'Enregistrer et recalculer' : 'Construire mon planning') + '</button>' +
       (E.etat.plannings.length ? '<button type="button" class="btn ghost" data-act="annuler">Annuler</button>' : '') + '</div></form>';
     return h;
@@ -653,8 +732,13 @@
     if (!b.examen) err.push('Choisis ton examen.');
     if (!b.date) err.push('Indique la date de l\'épreuve.');
     else if (b.date <= E.auj) err.push('La date de l\'épreuve est passée ou c\'est aujourd\'hui : choisis une date à partir de demain.');
+    if (b.date > E.auj) {
+      var p = b.id && planning(b.id), passee = p && p.date_blanche === b.date_blanche && b.date_blanche < E.auj; // déjà passée : on n'y touche pas
+      if (!b.date_blanche) { if (blancheObligatoire(b)) err.push('Choisis la date de ton épreuve blanche complète, avant le jour de l\'épreuve.'); }
+      else if (b.date_blanche > maxBlanche(b)) err.push('L\'épreuve blanche doit avoir lieu au moins deux jours avant l\'épreuve : la veille, on se repose.');
+      else if (b.date_blanche < E.auj && !passee) err.push('La date de l\'épreuve blanche est déjà passée : choisis une date à partir d\'aujourd\'hui.');
+    }
     if (!d) err.push('Choisis la discipline.');
-    else if (d.nom_libre && !b.nom_libre.trim()) err.push('Écris le nom de la discipline.');
     if (!b.chapitres.length) err.push('Ajoute au moins un chapitre.');
     b.chapitres.forEach(function (c) {
       if (!c.conn || !c.sf) err.push('« ' + c.titre + ' » : indique ton niveau en connaissances et en savoir-faire.');
@@ -666,7 +750,8 @@
     var b = E.brouillon, d = discipline(b.discipline), ex = E.config.examens.filter(function (x) { return x.id === b.examen; })[0];
     var p = {
       id: b.id || 'p' + Date.now().toString(36), examen: b.examen, examen_nom: ex.nom, date: b.date,
-      discipline: d.id, discipline_nom: d.nom_libre ? b.nom_libre.trim() : d.nom, cree: b.cree || E.auj,
+      date_blanche: b.date_blanche || null, duree_blanche: d.duree_epreuve || 210,
+      discipline: d.id, discipline_nom: d.nom, cree: b.cree || E.auj,
       chapitres: b.chapitres.map(function (c) {
         return { id: c.id, titre: c.titre, libre: !!c.libre, conn: c.conn, sf: c.sf, besoins: c.besoins.slice(), ressources: (c.ressources || '').trim() };
       })
@@ -685,10 +770,12 @@
   }
 
   function lireSemaine(form) {
+    var s = [];
     ORDRE_SEMAINE.forEach(function (j) {
       var v = parseInt(form.querySelector('[name="j' + j + '"]').value, 10);
-      E.etat.dispo.semaine[j] = isNaN(v) ? 0 : Math.max(0, Math.min(600, Math.round(v / 5) * 5));
+      s[j] = isNaN(v) ? 0 : Math.max(0, Math.min(600, Math.round(v / 5) * 5));
     });
+    return s;
   }
 
   /* =====================================================================
@@ -706,7 +793,7 @@
     var synthese = E.etat.plannings.map(function (p) {
       var ss = E.etat.seances.filter(function (s) { return s.planning === p.id; });
       return {
-        examen: p.examen, examen_nom: p.examen_nom, discipline: p.discipline, discipline_nom: p.discipline_nom, date_examen: p.date,
+        examen: p.examen, examen_nom: p.examen_nom, discipline: p.discipline, discipline_nom: p.discipline_nom, date_examen: p.date, date_epreuve_blanche: p.date_blanche || null,
         minutes_prevues: ss.reduce(function (t, s) { return t + s.duree; }, 0),
         minutes_faites: ss.filter(function (s) { return suivi(s).fait; }).reduce(function (t, s) { return t + s.duree; }, 0),
         chapitres: p.chapitres.map(function (ch) {
@@ -824,8 +911,8 @@
       case 'nouveau': E.brouillon = nouveauBrouillon(); aller('assistant'); break;
       case 'modifier': {
         var p = planning(el.dataset.pid);
-        E.brouillon = JSON.parse(JSON.stringify({ id: p.id, examen: p.examen, date: p.date, discipline: p.discipline, cree: p.cree,
-          nom_libre: discipline(p.discipline) && discipline(p.discipline).nom_libre ? p.discipline_nom : '', chapitres: p.chapitres }));
+        E.brouillon = JSON.parse(JSON.stringify({ id: p.id, examen: p.examen, date: p.date, date_blanche: p.date_blanche || '',
+          discipline: discipline(p.discipline) ? p.discipline : '', cree: p.cree, chapitres: p.chapitres, semaine: E.etat.dispo.semaine }));
         chargerBanques([p.discipline]).then(function () { aller('assistant'); });
         break;
       }
@@ -853,15 +940,22 @@
 
   function surChangement(ev) {
     var el = ev.target, b = E.brouillon, s = E.sidx[el.dataset.sid];
+    var f = el.closest('form[data-form="assistant"]');
+    if (f && b && /^j\d$/.test(el.name)) { b.semaine = lireSemaine(f); garderBrouillon(); return; }
+    changer(el, b, s);
+    if (b && E.brouillon) garderBrouillon();
+  }
+  function changer(el, b, s) {
     if (el.dataset.champ && !el.dataset.act && b) {
       b[el.dataset.champ] = el.value;
       if (el.dataset.champ === 'discipline') {
-        b.chapitres = []; b.nom_libre = '';
+        b.chapitres = [];
         var d = discipline(el.value);
         if (d && d.mode === 'complet') chargerBanques([d.id]).then(render);
         render();
-      } else if (el.dataset.champ === 'date' && el.value && el.value <= E.auj) {
-        document.getElementById('erreurs').innerHTML = '<div class="card fb ko">La date de l\'épreuve doit être à partir de demain.</div>';
+      } else if (el.dataset.champ === 'date') {
+        document.getElementById('f-blanche').max = maxBlanche(b);
+        document.getElementById('erreurs').innerHTML = el.value && el.value <= E.auj ? '<div class="card fb ko">La date de l\'épreuve doit être à partir de demain.</div>' : '';
       }
       return;
     }
@@ -895,7 +989,7 @@
     var su = E.etat.suivi[s.id], p = planning(s.planning), ch = chapitre(p, s.chapitre);
     var avant = su.eval; su.eval = v;
     if (avant === 'difficile' && v !== 'difficile') retirerDifficile(s, su);
-    if (v === 'difficile' && avant !== 'difficile') {
+    if (v === 'difficile' && avant !== 'difficile' && s.chapitre !== '*') {
       var k = p.id + '|' + ch.id;
       (E.etat.difficiles[k] = E.etat.difficiles[k] || []).push(E.auj);
       su.difficileLe = E.auj;
@@ -917,16 +1011,17 @@
     var f = ev.target.closest('form[data-form]'); if (!f) return;
     ev.preventDefault();
     if (f.dataset.form === 'assistant') {
-      lireSemaine(f);
+      E.brouillon.semaine = lireSemaine(f);
       var err = validerBrouillon(E.brouillon);
       if (err.length) {
         var z = document.getElementById('erreurs');
         z.innerHTML = '<div class="card fb ko"><b class="t">Il manque quelque chose :</b><ul>' + err.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>';
         z.scrollIntoView({ block: 'start' }); return;
       }
+      E.etat.dispo.semaine = E.brouillon.semaine;
       sauver(); enregistrerBrouillon();
     } else if (f.dataset.form === 'semaine') {
-      lireSemaine(f); recalculer(); annoncer('Temps disponible enregistré, planning recalculé.'); render();
+      E.etat.dispo.semaine = lireSemaine(f); recalculer(); annoncer('Temps disponible enregistré, planning recalculé.'); render();
     } else if (f.dataset.form === 'jour') {
       var d = f.dataset.jour, v = parseInt(f.querySelector('input').value, 10);
       E.etat.dispo.jours[d] = isNaN(v) ? 0 : Math.max(0, Math.min(600, Math.round(v / 5) * 5));
@@ -946,12 +1041,13 @@
     E.etat = lireEtat();
     Promise.all([getJSON('data/config.json'), PI.charger(''), getJSON('data/methodes.json')]).then(function (r) {
       E.config = r[0]; E.piliers = r[1]; E.methodes = r[2];
-      return chargerBanques(E.etat.plannings.map(function (p) { return p.discipline; }));
+      E.repris = reprendreBrouillon();
+      return chargerBanques(E.etat.plannings.map(function (p) { return p.discipline; }).concat(E.brouillon ? [E.brouillon.discipline] : []));
     }).then(function () {
       // La banque a changé depuis le dernier calcul : on refait le planning (le travail déjà fait est gardé).
-      var versions = Object.keys(E.banques).map(function (id) { return id + ':' + E.banques[id].version; }).join(',');
+      var versions = PL.VERSION + '|' + E.etat.plannings.map(function (p) { return E.banques[p.discipline] ? p.discipline + ':' + E.banques[p.discipline].version : ''; }).join(',');
       if (E.etat.plannings.length && (!E.etat.analyse || E.etat.banque !== versions)) { E.etat.banque = versions; recalculer(); }
-      E.vue = location.hash.slice(1) || (E.etat.plannings.length ? 'aujourdhui' : 'assistant');
+      E.vue = location.hash.slice(1) || (E.etat.plannings.length && !E.repris ? 'aujourdhui' : 'assistant');
       E.app.addEventListener('click', surClic);
       E.app.addEventListener('change', surChangement);
       E.app.addEventListener('submit', surEnvoi);

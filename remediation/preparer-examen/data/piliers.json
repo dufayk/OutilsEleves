@@ -25,7 +25,7 @@
           "nom": "Concentration et pauses",
           "bulle": "Ta concentration finit par baisser : des séances courtes et des pauses la relancent.",
           "cerveau": "Rester concentré coûte un effort, et cet effort ne peut pas durer indéfiniment : au bout d'un moment, ton esprit décroche sans que tu t'en rendes compte. Une courte pause, loin des écrans, permet de repartir avec une attention neuve.",
-          "planning": "L'outil découpe ton temps en séances de 20 à 30 minutes séparées par 5 minutes de pause. Le minuteur de séance lance la pause pour toi.",
+          "planning": "L'outil découpe ton temps en séances de 10 à 30 minutes (plus pour un sujet en temps limité) séparées par 5 minutes de pause. Le minuteur de séance lance la pause pour toi.",
           "eviter": "Enchaîner deux heures sans t'arrêter, ou passer ta pause sur ton téléphone : ton attention ne se repose pas."
         },
         {
@@ -72,7 +72,7 @@
           "nom": "Entrelacement",
           "bulle": "Mélanger les chapitres t'oblige à choisir la bonne méthode, comme le jour de l'épreuve.",
           "cerveau": "Quand tu travailles un seul chapitre à la fois, tu sais d'avance quelle méthode utiliser. En mélangeant les chapitres, tu dois reconnaître le type de problème avant de le résoudre : c'est exactement ce que demande l'épreuve.",
-          "planning": "Chaque jour, l'outil place 2 ou 3 chapitres différents plutôt qu'un seul bloc.",
+          "planning": "L'outil change de chapitre à chaque séance. En physique-chimie, il alterne toujours un chapitre de physique et un chapitre de chimie.",
           "eviter": "Réviser un chapitre entier pendant une semaine, puis le suivant, sans y revenir."
         }
       ]
@@ -159,14 +159,16 @@
   },
 
   "raisons": {
-    "priorite": "{chapitre} est ton chapitre le plus fragile (niveau {niveau}) : il a plus de séances, et dès le début.",
-    "espacement": "{chapitre} apparaît {n} fois, à intervalles de plus en plus longs : chaque retour au bon moment ancre un peu plus ce que tu sais.",
+    "priorite": "{chapitre} est ton chapitre le plus fragile (niveau {niveau}) : il est travaillé dès le début.",
+    "espacement": "{chapitre} apparaît {n} fois, à plusieurs jours d'intervalle : chaque retour ancre un peu plus ce que tu sais.",
     "entrelacement": "La plupart de tes journées mélangent {n} chapitres : tu t'entraînes à reconnaître quelle méthode utiliser.",
-    "progression": "Les sujets en temps limité (par exemple sur {chapitre}) arrivent en fin de période seulement : d'abord le cours, puis les exercices, et enfin l'entraînement dans les conditions de l'épreuve.",
+    "progression": "Les exercices commencent dès le 2e jour. Pour chaque chapitre (par exemple {chapitre}), tu refais d'abord les exercices de classe, puis tu passes aux sujets en temps limité.",
+    "alternance": "Physique et chimie alternent à chaque séance, dans la journée et d'un jour à l'autre : changer de matière t'oblige à te remobiliser à chaque fois.",
+    "epreuve_blanche": "Une épreuve blanche complète t'entraîne à tenir toute la durée de l'épreuve, avant le jour J. Ce jour-là, tu ne fais rien d'autre.",
     "rappel_actif": "Tes séances de cours commencent toujours par te tester (écrire de mémoire, flashcards) avant de vérifier : c'est plus efficace que relire.",
     "erreur": "Chaque exercice se termine par une autocorrection : ce sont tes erreurs comprises qui te font progresser.",
-    "seances": "Tes séances durent de 20 à 30 minutes, avec une pause de 5 minutes : ta concentration reste bonne jusqu'au bout.",
+    "seances": "Tes séances de cours et d'exercices durent de 10 à 30 minutes, avec une pause de 5 minutes : ta concentration reste bonne jusqu'au bout. Les sujets en temps limité sont plus longs, comme à l'épreuve.",
     "veille": "La veille de l'épreuve ne contient qu'un rappel léger : ta mémoire a besoin de sommeil pour consolider.",
-    "manque_temps": "Ton temps disponible ne suffit pas pour tout couvrir : l'outil a donné la priorité à tes chapitres les plus fragiles."
+    "manque_temps": "Ton temps ne suffit pas pour tout ce que tu as demandé. L'outil a gardé tous tes chapitres et choisi le plus utile pour chacun : d'abord un sujet de bac en temps limité, puis des exercices de classe et du cours s'il reste de la place."
   }
 }

@@ -156,6 +156,7 @@ button.m-jour:hover{border-color:var(--accent)}
 .m-s.t-cours{background:#e3edfb;color:#174a86}
 .m-s.t-exercices{background:#fdefd3;color:#7a4300}
 .m-s.t-temps_limite{background:#f9e0e6;color:#8c1239}
+.m-s.t-blanche{background:#ece3fb;color:#4a1d96;white-space:normal}
 .m-s.fait{background:var(--ok-soft);color:var(--ok)}
 .m-ex{background:#fff;color:var(--accent);border:1.5px solid var(--accent);white-space:normal}
 .m-repos{font-size:.76rem;color:var(--muted)}

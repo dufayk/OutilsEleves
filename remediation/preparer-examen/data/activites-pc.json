@@ -1,7 +1,8 @@
 {
-  "version": "2026-12-16b",
+  "version": "2026-12-17",
   "a_lire": "Banque d'activités de physique-chimie (mode complet). Pour ajouter ou modifier une activité ou un chapitre, voir le README, section « Modifier la banque d'activités ». duree = minutes ; niveau = niveau de l'élève visé (1 débutant, 2 intermédiaire, 3 à l'aise) ; piliers et principes renvoient aux identifiants de data/piliers.json. Flashcards (chapitres[].flashcards) : uniquement ce que l'élève doit savoir sans document le jour du bac ; pas de valeurs tabulées ni de lois fournies dans les sujets. Exercices de classe : uniquement ceux des fichiers « SENTRAINER » ; un chapitre sans fichier SENTRAINER n'a pas d'exercice et reçoit davantage de sujets de bac. Temps limité : sujets de bac Labolycée. Questions de restitution et points clés : fichiers « COURS » de la professeure.",
-  "regle_duree_temps_limite": "duree_chrono = barème × 10,5 min (3 h 30 pour 20 points), arrondi à 5 min ; duree = duree_chrono + 15 min d'autocorrection.",
+  "regle_duree_temps_limite": "duree_chrono = barème × 10,5 min (3 h 30 pour 20 points), arrondi à 5 min ; duree = duree_chrono + 15 min d'autocorrection. Exception : les exercices de physique de l'épreuve de sciences de l'ingénieur durent 30 min (durée de l'énoncé).",
+  "regle_sujets_par_niveau": "chapitres[].sujets_par_niveau : pour chaque niveau en savoir-faire (1 = je ne sais pas encore, 2 = je sais en partie, 3 = je sais bien), les sujets de bac dans l'ordre où l'outil les propose. Le premier est donné en priorité.",
   "chapitres": [
     {
       "id": "C01",
@@ -9,6 +10,7 @@
       "titre": "Structure et propriétés des molécules organiques",
       "cours": ["C1 Cours"],
       "entrainement": "C1 Sentrainer",
+      "sujets_par_niveau": { "1": ["C01-tl3", "C01-tl1", "C01-tl2"], "2": ["C01-tl1", "C01-tl2", "C01-tl3"], "3": ["C01-tl2", "C01-tl1", "C01-tl3"] },
       "savoirs": [
         "Nommer une espèce chimique ou représenter l'entité associée (règles de nomenclature).",
         "Représenter des formules topologiques d'isomères de constitution.",
@@ -99,6 +101,7 @@
       "titre": "Méthodes d'analyse physiques d'un système chimique",
       "cours": ["C2 Cours"],
       "entrainement": "C2 SENTRAINER",
+      "sujets_par_niveau": { "1": ["C02-tl3", "C02-tl1", "C02-tl2"], "2": ["C02-tl1", "C02-tl2", "C02-tl3"], "3": ["C02-tl2", "C02-tl1", "C02-tl3"] },
       "savoirs": [
         "Exploiter un spectre UV-visible pour identifier une espèce.",
         "Exploiter un dosage par étalonnage.",
@@ -187,6 +190,7 @@
       "titre": "Évolution spontanée d'un système chimique vers l'équilibre",
       "cours": ["C3 COURS"],
       "entrainement": "C3 sentrainer",
+      "sujets_par_niveau": { "1": ["C03-tl1", "C03-tl2", "C03-tl3"], "2": ["C03-tl2", "C03-tl3", "C03-tl1"], "3": ["C03-tl3", "C03-tl2", "C03-tl1"] },
       "savoirs": [
         "Relier le caractère non total d'une transformation à la présence, à l'état final, de tous les réactifs et produits.",
         "Déterminer un taux d'avancement final et le relier au caractère total ou non total.",
@@ -271,6 +275,7 @@
       "titre": "Acides, bases et mesures de pH",
       "cours": ["C4 COURS"],
       "entrainement": "C4 SENTRAINER",
+      "sujets_par_niveau": { "1": ["C04-tl1", "C04-tl3", "C04-tl2"], "2": ["C04-tl3", "C04-tl2", "C04-tl1"], "3": ["C04-tl2", "C04-tl3", "C04-tl1"] },
       "savoirs": [
         "Identifier des couples acide-base dans une réaction.",
         "Établir l'équation d'une réaction acide-base (automatisme).",
@@ -361,6 +366,7 @@
       "titre": "Force des acides et des bases",
       "cours": ["C5 COURS eleves"],
       "entrainement": "C5 SENTRAINER",
+      "sujets_par_niveau": { "1": ["C05-tl2", "C05-tl3", "C05-tl1"], "2": ["C05-tl3", "C05-tl1", "C05-tl2"], "3": ["C05-tl1", "C05-tl3", "C05-tl2"] },
       "savoirs": [
         "Associer le caractère fort d'un acide ou d'une base à une transformation quasi totale avec l'eau.",
         "Prévoir la composition finale d'une solution d'acide fort ou faible ; comparer la force des acides et des bases.",
@@ -457,6 +463,7 @@
       "titre": "Méthodes chimiques d'analyse : dosages par titrage (C6-C7)",
       "cours": ["C6 Cours", "C7 Cours ENRICHI"],
       "entrainement": "C6 SENTRAINER",
+      "sujets_par_niveau": { "1": ["C06-tl4", "C06-tl1", "C06-tl3", "C06-tl2"], "2": ["C06-tl1", "C06-tl3", "C06-tl4", "C06-tl2"], "3": ["C06-tl2", "C06-tl3", "C06-tl1", "C06-tl4"] },
       "savoirs": [
         "Réaliser une solution de concentration donnée à partir d'une solution de titre massique et de densité fournis.",
         "Établir la composition du système après ajout d'un volume de solution titrante (transformation totale).",
@@ -548,6 +555,7 @@
       "titre": "Cinétique chimique",
       "cours": ["C8 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["C08-tl1", "C08-tl2", "C08-tl3"], "2": ["C08-tl2", "C08-tl3", "C08-tl1"], "3": ["C08-tl3", "C08-tl2", "C08-tl1"] },
       "savoirs": [
         "Identifier des facteurs cinétiques ; citer les propriétés d'un catalyseur et l'identifier.",
         "Déterminer une vitesse volumique de disparition ou d'apparition à partir d'un graphique (automatisme E).",
@@ -638,6 +646,7 @@
       "titre": "Stratégies en synthèse organique",
       "cours": ["C9 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["C09-tl3", "C09-tl1", "C09-tl2"], "2": ["C09-tl1", "C09-tl2", "C09-tl3"], "3": ["C09-tl2", "C09-tl1", "C09-tl3"] },
       "savoirs": [
         "Identifier les opérations d'un protocole qui optimisent la vitesse de formation d'un produit.",
         "Justifier l'augmentation du rendement (excès d'un réactif, élimination d'un produit).",
@@ -728,6 +737,7 @@
       "titre": "Pile électrochimique",
       "cours": ["C10 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["C10-tl1", "C10-tl2", "C10-tl3"], "2": ["C10-tl2", "C10-tl3", "C10-tl1"], "3": ["C10-tl3", "C10-tl2", "C10-tl1"] },
       "savoirs": [
         "Illustrer un transfert spontané d'électrons par contact et par circuit extérieur.",
         "Justifier la séparation en deux demi-piles et le rôle du pont salin.",
@@ -825,6 +835,7 @@
       "titre": "Évolution forcée d'un système chimique : électrolyse",
       "cours": ["C11 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["C11-tl1", "C11-tl2", "C11-tl3"], "2": ["C11-tl2", "C11-tl3", "C11-tl1"], "3": ["C11-tl3", "C11-tl2", "C11-tl1"] },
       "savoirs": [
         "Modéliser et schématiser les transferts d'électrons aux électrodes par des réactions électrochimiques.",
         "Déterminer une quantité de matière à partir de la durée de l'électrolyse et de l'intensité (automatisme M).",
@@ -909,6 +920,7 @@
       "titre": "Radioactivité : évolution temporelle des transformations nucléaires",
       "cours": ["C12 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["C12-tl1", "C12-tl2", "C12-tl3"], "2": ["C12-tl2", "C12-tl3", "C12-tl1"], "3": ["C12-tl3", "C12-tl2", "C12-tl1"] },
       "savoirs": [
         "Déterminer, à partir d'un diagramme (N,Z), les isotopes radioactifs d'un élément.",
         "Écrire l'équation d'une réaction nucléaire et identifier le type de radioactivité (automatisme Z).",
@@ -1007,6 +1019,7 @@
       "titre": "Phénomènes ondulatoires : diffraction et interférences",
       "cours": ["P1 Cours"],
       "entrainement": "P1 Sentrainer",
+      "sujets_par_niveau": { "1": ["P01-tl3", "P01-tl1", "P01-tl2"], "2": ["P01-tl1", "P01-tl2", "P01-tl3"], "3": ["P01-tl2", "P01-tl1", "P01-tl3"] },
       "savoirs": [
         "Caractériser le phénomène de diffraction et en citer des conséquences.",
         "Exploiter la relation θ = λ/a.",
@@ -1096,6 +1109,7 @@
       "titre": "Système thermodynamique : cas des gaz parfaits",
       "cours": ["P2 Cours"],
       "entrainement": "P2 Sentrainer",
+      "sujets_par_niveau": { "1": ["P02-tl1", "P02-tl2", "P02-tl3"], "2": ["P02-tl2", "P02-tl3", "P02-tl1"], "3": ["P02-tl3", "P02-tl2", "P02-tl1"] },
       "savoirs": [
         "Relier qualitativement les grandeurs macroscopiques aux propriétés microscopiques du système.",
         "Exploiter l'équation d'état du gaz parfait pV = nRT.",
@@ -1178,6 +1192,7 @@
       "titre": "Les outils de la mécanique",
       "cours": ["P3 COURS"],
       "entrainement": "P3 SENTRAINER",
+      "sujets_par_niveau": { "1": ["P03-tl1", "P03-tl3", "P03-tl2"], "2": ["P03-tl3", "P03-tl2", "P03-tl1"], "3": ["P03-tl2", "P03-tl3", "P03-tl1"] },
       "savoirs": [
         "Définir la vitesse (dérivée de la position) et l'accélération (dérivée de la vitesse) ; établir leurs coordonnées cartésiennes.",
         "Connaître et exploiter les coordonnées des vecteurs vitesse et accélération dans le repère de Frenet (mouvement circulaire).",
@@ -1267,6 +1282,7 @@
       "titre": "Son et effet Doppler",
       "cours": ["P4 COURS"],
       "entrainement": "P4 SENTRAINER",
+      "sujets_par_niveau": { "1": ["P04-tl2", "P04-tl3", "P04-tl1"], "2": ["P04-tl3", "P04-tl1", "P04-tl2"], "3": ["P04-tl1", "P04-tl3", "P04-tl2"] },
       "savoirs": [
         "Exploiter l'expression du niveau d'intensité sonore d'un signal (automatisme).",
         "Illustrer l'atténuation géométrique et l'atténuation par absorption.",
@@ -1356,6 +1372,7 @@
       "titre": "Mouvements et forces : dynamique de Newton",
       "cours": ["P5 COURS – complété"],
       "entrainement": "P5 SENTRAINER",
+      "sujets_par_niveau": { "1": ["P05-tl2", "P05-tl3", "P05-tl1"], "2": ["P05-tl3", "P05-tl1", "P05-tl2"], "3": ["P05-tl1", "P05-tl3", "P05-tl2"] },
       "savoirs": [
         "Énoncer les trois lois de Newton.",
         "Justifier qualitativement la position du centre de masse ; discuter du caractère galiléen d'un référentiel.",
@@ -1440,6 +1457,7 @@
       "titre": "Bilan d'énergie thermique",
       "cours": ["P6 Cours ENRICHI"],
       "entrainement": "P6 Sentrainer",
+      "sujets_par_niveau": { "1": ["P06-tl2", "P06-tl1", "P06-tl3"], "2": ["P06-tl1", "P06-tl3", "P06-tl2"], "3": ["P06-tl3", "P06-tl1", "P06-tl2"] },
       "savoirs": [
         "Prévoir le sens d'un transfert thermique ; distinguer variation d'énergie et transferts dans un bilan.",
         "Exploiter ΔU = C·ΔT pour un bilan énergétique ; caractériser les trois modes de transfert.",
@@ -1521,6 +1539,7 @@
       "titre": "Mouvement dans un champ uniforme",
       "cours": ["P7 Cours"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["P07-tl1", "P07-tl3", "P07-tl2"], "2": ["P07-tl3", "P07-tl2", "P07-tl1"], "3": ["P07-tl2", "P07-tl3", "P07-tl1"] },
       "savoirs": [
         "Montrer que le mouvement dans un champ uniforme est plan.",
         "Établir et exploiter les équations horaires ; établir l'équation de la trajectoire.",
@@ -1613,6 +1632,7 @@
       "titre": "Systèmes électriques capacitifs",
       "cours": ["P8 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["P08-tl1", "P08-tl2", "P08-tl3"], "2": ["P08-tl2", "P08-tl3", "P08-tl1"], "3": ["P08-tl3", "P08-tl2", "P08-tl1"] },
       "savoirs": [
         "Identifier des situations d'accumulation de charges de signes opposés ; citer des ordres de grandeur de capacités.",
         "Identifier le comportement capacitif d'un dipôle ; relier la géométrie d'un condensateur plan à sa capacité.",
@@ -1705,6 +1725,7 @@
       "titre": "Mouvement dans un champ de gravitation : mécanique céleste et satellites",
       "cours": ["P9 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["P09-tl3", "P09-tl1", "P09-tl2"], "2": ["P09-tl1", "P09-tl2", "P09-tl3"], "3": ["P09-tl2", "P09-tl1", "P09-tl3"] },
       "savoirs": [
         "Énoncer les trois lois de Kepler ; exploiter la deuxième (automatisme F).",
         "Déterminer les caractéristiques des vecteurs vitesse et accélération d'un satellite en mouvement circulaire (repère de Frenet).",
@@ -1789,6 +1810,7 @@
       "titre": "Formation d'image par une lunette astronomique",
       "cours": ["P10 Cours ENRICHI", "P10 Cours (rappels d'optique)"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["P10-tl1", "P10-tl2", "P10-tl3"], "2": ["P10-tl2", "P10-tl3", "P10-tl1"], "3": ["P10-tl3", "P10-tl2", "P10-tl1"] },
       "savoirs": [
         "Représenter le schéma d'une lunette afocale (deux lentilles convergentes) ; identifier objectif et oculaire.",
         "Tracer les rayons à travers la lunette astronomique (automatisme B).",
@@ -1873,6 +1895,7 @@
       "titre": "Interaction lumière-matière",
       "cours": ["P11 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["P11-tl2", "P11-tl3", "P11-tl1"], "2": ["P11-tl3", "P11-tl1", "P11-tl2"], "3": ["P11-tl1", "P11-tl3", "P11-tl2"] },
       "savoirs": [
         "Décrire l'effet photoélectrique, ses caractéristiques et son importance historique ; l'interpréter avec le modèle particulaire de la lumière (automatisme I).",
         "Établir, par un bilan d'énergie, la relation entre l'énergie cinétique des électrons et la fréquence.",
@@ -1961,6 +1984,7 @@
       "titre": "Mouvement d'un fluide",
       "cours": ["P12 Cours ENRICHI"],
       "entrainement": null,
+      "sujets_par_niveau": { "1": ["P12-tl1", "P12-tl2", "P12-tl3"], "2": ["P12-tl2", "P12-tl3", "P12-tl1"], "3": ["P12-tl3", "P12-tl2", "P12-tl1"] },
       "savoirs": [
         "Expliquer qualitativement l'origine de la poussée d'Archimède ; utiliser son expression vectorielle.",
         "Exploiter la conservation du débit volumique pour déterminer la vitesse d'un fluide incompressible.",
@@ -6137,7 +6161,7 @@
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/la-depollution-par-les-plantes-pour-extraire-du-nickel",
-        "source": "Centres étrangers 2026 jour 1, exercice 3",
+        "source": "Centres étrangers 2026 jour 1, exercice 2",
         "bareme": 5,
         "difficulte_site": "Intermédiaire"
       },
@@ -6890,13 +6914,13 @@
       "type": "temps_limite",
       "niveau": 1,
       "titre": "Labolycée chronométré : Un brin en matière synthétique",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/un-brin-en-matiere-synthetique",
-        "source": "Métropole 2025 jour 1, exercice 1",
+        "source": "Métropole 2025 jour 1, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Abordable"
       },
@@ -7659,13 +7683,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Étude de la deuxième loi de Kepler",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est le temps de l'épreuve pour 3 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
       "duree": 45,
       "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/etude-de-la-deuxieme-loi-de-kepler",
-        "source": "Métropole 2021 jour 2, exercice 1",
+        "source": "Métropole 2021 jour 2, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 3,
         "difficulte_site": "Intermédiaire"
       },
@@ -7701,13 +7725,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Valoriser l'énergie cinétique d'une rame de métro",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/valoriser-l-energie-cinetique-d-une-rame-de-metro",
-        "source": "Métropole 2022 jour 2, exercice 1",
+        "source": "Métropole 2022 jour 2, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -8109,13 +8133,13 @@
       "type": "temps_limite",
       "niveau": 1,
       "titre": "Labolycée chronométré : Niveau sonore dans une salle de classe",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/niveau-sonore-dans-une-salle-de-classe",
-        "source": "Métropole 2026 jour 2, exercice 1",
+        "source": "Métropole 2026 jour 2, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Abordable"
       },
@@ -8130,13 +8154,13 @@
       "type": "temps_limite",
       "niveau": 1,
       "titre": "Labolycée chronométré : Étude de l'effet Doppler à l'aide de deux téléphones",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/etude-de-l-effet-doppler-a-l-aide-de-deux-telephones",
-        "source": "Centres étrangers 2026 jour 1, exercice 1",
+        "source": "Centres étrangers 2026 jour 1, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Abordable"
       },
@@ -8542,13 +8566,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Saut de puce",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/saut-de-puce",
-        "source": "Centres étrangers 2025 jour 1, exercice 1",
+        "source": "Centres étrangers 2025 jour 1, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -8563,13 +8587,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Mouvement sur un plan incliné",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/mouvement-sur-un-plan-incline",
-        "source": "Métropole 2026 jour 1, exercice 1",
+        "source": "Métropole 2026 jour 1, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -8974,13 +8998,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Température au sein d'un igloo",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/temperature-au-sein-d-un-igloo",
-        "source": "Centres étrangers 2025 jour 1, exercice 2",
+        "source": "Centres étrangers 2025 jour 1, exercice 2 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -9262,7 +9286,7 @@
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/raven-saunders-la-lanceuse-de-poids-americaine",
-        "source": "Amérique du Nord 2025 jour 2, exercice 3",
+        "source": "Amérique du Nord 2025 jour 2 (secours), exercice 3",
         "bareme": 6,
         "difficulte_site": "Intermédiaire"
       },
@@ -9277,13 +9301,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Banc de test d'un moteur ionique à iode",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/banc-de-test-d-un-moteur-ionique-a-iode",
-        "source": "Centres étrangers 2026 jour 1, exercice 2",
+        "source": "Centres étrangers 2026 jour 1, exercice 2 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -9834,13 +9858,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Mouvement de la sonde TGO autour de Mars",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/mouvement-de-la-sonde-tgo-autour-de-mars",
-        "source": "Centres étrangers 2025 jour 2, exercice 1",
+        "source": "Centres étrangers 2025 jour 2, exercice 1 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -10392,13 +10416,13 @@
       "type": "temps_limite",
       "niveau": 2,
       "titre": "Labolycée chronométré : Chargeur solaire",
-      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 105 minutes : c'est le temps de l'épreuve pour 10 points. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
-      "duree": 120,
-      "duree_chrono": 105,
+      "consigne": "Ouvre le sujet sur Labolycée (bouton « Sujet »). Lance un chrono de 30 minutes : c'est la durée indiquée pour cet exercice dans l'épreuve de sciences de l'ingénieur. Travaille sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo. Corrige-toi en vert avec le corrigé du site et compte tes points. Dépose ta copie corrigée dans OneNote.",
+      "duree": 45,
+      "duree_chrono": 30,
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/chargeur-solaire",
-        "source": "Métropole 2024 jour 2, exercice 2",
+        "source": "Métropole 2024 jour 2, exercice 2 (épreuve de sciences de l'ingénieur)",
         "bareme": 10,
         "difficulte_site": "Intermédiaire"
       },
@@ -10638,7 +10662,7 @@
       "ressource": {
         "type": "labolycee",
         "url": "https://www.labolycee.org/exercices/ecoulement-du-sang-dans-une-artere",
-        "source": "Amérique du Nord 2025 jour 2, exercice 2",
+        "source": "Amérique du Nord 2025 jour 2 (secours), exercice 2",
         "bareme": 5,
         "difficulte_site": "Très abordable"
       },
