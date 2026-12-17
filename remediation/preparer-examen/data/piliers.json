@@ -72,7 +72,7 @@
           "nom": "Entrelacement",
           "bulle": "Mélanger les chapitres t'oblige à choisir la bonne méthode, comme le jour de l'épreuve.",
           "cerveau": "Quand tu travailles un seul chapitre à la fois, tu sais d'avance quelle méthode utiliser. En mélangeant les chapitres, tu dois reconnaître le type de problème avant de le résoudre : c'est exactement ce que demande l'épreuve.",
-          "planning": "L'outil change de chapitre à chaque séance. En physique-chimie, il alterne toujours un chapitre de physique et un chapitre de chimie.",
+          "planning": "L'outil mélange 2 ou 3 chapitres par jour, selon ton temps. En physique-chimie, il alterne toujours un chapitre de physique et un chapitre de chimie.",
           "eviter": "Réviser un chapitre entier pendant une semaine, puis le suivant, sans y revenir."
         }
       ]
@@ -161,9 +161,9 @@
   "raisons": {
     "priorite": "{chapitre} est ton chapitre le plus fragile (niveau {niveau}) : il est travaillé dès le début.",
     "espacement": "{chapitre} apparaît {n} fois, à plusieurs jours d'intervalle : chaque retour ancre un peu plus ce que tu sais.",
-    "entrelacement": "La plupart de tes journées mélangent {n} chapitres : tu t'entraînes à reconnaître quelle méthode utiliser.",
-    "progression": "Les exercices commencent dès le 2e jour. Pour chaque chapitre (par exemple {chapitre}), tu refais d'abord les exercices de classe, puis tu passes aux sujets en temps limité.",
-    "alternance": "Physique et chimie alternent à chaque séance, dans la journée et d'un jour à l'autre : changer de matière t'oblige à te remobiliser à chaque fois.",
+    "entrelacement": "La plupart de tes journées mélangent {n} chapitres : tu t'entraînes à reconnaître quelle méthode utiliser. Jamais plus de 3 par jour, pour avoir au moins 20 minutes sur chacun.",
+    "progression": "Les exercices commencent dès le 2e jour. Pour chaque chapitre (par exemple {chapitre}), tu refais d'abord les exercices de classe, puis tu passes aux sujets en temps limité. L'outil mène vite deux chapitres jusqu'à leur premier sujet, pour que tu t'entraînes tôt en temps limité.",
+    "alternance": "Physique et chimie alternent à chaque changement de chapitre, dans la journée et d'un jour à l'autre : changer de matière t'oblige à te remobiliser à chaque fois.",
     "epreuve_blanche": "Une épreuve blanche complète t'entraîne à tenir toute la durée de l'épreuve, avant le jour J. Ce jour-là, tu ne fais rien d'autre.",
     "rappel_actif": "Tes séances de cours commencent toujours par te tester (écrire de mémoire, flashcards) avant de vérifier : c'est plus efficace que relire.",
     "erreur": "Chaque exercice se termine par une autocorrection : ce sont tes erreurs comprises qui te font progresser.",

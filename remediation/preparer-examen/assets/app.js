@@ -140,12 +140,12 @@
     var a = E.cat[p.id][s.activite] || null;
     return a && s.extrait ? enVersionCourte(a, s) : a;
   }
-  /** Sujet de bac raccourci quand le temps est compté : mêmes conditions, premières questions seulement. */
+  /** Sujet de bac raccourci (temps compté, ou premier sujet placé tôt dans une journée courte) : mêmes conditions, premières questions seulement. */
   function enVersionCourte(a, s) {
     var pc = a.mode === 'complet';
     return Object.assign({}, a, {
       titre: a.titre + ' (version courte)', duree_chrono: s.extrait,
-      consigne: (s.phase === 'consolidation' ? 'Ta journée est trop courte pour le sujet entier : tu n\'en fais que le début. ' : 'Ton temps est compté : tu ne fais que le début du sujet. ') + (pc ? 'Ouvre le sujet sur Labolycée (bouton « Sujet »).' : 'Prends un sujet type examen sur ce chapitre (annale, devoir, sujet de ton manuel).') +
+      consigne: (s.phase === 'consolidation' ? 'Ta journée est trop courte pour le sujet entier : tu n\'en fais que le début. ' : 'Tu ne fais que le début du sujet, pour que la séance tienne dans ta journée. ') + (pc ? 'Ouvre le sujet sur Labolycée (bouton « Sujet »).' : 'Prends un sujet type examen sur ce chapitre (annale, devoir, sujet de ton manuel).') +
         ' Lance un chrono de ' + s.extrait + ' minutes et traite les questions dans l\'ordre, sur copie, sans cours, téléphone dans une autre pièce. Au signal, pose ton stylo et corrige-toi pendant ' + (s.duree - s.extrait) +
         ' minutes, seulement sur les questions traitées. Si tu as du temps un autre jour, termine le sujet.'
     });
